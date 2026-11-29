@@ -330,6 +330,11 @@ def main():
     for ep in args or ENDPOINTS + [f"tour_{c}" for c in TOUR_TYPES] + ["datalab", "arrivals", "kto_res", "kto_index", "kto_exp", "festivals", "festival_intro", "pop_month", "subway", "rail_routes", "parks_osm", "stations", "rail_stations", "icn", "korail_wide", "korail_main", "metro_std", "kac_years", "excellent_restaurant_info", "century_shops", "food_coords", "admin_dong", "dong_pop", "park_visitors", "bus_stations", "bus_official", "land_price", "trrsrt", "transit_stops", "mcst_lodging", "kosis_ivs"]:
         files = [f"{f}.jsonl" for f in DATALAB] if ep == "datalab" else [f"{ep}.json"] if ep in JSON_FILES else [f"{ep}.jsonl"]
         have = all(os.path.exists(os.path.join(RAW_DIR, f)) for f in files)
+        if have and ep == "kosis_ivs":  # a table added to KOSIS_IVS counts as missing, so the next run (pushes included) fetches it
+            try:
+                have = set(KOSIS_IVS) <= set(json.load(open(os.path.join(RAW_DIR, "kosis_ivs.json"), encoding="utf-8")).get("tables", {}))
+            except Exception:  # noqa: BLE001
+                have = False
         if only_missing and have and ep not in ("food_coords", "festival_intro"):  # these fill over several runs, so they also run on pushes
             continue
         if have and time.time() - T0 > FETCH_MINUTES * 60:
