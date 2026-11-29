@@ -775,7 +775,7 @@
     renderRegAge();
     renderMinbak(names);
     renderStations(); renderTerminals(); renderTrr();
-    renderRecent(); renderYTD(); renderChange(); renderSD(); renderHotel(); renderType(); renderScen(); renderMatrix(); if ($('choro-mode').value === 'net') renderChoro();
+    renderRecent(); renderYTD(); renderChange(); renderSD(); renderHotel(); renderType(); renderScen(); render3T(); renderMatrix(); if ($('choro-mode').value === 'net') renderChoro();
     renderSurv();
     syncMore();
     renderFest();
@@ -1289,7 +1289,7 @@
     const [head, ...ls] = t.trim().split('\n').map(l => l.split(','));
     if (!ls.length) return;
     hoRows = ls.map(l => Object.fromEntries(head.map((h, i) => [h, i < 4 ? l[i] : l[i] === '' || l[i] == null ? null : +l[i]])));
-    renderHotel(); renderType(); renderScen();
+    renderHotel(); renderType(); renderScen(); render3T();
   }).catch(() => {});
   function renderHotel() {
     $('ho-sec').hidden = !hoRows; if (!hoRows) return;
@@ -1339,6 +1339,7 @@
     o: ['유출형', '#2b6cb0', `방문자 증가율이 시도 중앙값 이상인데 숙박 비중 지수가 중앙값 미만이고 이용률이 ${TY.mid}% 미만`, '찾아오지만 묵지 않음. 야간·체류 콘텐츠, 인접 숙박 거점과 교통 연계'],
     d: ['수요부족형', 'var(--muted)', `객실 이용률 ${TY.low}% 미만`, '지어도 안 참. 신규 공급 지원보다 수요 창출, 기존 시설 전환·정리'],
     s: ['여유형', 'var(--ok)', '위 어디에도 해당하지 않음', '뚜렷한 부족·과잉 신호 없음. 추이 관찰'] };
+  let tyLast = null;  // renderType의 시도 유형 결과(3T 상황판의 공급 부족 신호가 씀)
   const TY_GJ = new Set(['광산구', '남구', '동구', '북구', '서구']);  // 전남광주통합특별시 안의 옛 광주광역시 구
   function tyRegion(old) {  // 호텔 자료의 옛 시도 이름 → [{si, gis|null}]
     const si = S.findIndex(x => (HO_SIDO[x.name] || []).includes(old)); if (si < 0) return null;
@@ -1375,6 +1376,7 @@
       p.ty = ['b', 'm', 'o', 'd'].find(k => hit[k]) || 's';
       p.also = ['m', 'o'].filter(k => k !== p.ty && hit[k]).concat(p.ty !== 'm' && p.spread != null && p.spread >= TY.spread && p.top.occ >= TY.top && !hit.m ? ['g'] : []);
     }
+    tyLast = pts;
     const cur = U ? null : curReg(), sel = cur && cur.si >= 0 ? HO_SIDO[S[cur.si].name] || [] : [];
     const pp = v => v == null ? '·' : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%p`, pc = v => v == null ? '·' : pct1(v);
     const alsoTxt = p => p.also.map(k => k === 'g' ? `등급 양극화(${p.top.grade} ${p.top.occ.toFixed(0)}% / ${p.bot.grade} ${p.bot.occ.toFixed(0)}%)` : TY_TYPES[k][0] + ' 신호').join(', ');
@@ -1401,7 +1403,7 @@
   // 외국인 숙박 수요만 3천만 명 비율로 늘고 내국인 수요·시도 분포는 그대로라는 가정. 수준은 호텔 운영 실적에서, 구성은 조사에서 씀
   const SC = { target: 3e7, cap: 80 };
   let ivs = null, scSeoul = null;  // scSeoul: 분산 시나리오의 서울 외국인 방문율(%), null이면 조사 값 그대로
-  getJSON('data/ivs.json', null).then(d => { ivs = d; renderScen(); });
+  getJSON('data/ivs.json', null).then(d => { ivs = d; renderScen(); render3T(); });
   // 호텔 외 영업 숙박시설만(친척·친구 집, 기숙사·연수원, 기타는 숙박업 공급과 무관해 뺌)
   const SC_TYPES = { 게스트하우스호스텔: '게스트하우스·호스텔', 민박펜션: '민박·펜션', 모텔여관: '모텔·여관', 콘도미니엄리조트: '콘도·리조트' };
   function renderScen() {
@@ -1426,7 +1428,7 @@
       // 유형별 객실-박 ∝ 이용 비중 × 그 유형의 숙박 기간(전국 값, 없으면 호텔과 같다고 봄)
       const ln = ivs && ivs.lodge_nights && ivs.lodge_nights[yLN], nr = t => ln && ln[t] && ln['호텔'] ? ln[t] / ln['호텔'] : 1;
       const oSum = other.reduce((p, [t, v]) => p + v * nr(t), 0);
-      return { sd, kk, reg: reg.rooms, occ: a.occ, fr: a.fr, occ2: a.occ * (1 + a.fr / 100 * (kk - 1)), extra, need, gap: need - reg.rooms,
+      return { sd, kk, reg: reg.rooms, occ: a.occ, fr: a.fr, occ2: a.occ * (1 + a.fr / 100 * (kk - 1)), extra, need, gap: need - reg.rooms, room80: reg.rooms * (SC.cap - a.occ) / SC.cap,
         visit: yI ? ivs.visit[yI][sd] : null, nights: yI && ivs.nights[yI] ? ivs.nights[yI][sd] : null, h, other,
         extraOther: h ? extra * oSum / h : null }; }).filter(Boolean).sort((p, q) => q.gap - p.gap);
     const cur = U ? null : curReg(), sel = cur && cur.si >= 0 ? HO_SIDO[S[cur.si].name] || [] : [];
@@ -1434,6 +1436,7 @@
     $('sc-sub').textContent = `${yH}년 방한 외래관광객 ${man(A)}만 명 → 3천만 명(×${k.toFixed(2)}) · 외국인 숙박만 늘고 내국인은 그대로 · 이용률 ${SC.cap}%를 넘지 않으려면 · 조사 구성비 ${yI || '없음'}년`
       + (scSeoul == null ? '' : ` · 분산: 서울 방문율 ${vS}% → ${scSeoul}%, 다른 시도 외국인 ×${(1 + (vS - scSeoul) / vO).toFixed(2)} 추가`);
     renderScenAbs(pts.filter(p => p.gap > 0), yH, sel);
+    renderScenYJ(pts, yH, A);
     $('sc-kpis').innerHTML = [
       [`${fmt(Math.round(short.reduce((p, q) => p + q.gap, 0)))}실`, `호텔 객실이 모자라는 시도 ${short.length}곳의 부족분 합계`],
       [short.length ? esc(short.slice(0, 3).map(p => p.sd).join('·')) : '없음', '부족이 큰 순'],
@@ -1441,18 +1444,18 @@
       [`${fmt(Math.round(pts.reduce((p, q) => p + (q.extraOther || 0), 0) / 1e4))}만`, '호텔 외 영업 숙박시설로 갈 추가 수요(객실-박 환산, 조사 구성비 기준)'],
     ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
     $('sc-title').textContent = `시도별 호텔 객실 과부족 (부족 큰 순, ${yH}년 호텔 실적 기준)`;
-    const head = ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}`, '외국인 비중', '3천만 때 이용률(객실 그대로)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
+    const head = ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}`, `지금 ${SC.cap}%까지 남은 객실`, '외국인 비중', '3천만 때 이용률(객실 그대로)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
       `외국인 방문율 ${yI || ''}`, '시도 내 숙박(박)', '호텔 이용 비중', '호텔 외 영업 숙박 주요 유형', '호텔 외 추가 수요(만 객실-박)'];
     const pc = v => v == null ? '·' : v.toFixed(1) + '%';
     $('sc-table').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + pts.map(p =>
-      `<tr${sel.includes(p.sd) ? ' class="sum"' : ''}><td>${p.sd}</td><td>${fmt(p.reg)}</td><td>${pc(p.occ)}</td><td>${pc(p.fr)}</td>`
+      `<tr${sel.includes(p.sd) ? ' class="sum"' : ''}><td>${p.sd}</td><td>${fmt(p.reg)}</td><td>${pc(p.occ)}</td><td style="${p.room80 < 0 ? 'color:var(--closed)' : ''}">${p.room80 >= 0 ? '' : '−'}${fmt(Math.abs(Math.round(p.room80)))}</td><td>${pc(p.fr)}</td>`
       + `<td style="${p.occ2 >= 100 ? 'color:var(--closed);font-weight:700' : p.occ2 >= SC.cap ? 'color:var(--closed)' : ''}">${pc(p.occ2)}</td><td>${fmt(Math.round(p.need))}</td>`
       + `<td style="${p.gap > 0 ? 'color:var(--closed);font-weight:700' : 'color:var(--ok)'}">${p.gap > 0 ? '+' : '−'}${fmt(Math.abs(Math.round(p.gap)))}</td>`
       + `<td>${pc(p.visit)}</td><td>${p.nights == null ? '·' : p.nights.toFixed(1)}</td><td>${pc(p.h)}</td>`
       + `<td>${p.other.length ? esc(p.other.slice(0, 2).map(([t, v]) => `${SC_TYPES[t]} ${v.toFixed(1)}%`).join(', ')) : '·'}</td><td>${p.extraOther == null ? '·' : man(p.extraOther)}</td></tr>`).join('') + '</tbody>';
-    csvSet('sc-table', ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}(%)`, '외국인 비중(%)', '3천만 때 이용률(%)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
+    csvSet('sc-table', ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}(%)`, `지금 ${SC.cap}%까지 남은 객실`, '외국인 비중(%)', '3천만 때 이용률(%)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
       `외국인 방문율 ${yI || ''}(%)`, '시도 내 숙박(박)', '호텔 이용 비중(%)', '호텔 외 영업 숙박 주요 유형', '호텔 외 추가 수요(객실-박)'],
-      pts.map(p => [p.sd, p.reg, p.occ, p.fr, +p.occ2.toFixed(2), Math.round(p.need), Math.round(p.gap), p.visit ?? '', p.nights ?? '', p.h ?? '',
+      pts.map(p => [p.sd, p.reg, p.occ, Math.round(p.room80), p.fr, +p.occ2.toFixed(2), Math.round(p.need), Math.round(p.gap), p.visit ?? '', p.nights ?? '', p.h ?? '',
         p.other.slice(0, 2).map(([t, v]) => `${SC_TYPES[t]} ${v}%`).join(', '), p.extraOther == null ? '' : Math.round(p.extraOther)]));
     $('sc-note').innerHTML = `계산: 지금 팔리는 호텔 객실-박 = 그해 말 등록 호텔업 객실 × 365 × 이용률(응답 호텔 값을 등록 객실 전체에 적용). 이 가운데 외국인 비중만큼이 3천만 ÷ ${yH}년 방한 외래관광객(${man(A)}만 명) 배로 늘고, 내국인 몫과 시도별 분포는 그대로라고 가정합니다. `
       + `'3천만 때 이용률'은 객실을 하나도 늘리지 않을 때의 값이고 100%를 넘으면 물리적으로 받을 수 없다는 뜻입니다. 필요한 객실은 이용률 ${SC.cap}%(성수기 여유를 남기는 연구용 가정)를 넘지 않는 객실 수입니다. `
@@ -1486,7 +1489,160 @@
     $('sc-abs-note').textContent = `객실은 인허가 기록의 ${yH}년 말 영업 객실(빈 칸은 업종 중앙값)입니다. 일반호텔·생활숙박시설은 호텔업 운영현황에 없는 호텔형 객실이라, 같은 시도 미등급 호텔(응답 3곳 미만이면 시도 호텔 전체)과 이용률·외국인 비중이 같다고 보고 3천만 때도 이용률 ${SC.cap}% 밑으로 남는 여유만큼 부족분을 받아 준다고 계산했습니다(실제 이용률 자료가 없어 추정). `
       + '외국인관광 도시민박은 객실 규모만 보여 줍니다(이용률 자료 없음). 여관·여인숙은 외국인이 잘 쓰지 않는 유형(외래관광객조사 모텔·여관 이용 2~3%)이라, 남는 부족을 리모델링·업종 전환으로 메운다면 이 재고의 몇 %가 필요한지를 규모 비교로만 보여 줍니다. 신축, 오피스 등 비숙박 건물의 용도 전환은 이 표에 없습니다.';
   }
+  // 야놀자리서치(2026.11) 보고서의 가정·추정값(보고서 표 2·5·6과 본문). 이 값은 보고서 인용이고, 옆 칸은 이 대시보드 자료로 잰 값
+  const YJ = { cap: 46100, seoul: [20800, 27700], hotelShare: 70, rooms: 30, seoul5: 3860, rest10: 14350, motel: [[1000, 7500], [2000, 18800], [3000, 33800]],
+    sell: 25, closeN: 5092, closeShare: 59.4, visit: 76.8, roomShare: 27.4, base: '2026년 정부 전망 2,300만 명 → 3,000만 명(+700만)' };
+  function renderScenYJ(pts, yH, A) {
+    const SY = meta.stock_years || [], yi = SY.length - 1;
+    $('sc-yj-card').hidden = !pts.length || yi < 0; if (!pts.length || yi < 0) return;
+    const f = v => fmt(Math.round(v)), pc1 = v => v.toFixed(1) + '%';
+    // 여관·여인숙 영업 시설·객실(가장 최근 연말, 업종 선택과 무관하게 전부)
+    const mo = T.map((t, i) => ['여관업', '여인숙업'].includes(t.name) ? i : -1).filter(i => i >= 0);
+    let mn = 0, mr = 0; S.forEach(sd => sd.stk.forEach(rows => (rows || []).forEach(r => { if (mo.includes(r[0])) { mn += r[1 + yi]; mr += r[1 + SY.length + yi]; } })));
+    const avg = mn ? mr / mn : null;
+    // 2020~2025년 폐업(인허가 기록): 숙박업(공중위생관리법) 가운데 여관업 비중
+    let cs = 0, cy = 0; for (const [, , t, y, , n] of close) if (y >= 2020 && y <= 2025 && T[t] && T[t].cat === '숙박업') { cs += n; if (T[t].name === '여관업') cy += n; }
+    const seoul = pts.find(p => p.sd === '서울'), rest = pts.filter(p => p.sd !== '서울'), restRooms = rest.reduce((a, p) => a + p.reg, 0);
+    const restRoom80 = rest.reduce((a, p) => a + Math.max(0, p.room80), 0), short = pts.filter(p => p.gap > 0);
+    const reg = sd => { const r = hoRows.find(x => x.year === yH && x.sido === sd && x.sgg === '' && x.grade === '등록'); return r ? r.rooms : null; };
+    const yI = ivs ? Object.keys(ivs.visit).sort().at(-1) : null;
+    // 외국인 숙박일 중 호텔 비중 = 호텔 이용 비중×호텔 숙박 기간 ÷ Σ(유형 이용 비중×유형 숙박 기간), 외래관광객조사 전국
+    const hs = ivs && ivs.lodge_nights ? Object.keys(ivs.lodge_nights).sort().map(y => { const sh = ivs.lodge[y], nt = ivs.lodge_nights[y]; if (!sh || !nt || !sh['호텔'] || !nt['호텔']) return null;
+      const ks = Object.keys(sh).filter(k => nt[k] != null), tot = ks.reduce((a, k) => a + sh[k] * nt[k], 0), nights = tot / ks.reduce((a, k) => a + sh[k], 0);
+      return { y, share: sh['호텔'] * nt['호텔'] / tot * 100, nights, use: sh['호텔'], hn: nt['호텔'] }; }).filter(Boolean) : [];
+    const hsN = hs.at(-1);
+    const rows = [
+      ['3천만 명 때 필요한 호텔 수용력', `전국 약 ${f(YJ.cap)}실 (추가 수요 환산, 순부족 아님)`, `부족한 시도의 순부족 합 ${f(short.reduce((a, p) => a + p.gap, 0))}실 (${short.map(p => p.sd).join('·') || '없음'})`, `보고서: ${YJ.base}, 객실 그대로 두고 추가 수요만. 대시보드: ${yH}년 ${fmt(Math.round(A / 1e4))}만 명 → 3,000만 명, 지금 객실의 80% 여유를 먼저 쓰고 남는 부족`],
+      ['서울 몫', `약 ${f(YJ.seoul[0])}~${f(YJ.seoul[1])}실 (전국의 45~60% 가정)`, seoul ? `${f(seoul.gap)}실 (순부족)` : '·', '같은 방향. 기준 연도·정의가 달라 크기 비교는 참고만'],
+      ['외국인 숙박일 중 호텔 비중', `${YJ.hotelShare}% (기준 시나리오 가정)`, hsN ? `${pc1(hsN.share)} (${hsN.y}년 실측)` : '숙박시설별 숙박 기간 자료 수집 대기', hsN ? `실측을 넣으면 보고서 기준 시나리오의 약 ${Math.round(hsN.share / YJ.hotelShare * 100)}%(약 ${f(YJ.cap * hsN.share / YJ.hotelShare)}실)로 줄어듦` : '실측이 낮으면 필요 호텔 수용력도 그만큼 작아짐'],
+      ['서울 기존 호텔 여유', `이용률 +5%p → 약 ${f(YJ.seoul5)}실`, seoul ? `이용률 ${pc1(seoul.occ)} → 80%까지 ${f(seoul.room80)}실` : '·', '보고서의 +5%p는 이용률 약 84%로 보고서의 80% 기준을 넘음'],
+      ['서울 외 기존 호텔 여유', `이용률 +10%p → 약 ${f(YJ.rest10)}실`, `시도별 80%까지 남은 객실 합 ${f(restRoom80)}실 (등록 ${f(restRooms)}실)`, '여유는 보고서 가정보다 크지만 외국인 방문이 적은 시도에 많음(위 시도 표)'],
+      ['모텔 곳당 객실', `${YJ.rooms}실 (가정)`, avg ? `${avg.toFixed(1)}실 (여관·여인숙 ${f(mn)}곳 ${f(mr)}실, ${SY[yi]}년 말)` : '·', '인허가 객실 기재값(빈 칸은 업종 중앙값)'],
+      ...YJ.motel.map(([n, c]) => [`모텔 ${f(n)}곳 전환 효과`, `약 ${f(c)}실`, avg ? `약 ${f(n * avg * YJ.sell / 100 / 0.8)}실` : '·', `같은 산식(객실 × 외국인 추가 판매 ${YJ.sell}% ÷ 80%)에 실제 곳당 객실만 바꿈`]),
+      ['2020~2025년 폐업 중 여관업', `${f(YJ.closeN)}곳 중 ${pc1(YJ.closeShare)}`, cs ? `${f(cs)}곳 중 ${f(cy)}곳, ${pc1(cy / cs * 100)}` : '·', '둘 다 행정안전부 인허가, 숙박업(공중위생관리법) 기준. 집계 시점만 다름'],
+      ['서울: 외국인 방문율 vs 객실 비중', `${YJ.visit}% vs ${YJ.roomShare}% (관광숙박업 = 호텔업 + 휴양콘도)`, yI && reg('서울') ? `${ivs.visit[yI]['서울']}% vs ${pc1(reg('서울') / reg('전국') * 100)} (호텔업만, ${yH}년)` : '·', '콘도를 빼면 서울 비중이 커짐. 분모가 달라 순서만 비교'],
+    ];
+    const head = ['항목', '보고서 (가정·추정)', '이 대시보드 (실측)', '메모'];
+    $('sc-yj').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + rows.map(r => `<tr>${r.map((c, i) => `<td${i === 2 ? ' style="font-weight:700"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('sc-yj', head, rows);
+    $('sc-yj-hotel').innerHTML = hs.length ? '<thead><tr><th>연도</th><th>호텔 이용 비중</th><th>호텔 숙박 기간</th><th>숙박시설 이용자 평균 숙박</th><th>숙박일 중 호텔 비중</th></tr></thead><tbody>'
+      + hs.map(h => `<tr><td>${h.y}</td><td>${pc1(h.use)}</td><td>${h.hn}박</td><td>${h.nights.toFixed(1)}박</td><td style="font-weight:700">${pc1(h.share)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td>외래관광객조사 숙박시설별 숙박 기간이 아직 들어오지 않았습니다(다음 정기 수집 때 들어옴).</td></tr></tbody>';
+    $('sc-yj-note').textContent = '숙박일 중 호텔 비중 = 주요 이용 숙박시설이 호텔인 응답 비중 × 호텔 숙박 기간 ÷ Σ(유형별 응답 비중 × 유형별 숙박 기간), 외래관광객조사 전국 전체 응답, 60박 이상 제외. 주요 이용 숙박시설(하나만 고르는 문항) 기준이라 여러 유형에 나눠 묵은 경우는 반영되지 않습니다. '
+      + '보고서 값은 원문 그대로 옮겼고(표 2·5·6과 본문), 보고서가 쓴 민간 자료(야놀자 분기 동향, CBRE, 쿠시먼)는 이 대시보드에 없습니다.';
+  }
   $('sc-seoul').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; scSeoul = b.dataset.v ? +b.dataset.v : null; renderScen(); });
+  /* ---------- 3T 상황판(종합 탭): 시점(숙소 증가 vs 방문 증가)·등급(호텔 등급별 이용률·요금)·지역(외국인 방문율 vs 호텔 객실 비중)과
+     규칙 기반 검토 신호. 기준값은 T3에 모으고 화면 설명도 여기서 만듦. 신호는 현장 확인·정책 검토를 위한 것이지 결론이 아님 ---------- */
+  const T3 = { surge: 20, surgeHi: 40, surgeMin: 1e5, gap: 10, gapHi: 25, roomMin: 300, decline: -10, dep: 30, depHi: 40 };
+  const T3_LV = { HIGH: ['우선 검토', 'var(--closed)', 0], MEDIUM: ['모니터링', '#b7791f', 1], INFO: ['참고', 'var(--muted)', 2] };
+  function render3T() {
+    const SY = meta.stock_years, ok = visits && SY && SY.length;
+    $('t3-card').hidden = !ok; if (!ok) return;
+    const P = visPeriods('y'), full = y => { const j = P.keys.indexOf(String(y)); return j >= 0 && !P.partial[j] ? j : -1; };
+    const y1 = SY.filter(y => full(y) >= 0).at(-1), y0 = y1 - 2;
+    if (!y1 || !SY.includes(y0)) { $('t3-card').hidden = true; return; }
+    const yv = (v, y, kinds = [0, 1]) => { const j = full(y); if (!v || j < 0) return null; let t = 0;
+      for (const i of P.idx[j]) for (const k of kinds) { if (v[k][i] == null) return null; t += v[k][i]; } return t; };
+    const useT = t => state.types.has(t), col = (y, rooms) => (rooms ? 1 + SY.length : 1) + SY.indexOf(y);
+    const stock = (si, gis, y, rooms) => { let t = 0; const sis = si < 0 ? S.map((_, i) => i) : [si];
+      for (const s of sis) (gis && si >= 0 ? gis : S[s].stk.map((_, gi) => gi)).forEach(gi => (S[s].stk[gi] || []).forEach(r => { if (useT(r[0])) t += r[col(y, rooms)]; }));
+      return t; };
+    const chg = (a, b) => a && b != null ? b / a - 1 : null, pc = v => v == null ? '·' : pct1(v), pp = v => v == null ? '·' : `${v >= 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(1)}%p`;
+    const man = v => v == null ? '·' : fmt(Math.round(v / 1e4)) + '만';
+    // ---- 검토 신호(전국 전부 계산, 화면은 고른 지역만) ----
+    const alerts = [], sggName = (si, gi) => `${S[si].name} ${S[si].sgg[gi]}`;
+    const mi = visits.m.map((_, i) => i).filter(i => visits.mfull[i]).slice(-3), ok3 = mi.length === 3 && mi[0] >= 12;
+    const m3 = arr => { if (!arr || !ok3) return null; const a = mi.map(i => arr[i]), b = mi.map(i => arr[i - 12]);
+      return a.concat(b).some(x => x == null) ? null : [a.reduce((p, q) => p + q, 0), b.reduce((p, q) => p + q, 0)]; };
+    const ymLab = k => `${k.slice(0, 4)}.${k.slice(4)}`, m3lab = ok3 ? `${ymLab(visits.m[mi[0]])}~${ymLab(visits.m[mi[2]])}` : '';
+    S.forEach((sd, si) => {
+      const surge = (arr, si, gi) => { const x = m3(arr); if (!x || x[1] < T3.surgeMin) return; const g = x[0] / x[1] - 1;
+        if (g * 100 >= T3.surge) alerts.push({ lv: g * 100 >= T3.surgeHi ? 'HIGH' : 'MEDIUM', si, gi, kind: '관광객 급증', mag: g,
+          what: `외지인 방문자 ${m3lab} ${pc(g)} (전년 같은 달 ${man(x[1])} → ${man(x[0])})`, act: '혼잡·수용 대응 검토, 행사·계절 요인 확인' }); };
+      if ((HO_SIDO[sd.name] || []).length < 2) surge(visits.msido[si], si, -1);  // 통합 시도는 광역 월별 값이 통합 전후로 이어지지 않아 시군구 신호만
+      sd.sgg.forEach((_, gi) => {
+        surge(visits.msgg[si] && visits.msgg[si][gi], si, gi);
+        const v = visits.sgg[si] && visits.sgg[si][gi], r0 = stock(si, [gi], y0, true), r1 = stock(si, [gi], y1, true);
+        const gd = chg(yv(v, y0), yv(v, y1)), gs = chg(r0, r1);
+        if (gd != null && gs != null && r0 >= T3.roomMin && (gs - gd) * 100 >= T3.gap)
+          alerts.push({ lv: (gs - gd) * 100 >= T3.gapHi ? 'HIGH' : 'MEDIUM', si, gi, kind: '공급 과잉 가능성', mag: gs - gd,
+            what: `객실 ${pc(gs)} vs 방문자 ${pc(gd)} (${y0}→${y1}년, 차이 ${pp(gs - gd)})`, act: '신규 인허가 추이·이용률 확인, 공급 지원 재검토' });
+        const n0 = stock(si, [gi], y0, false), n1 = stock(si, [gi], y1, false);
+        if (gd != null && gd * 100 <= T3.decline && n1 < n0)
+          alerts.push({ lv: 'INFO', si, gi, kind: '지역 관광 쇠퇴', mag: -gd,
+            what: `방문자 ${pc(gd)}, 숙소 ${fmt(n0)} → ${fmt(n1)}곳 (${y0}→${y1}년)`, act: '수요 창출 우선, 유휴 숙박시설 전환·정리 검토' });
+      });
+    });
+    for (const p of tyLast || []) if (p.ty === 'b') { const rg = tyRegion(p.sd);
+      alerts.push({ lv: 'HIGH', si: rg ? rg.si : -1, gi: -1, old: p.sd, kind: '공급 부족(병목형)', mag: p.occ,
+        what: `${p.sd} 호텔 이용률 ${p.occ.toFixed(1)}%, 평균 요금 ${pc(p.dAdr)} (전국보다 빠름)`, act: '용도 전환·중저가 객실 공급, 대체 숙박 활용 검토' }); }
+    if (arrivals && arrivals.top && arrivals.top.length) {
+      const n = arrivals.total.length, tot = arrivals.total.slice(-12).reduce((p, q) => p + q, 0), top = arrivals.top[0], sh = top.n.slice(-12).reduce((p, q) => p + q, 0) / tot;
+      if (sh * 100 >= T3.dep) alerts.push({ lv: sh * 100 >= T3.depHi ? 'HIGH' : 'MEDIUM', si: -1, gi: -1, nat: true, kind: '시장 의존', mag: sh,
+        what: `최근 12개월 방한 외래관광객의 ${(sh * 100).toFixed(1)}%가 ${top.name} (${ymLab(arrivals.months[n - 12])}~${ymLab(arrivals.months[n - 1])})`, act: '국적 다변화 마케팅, 특정 시장 충격 대비' }); }
+    // ---- 고른 지역 ----
+    const cur = U ? { si: -1, gi: -1 } : curReg(), si = cur.si, gis = si >= 0 ? gisOf(cur) : null;
+    const hoOld = si < 0 ? '전국' : (() => { const xs = HO_SIDO[S[si].name] || []; if (xs.length < 2) return xs[0];
+      const nm = gis && gis.length ? S[si].sgg[gis[0]] : null; return nm && TY_GJ.has(nm) ? '광주' : xs.at(-1); })();
+    const mine = alerts.filter(a => si < 0 ? true : a.nat ? false : a.si === si && (a.gi < 0 ? (!a.old || a.old === hoOld || (HO_SIDO[S[si].name] || []).length < 2) : !gis || gis.includes(a.gi)))
+      .sort((a, b) => T3_LV[a.lv][2] - T3_LV[b.lv][2] || b.mag - a.mag);
+    const v = visOf(cur), v1 = yv(v, y1), vp = yv(v, y1 - 1), f1 = yv(v, y1, [1]), fp = yv(v, y1 - 1, [1]);
+    const r0 = stock(si, gis, y0, true), r1 = stock(si, gis, y1, true), gs = chg(r0, r1), gd = chg(yv(v, y0), v1), gap = gs != null && gd != null ? gs - gd : null;
+    const ho = (g, y) => hoRows && hoRows.find(r => r.year === y && r.sido === hoOld && r.sgg === '' && r.grade === g);
+    const yH = hoRows ? [...new Set(hoRows.map(r => r.year))].sort() : [], hN = yH.at(-1), h0 = yH[0], hAll = hN && ho('전체', hN);
+    const grades = hN ? HO_GRADES.map(g => [g, ho(g, h0), ho(g, hN)]).filter(([, a, b]) => b && b.n >= HO_MIN && b.occ != null) : [];
+    const topOcc = grades.slice().sort((a, b) => b[2].occ - a[2].occ)[0];
+    const adrUp = grades.filter(([, a, b]) => a && a.n >= HO_MIN && a.adr && b.adr).map(([g, a, b]) => [g, b.adr / a.adr - 1]).sort((a, b) => b[1] - a[1])[0];
+    const adrAll = hAll && ho('전체', h0) ? hAll.adr / ho('전체', h0).adr - 1 : null;
+    const yI = ivs ? Object.keys(ivs.visit).sort().at(-1) : null, terr = hoOld === '전국' ? '서울' : hoOld;
+    const vis = yI ? ivs.visit[yI][terr] : null;
+    const regOf = sd => { const r = hoRows && hoRows.find(x => x.year === hN && x.sido === sd && x.sgg === '' && x.grade === '등록'); return r ? r.rooms : null; };
+    const roomSh = regOf(terr) && regOf('전국') ? regOf(terr) / regOf('전국') : null;
+    const sig = (val, hi, lo) => val == null ? '' : val >= hi ? ' 🔴' : val <= lo ? ' 🟢' : ' 🟡';
+    const sub = si < 0 ? '전국' : regionName();
+    $('t3-sub').textContent = `${sub} · 시점 ${y0}→${y1}년(선택 업종 객실, 외지인+외국인 방문자 연인원) · 등급 ${h0 || ''}→${hN || ''}년 호텔업 운영현황${hoOld && hoOld !== '전국' ? `(${hoOld})` : '(전국)'} · 지역 ${yI || ''}년 외래관광객조사`;
+    const K = [
+      [v1 == null ? '-' : man(v1), `방문자 연인원 ${y1}년 (전년 대비 ${pc(chg(vp, v1))})`],
+      [f1 == null ? '-' : man(f1), `외국인 방문자 ${y1}년 (전년 대비 ${pc(chg(fp, f1))})`],
+      [r1 ? fmt(Math.round(r1)) + '실' : '-', `영업 숙소 객실 ${y1}년 말 (${y0}년 대비 ${pc(gs)})`],
+      [gap == null ? '-' : pp(gap) + sig(gap * 100, T3.gap, -T3.gap), `시점: 객실 증가율 − 방문 증가율 (${y0}→${y1}, ±${T3.gap}%p 밖이면 과잉🔴·부족🟢 쪽 신호)`],
+      [hAll ? hAll.occ.toFixed(1) + '%' + sig(hAll.occ, 75, 55) : '-', `등급: 호텔 이용률 ${hN || ''}년${topOcc ? ` · 가장 찬 등급 ${topOcc[0]} ${topOcc[2].occ.toFixed(1)}%` : ''} (75% 이상🔴, 55% 미만🟢)`],
+      [adrAll == null ? '-' : pc(adrAll), `등급: 평균 요금 ${h0 || ''}→${hN || ''}년${adrUp ? ` · 가장 오른 등급 ${adrUp[0]} ${pc(adrUp[1])}` : ''}`],
+      [vis == null ? '-' : `${vis}% vs ${roomSh == null ? '·' : (roomSh * 100).toFixed(1) + '%'}`, `지역: ${terr} 외국인 방문율 vs 전국 등록 호텔 객실 중 ${terr} 비중 (분모가 달라 크기 말고 차이만 볼 것)`],
+      [`${mine.length}건`, `검토 신호 (우선 검토 ${mine.filter(a => a.lv === 'HIGH').length}건)`],
+    ];
+    $('t3-kpis').innerHTML = K.map(k => `<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+    // 이번에 달라진 것: 최근 완결 월 방문, 최근 365일 인허가·폐업, 신호 요약
+    const lastM = visits.m.map((_, i) => i).filter(i => visits.mfull[i]).at(-1), news = [];
+    // 월별 값: 시군구 고르면 그 시군구(들) 합, 광역은 광역 값, 전국·통합 시도(전남광주)는 시군구 합(광역 값이 통합 전후로 이어지지 않음).
+    // 시군구 합은 시군구를 넘나든 방문자가 겹쳐 세지만 전년 같은 달과의 비교에는 일관됨
+    const sggOf = s => S[s].sgg.map((_, gi) => visits.msgg[s] && visits.msgg[s][gi]).filter(Boolean);
+    const merged = si >= 0 && (HO_SIDO[S[si].name] || []).length > 1, mSum = si < 0 || (merged && !gis);
+    // 시군구 합은 두 달 모두 값이 있는 시군구만 더함(2026년에 새로 생긴 인천 구처럼 전년 값이 없는 곳은 뺌)
+    const pair = arrs => { let a = 0, b = 0, k = 0; for (const x of arrs) if (x && x[lastM] != null && x[lastM - 12] != null) { a += x[lastM]; b += x[lastM - 12]; k++; } return k ? [a, b] : null; };
+    const mPair = lastM >= 12 ? (si < 0 ? pair(S.flatMap((_, s) => sggOf(s))) : gis ? pair(gis.map(gi => visits.msgg[si] && visits.msgg[si][gi])) : merged ? pair(sggOf(si))
+      : visits.msido[si] && visits.msido[si][lastM] != null && visits.msido[si][lastM - 12] != null ? [visits.msido[si][lastM], visits.msido[si][lastM - 12]] : null) : null;
+    if (mPair && mPair[1]) news.push(`${ymLab(visits.m[lastM])} 외지인 방문자${mSum ? '(시군구 합)' : ''} ${man(mPair[0])}, 전년 같은 달보다 ${pc(mPair[0] / mPair[1] - 1)}`);
+    let nw = 0, cl = 0; const sis = si < 0 ? S.map((_, i) => i) : [si];
+    for (const s of sis) (gis && si >= 0 ? gis : S[s].sgg.map((_, gi) => gi)).forEach(gi => { const x = r12Of(s, gi); nw += x.nw; cl += x.cl; });
+    news.push(`최근 365일 신규 인허가 ${fmt(nw)}곳, 폐업 ${fmt(cl)}곳 (순${nw >= cl ? '증' : '감'} ${fmt(Math.abs(nw - cl))}곳, 선택 업종)`);
+    news.push(mine.length ? `검토 신호 ${mine.length}건: ${Object.entries(mine.reduce((o, a) => (o[a.kind] = (o[a.kind] || 0) + 1, o), {})).map(([k, n]) => `${k} ${n}`).join(', ')}` : '검토 신호 없음');
+    $('t3-news').innerHTML = news.map(x => `<li>${esc(x)}</li>`).join('');
+    const MAX = 20, shown = mine.slice(0, MAX);
+    $('t3-alert-title').textContent = `검토 신호 (${sub}${mine.length > MAX ? ` · 상위 ${MAX}건, 전체 ${mine.length}건은 CSV` : ''})`;
+    const where = a => a.nat ? '전국' : a.gi >= 0 ? sggName(a.si, a.gi) : a.old ? `${a.old}${S[a.si] && S[a.si].name.startsWith(a.old) ? '' : ` (${S[a.si] ? S[a.si].name : ''})`}` : S[a.si].name;
+    $('t3-alerts').innerHTML = shown.length ? '<thead><tr><th>단계</th><th>신호</th><th>지역</th><th>근거</th><th>검토할 일</th></tr></thead><tbody>' + shown.map(a =>
+      `<tr><td style="color:${T3_LV[a.lv][1]};font-weight:700">${T3_LV[a.lv][0]}</td><td>${esc(a.kind)}</td><td>${esc(where(a))}</td><td>${esc(a.what)}</td><td>${esc(a.act)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td>이 지역에서 기준을 넘은 신호가 없습니다.</td></tr></tbody>';
+    csvSet('t3-alerts', ['단계', '신호', '지역', '근거', '검토할 일'], mine.map(a => [T3_LV[a.lv][0], a.kind, where(a), a.what, a.act]));
+    $('t3-note').textContent = `신호 기준(연구용): 관광객 급증 = 최근 완결 3개월(${m3lab}) 외지인 방문자가 전년 같은 달보다 ${T3.surge}% 이상(${T3.surgeHi}% 이상이면 우선 검토, 전년 3개월 ${man(T3.surgeMin)} 미만 지역 제외) · `
+      + `공급 과잉 가능성 = ${y0}→${y1}년 객실 증가율이 방문자 증가율보다 ${T3.gap}%p 이상 높음(${T3.gapHi}%p 이상 우선 검토, 시작 객실 ${T3.roomMin}실 미만 제외) · 공급 부족 = 시도 유형이 병목형(수급 균형 탭) · `
+      + `지역 관광 쇠퇴 = 방문자 ${Math.abs(T3.decline)}% 이상 감소하고 숙소가 순감 · 시장 의존 = 최근 12개월 방한 외래관광객 중 1위 국적 비중 ${T3.dep}% 이상(${T3.depHi}% 이상 우선 검토, 전국만). `
+      + '신호는 기준을 넘었다는 사실일 뿐 원인이나 정책 결론이 아니며, 행사·계절·통계 개편 같은 요인을 현장에서 확인해야 합니다. 객실은 인허가 기록(빈 칸은 업종 중앙값), 방문자는 이동통신 기반 연인원, 호텔 지표는 응답 호텔업만입니다. '
+      + '등급·지역 지표는 시도 단위 자료라 시군구를 고르면 그 시도 값을 보여 줍니다. 시점·등급·지역(3T) 틀은 야놀자리서치 「인바운드 3,000만 시대를 위한 숙박산업 전략」(2026.11)을 따랐습니다.';
+  }
+
   $('ho-met').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hoMet = b.dataset.v;
     document.querySelectorAll('#ho-met button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderHotel(); });
 
@@ -2549,13 +2705,13 @@
     if (hiP('fshare')) L.push(`외국인 방문자 비중이 ${F.fshare(me.fshare)}로 높습니다.`);
     if (loP('fdens') && me.fshare != null && P.fshare != null && P.fshare >= .5) L.push(`외국인 방문자에 비해 숙소가 적은 편입니다(외국인 방문자 연인원 100만 명당 ${F.fdens(me.fdens)}, ${peerName} 하위 ${Math.max(1, Math.round(P.fdens * 100))}%).`);
     $('sum-text').innerHTML = L.map(x => `<li>${esc(x)}</li>`).join('');
-    $('sum-table').innerHTML = '<thead><tr><th style="text-align:left">영역</th><th>지표</th><th>신뢰 수준</th><th>값</th><th>' + (peerLevel ? esc(peerName) + ' 중 백분위' : '백분위') + '</th><th>' + (peerLevel ? esc(peerName) + ' 중위' : '중위') + '</th><th>전국 전체</th><th style="text-align:left">무슨 뜻인가요</th><th style="text-align:left">산식</th><th style="text-align:left">근거</th></tr></thead><tbody>'
-      + OV.map(([k, nm, f, formula, src]) => `<tr><td style="text-align:left">${esc(OV_META[k].area)}</td><td>${esc(nm)}</td><td title="${esc(IND.tiers[OV_META[k].tier] || '')}">${esc(OV_META[k].tier)}</td><td>${me[k] == null ? '-' : f(me[k])}</td><td>${P[k] == null ? '-' : Math.round(P[k] * 100)}</td><td>${median(k) == null ? '-' : f(median(k))}</td><td>${(natP || me)[k] == null ? '-' : f((natP || me)[k])}</td><td style="text-align:left;white-space:normal;min-width:240px">${esc(OV_EASY[k] || '')}</td><td style="text-align:left;white-space:normal">${esc(formula)}</td><td style="text-align:left;white-space:normal;color:var(--muted)">${esc(src)}</td></tr>`).join('') + '</tbody>';
+    $('sum-table').innerHTML = '<thead><tr><th style="text-align:left">영역</th><th>지표</th><th>신뢰 수준</th><th>값</th><th>' + (peerLevel ? esc(peerName) + ' 중 백분위' : '백분위') + '</th><th>' + (peerLevel ? esc(peerName) + ' 중위' : '중위') + '</th><th>전국 전체</th><th style="text-align:left">무슨 뜻인가요</th><th style="text-align:left">정책에 쓰는 법</th><th style="text-align:left">해석할 때 주의</th><th style="text-align:left">산식</th><th style="text-align:left">단위 · 갱신 · 공간</th><th style="text-align:left">근거</th></tr></thead><tbody>'
+      + OV.map(([k, nm, f, formula, src]) => `<tr><td style="text-align:left">${esc(OV_META[k].area)}</td><td>${esc(nm)}</td><td title="${esc(IND.tiers[OV_META[k].tier] || '')}">${esc(OV_META[k].tier)}</td><td>${me[k] == null ? '-' : f(me[k])}</td><td>${P[k] == null ? '-' : Math.round(P[k] * 100)}</td><td>${median(k) == null ? '-' : f(median(k))}</td><td>${(natP || me)[k] == null ? '-' : f((natP || me)[k])}</td><td style="text-align:left;white-space:normal;min-width:240px">${esc(OV_EASY[k] || '')}</td><td style="text-align:left;white-space:normal;min-width:220px">${esc(OV_META[k].use || '')}</td><td style="text-align:left;white-space:normal;min-width:200px;color:var(--muted)">${esc(OV_META[k].limit || '')}</td><td style="text-align:left;white-space:normal">${esc(formula)}</td><td style="text-align:left;white-space:normal;color:var(--muted)">${esc([OV_META[k].unit, OV_META[k].freq, OV_META[k].level].filter(Boolean).join(' · '))}</td><td style="text-align:left;white-space:normal;color:var(--muted)">${esc(src)}</td></tr>`).join('') + '</tbody>';
     $('sum-note').textContent = '백분위는 비교 대상 중 이 값보다 작은 곳의 비율입니다(같은 값은 절반만 셈, 100에 가까울수록 값이 큼). 중위는 비교 대상을 값 순으로 세웠을 때 한가운데 값으로, 막대의 가운데 눈금입니다. 전국 전체는 전국을 한 지역으로 보고 계산한 값입니다(시군구마다 크기가 달라 중위와 다를 수 있음). 값이 크다고 좋은 것은 아니며, 정책 목적에 따라 해석하세요. '
       + '인구 기반 지표는 행정안전부 행정동별 주민등록 인구(월말, 거주불명자·재외국민 포함)로 계산합니다. '
       + '신뢰 수준: ' + Object.entries(IND.tiers).map(([k, v]) => `${k} = ${v}`).join(', ') + '.';
-    csvSet('sum-table', ['지역', '영역', '지표', '신뢰 수준', '값', '백분위', `${peerLevel ? peerName + ' ' : ''}중위`, '전국 전체', '설명', '산식', '근거'], OV.map(([k, nm, , formula, src]) => [regLabel(r), OV_META[k].area, nm, OV_META[k].tier, me[k] == null ? '' : +me[k].toFixed(4), P[k] == null ? '' : Math.round(P[k] * 100),
-      median(k) == null ? '' : +median(k).toFixed(4), (natP || me)[k] == null ? '' : +(natP || me)[k].toFixed(4), OV_EASY[k] || '', formula, src]));
+    csvSet('sum-table', ['지역', '영역', '지표', '신뢰 수준', '값', '백분위', `${peerLevel ? peerName + ' ' : ''}중위`, '전국 전체', '설명', '정책에 쓰는 법', '해석할 때 주의', '산식', '단위', '갱신 주기', '공간 단위', '근거'], OV.map(([k, nm, , formula, src]) => [regLabel(r), OV_META[k].area, nm, OV_META[k].tier, me[k] == null ? '' : +me[k].toFixed(4), P[k] == null ? '' : Math.round(P[k] * 100),
+      median(k) == null ? '' : +median(k).toFixed(4), (natP || me)[k] == null ? '' : +(natP || me)[k].toFixed(4), OV_EASY[k] || '', OV_META[k].use || '', OV_META[k].limit || '', formula, OV_META[k].unit || '', OV_META[k].freq || '', OV_META[k].level || '', src]));
   }
   $('sum-print').onclick = () => print();
   // 전체 시군구의 종합 지표를 한 파일로(선택한 업종 기준, 누를 때 계산)

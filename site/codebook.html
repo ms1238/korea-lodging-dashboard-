@@ -102,8 +102,8 @@ code{font-size:12.5px;background:var(--panel);border:1px solid var(--line);borde
   <h2>종합 지표 정의</h2>
   <p>대시보드 '지역 진단 → 종합'의 지표입니다. 이 표와 대시보드는 같은 정의 파일(<a href="indicators.json">indicators.json</a>)을 읽습니다. 신뢰 수준은 <span id="tier-legend"></span></p>
   <div class="tablewrap"><table>
-    <thead><tr><th>영역</th><th>지표</th><th>신뢰 수준</th><th>산식</th><th>근거</th></tr></thead>
-    <tbody id="ind-body"><tr><td colspan="5">불러오는 중…</td></tr></tbody>
+    <thead><tr><th>영역</th><th>지표</th><th>신뢰 수준</th><th>산식</th><th>단위 · 갱신 · 공간</th><th>정책에 쓰는 법</th><th>해석할 때 주의</th><th>근거</th></tr></thead>
+    <tbody id="ind-body"><tr><td colspan="8">불러오는 중…</td></tr></tbody>
   </table></div>
   <p class="muted">산식의 연도는 대시보드에서 계산 시점에 맞춰 바뀝니다(예: '지난해'는 다 끝난 가장 최근 연도). 위치 기반 지표는 위치가 정확한(위치근사 = 0) 영업 숙소만 셉니다.</p>
 </section>
@@ -189,8 +189,8 @@ fetch('indicators.json').then(r => r.json()).then(d => {
   const words = { C0: '6년 전', C1: '4년 전', SS_Y0: '4년 전', SS_Y1: '지난해', Y1: '지난해', POP: '최근 월' };
   document.getElementById('tier-legend').textContent = Object.entries(d.tiers).map(([k, v]) => `${k} = ${v}`).join(', ') + '.';
   document.getElementById('ind-body').innerHTML = d.areas.flatMap(a => d.list.filter(x => x.area === a)).map(x =>
-    `<tr><td>${esc(x.area)}</td><td>${esc(x.name)}</td><td>${esc(x.tier)}</td><td>${esc(x.formula.replace(/\{(\w+)\}/g, (m, k) => words[k] || m))}</td><td>${esc(x.source)}</td></tr>`).join('');
-}).catch(() => { document.getElementById('ind-body').innerHTML = '<tr><td colspan="5">지표 정의를 불러오지 못했습니다. indicators.json을 직접 여세요.</td></tr>'; });
+    `<tr><td>${esc(x.area)}</td><td>${esc(x.name)}</td><td>${esc(x.tier)}</td><td>${esc(x.formula.replace(/\{(\w+)\}/g, (m, k) => words[k] || m))}</td><td>${esc([x.unit, x.freq, x.level].filter(Boolean).join(' · '))}</td><td>${esc(x.use || '')}</td><td>${esc(x.limit || '')}</td><td>${esc(x.source)}</td></tr>`).join('');
+}).catch(() => { document.getElementById('ind-body').innerHTML = '<tr><td colspan="8">지표 정의를 불러오지 못했습니다. indicators.json을 직접 여세요.</td></tr>'; });
 </script>
 </body>
 </html>
