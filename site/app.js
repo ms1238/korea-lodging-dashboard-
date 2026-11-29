@@ -1428,7 +1428,7 @@
       // 유형별 객실-박 ∝ 이용 비중 × 그 유형의 숙박 기간(전국 값, 없으면 호텔과 같다고 봄)
       const ln = ivs && ivs.lodge_nights && ivs.lodge_nights[yLN], nr = t => ln && ln[t] && ln['호텔'] ? ln[t] / ln['호텔'] : 1;
       const oSum = other.reduce((p, [t, v]) => p + v * nr(t), 0);
-      return { sd, kk, reg: reg.rooms, occ: a.occ, fr: a.fr, occ2: a.occ * (1 + a.fr / 100 * (kk - 1)), extra, need, gap: need - reg.rooms,
+      return { sd, kk, reg: reg.rooms, occ: a.occ, fr: a.fr, occ2: a.occ * (1 + a.fr / 100 * (kk - 1)), extra, need, gap: need - reg.rooms, room80: reg.rooms * (SC.cap - a.occ) / SC.cap,
         visit: yI ? ivs.visit[yI][sd] : null, nights: yI && ivs.nights[yI] ? ivs.nights[yI][sd] : null, h, other,
         extraOther: h ? extra * oSum / h : null }; }).filter(Boolean).sort((p, q) => q.gap - p.gap);
     const cur = U ? null : curReg(), sel = cur && cur.si >= 0 ? HO_SIDO[S[cur.si].name] || [] : [];
@@ -1436,6 +1436,7 @@
     $('sc-sub').textContent = `${yH}년 방한 외래관광객 ${man(A)}만 명 → 3천만 명(×${k.toFixed(2)}) · 외국인 숙박만 늘고 내국인은 그대로 · 이용률 ${SC.cap}%를 넘지 않으려면 · 조사 구성비 ${yI || '없음'}년`
       + (scSeoul == null ? '' : ` · 분산: 서울 방문율 ${vS}% → ${scSeoul}%, 다른 시도 외국인 ×${(1 + (vS - scSeoul) / vO).toFixed(2)} 추가`);
     renderScenAbs(pts.filter(p => p.gap > 0), yH, sel);
+    renderScenYJ(pts, yH, A);
     $('sc-kpis').innerHTML = [
       [`${fmt(Math.round(short.reduce((p, q) => p + q.gap, 0)))}실`, `호텔 객실이 모자라는 시도 ${short.length}곳의 부족분 합계`],
       [short.length ? esc(short.slice(0, 3).map(p => p.sd).join('·')) : '없음', '부족이 큰 순'],
@@ -1443,18 +1444,18 @@
       [`${fmt(Math.round(pts.reduce((p, q) => p + (q.extraOther || 0), 0) / 1e4))}만`, '호텔 외 영업 숙박시설로 갈 추가 수요(객실-박 환산, 조사 구성비 기준)'],
     ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
     $('sc-title').textContent = `시도별 호텔 객실 과부족 (부족 큰 순, ${yH}년 호텔 실적 기준)`;
-    const head = ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}`, '외국인 비중', '3천만 때 이용률(객실 그대로)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
+    const head = ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}`, `지금 ${SC.cap}%까지 남은 객실`, '외국인 비중', '3천만 때 이용률(객실 그대로)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
       `외국인 방문율 ${yI || ''}`, '시도 내 숙박(박)', '호텔 이용 비중', '호텔 외 영업 숙박 주요 유형', '호텔 외 추가 수요(만 객실-박)'];
     const pc = v => v == null ? '·' : v.toFixed(1) + '%';
     $('sc-table').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + pts.map(p =>
-      `<tr${sel.includes(p.sd) ? ' class="sum"' : ''}><td>${p.sd}</td><td>${fmt(p.reg)}</td><td>${pc(p.occ)}</td><td>${pc(p.fr)}</td>`
+      `<tr${sel.includes(p.sd) ? ' class="sum"' : ''}><td>${p.sd}</td><td>${fmt(p.reg)}</td><td>${pc(p.occ)}</td><td style="${p.room80 < 0 ? 'color:var(--closed)' : ''}">${p.room80 >= 0 ? '' : '−'}${fmt(Math.abs(Math.round(p.room80)))}</td><td>${pc(p.fr)}</td>`
       + `<td style="${p.occ2 >= 100 ? 'color:var(--closed);font-weight:700' : p.occ2 >= SC.cap ? 'color:var(--closed)' : ''}">${pc(p.occ2)}</td><td>${fmt(Math.round(p.need))}</td>`
       + `<td style="${p.gap > 0 ? 'color:var(--closed);font-weight:700' : 'color:var(--ok)'}">${p.gap > 0 ? '+' : '−'}${fmt(Math.abs(Math.round(p.gap)))}</td>`
       + `<td>${pc(p.visit)}</td><td>${p.nights == null ? '·' : p.nights.toFixed(1)}</td><td>${pc(p.h)}</td>`
       + `<td>${p.other.length ? esc(p.other.slice(0, 2).map(([t, v]) => `${SC_TYPES[t]} ${v.toFixed(1)}%`).join(', ')) : '·'}</td><td>${p.extraOther == null ? '·' : man(p.extraOther)}</td></tr>`).join('') + '</tbody>';
-    csvSet('sc-table', ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}(%)`, '외국인 비중(%)', '3천만 때 이용률(%)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
+    csvSet('sc-table', ['시도', `등록 호텔 객실 ${yH}`, `이용률 ${yH}(%)`, `지금 ${SC.cap}%까지 남은 객실`, '외국인 비중(%)', '3천만 때 이용률(%)', `${SC.cap}% 유지에 필요한 객실`, '과부족(실)',
       `외국인 방문율 ${yI || ''}(%)`, '시도 내 숙박(박)', '호텔 이용 비중(%)', '호텔 외 영업 숙박 주요 유형', '호텔 외 추가 수요(객실-박)'],
-      pts.map(p => [p.sd, p.reg, p.occ, p.fr, +p.occ2.toFixed(2), Math.round(p.need), Math.round(p.gap), p.visit ?? '', p.nights ?? '', p.h ?? '',
+      pts.map(p => [p.sd, p.reg, p.occ, Math.round(p.room80), p.fr, +p.occ2.toFixed(2), Math.round(p.need), Math.round(p.gap), p.visit ?? '', p.nights ?? '', p.h ?? '',
         p.other.slice(0, 2).map(([t, v]) => `${SC_TYPES[t]} ${v}%`).join(', '), p.extraOther == null ? '' : Math.round(p.extraOther)]));
     $('sc-note').innerHTML = `계산: 지금 팔리는 호텔 객실-박 = 그해 말 등록 호텔업 객실 × 365 × 이용률(응답 호텔 값을 등록 객실 전체에 적용). 이 가운데 외국인 비중만큼이 3천만 ÷ ${yH}년 방한 외래관광객(${man(A)}만 명) 배로 늘고, 내국인 몫과 시도별 분포는 그대로라고 가정합니다. `
       + `'3천만 때 이용률'은 객실을 하나도 늘리지 않을 때의 값이고 100%를 넘으면 물리적으로 받을 수 없다는 뜻입니다. 필요한 객실은 이용률 ${SC.cap}%(성수기 여유를 남기는 연구용 가정)를 넘지 않는 객실 수입니다. `
@@ -1487,6 +1488,48 @@
     csvSet('sc-abs', head, rows.map(r => [r.sd, Math.round(r.gap), r.hot, +r.occ2p.toFixed(2), Math.round(r.absorb), Math.round(r.left), r.minbak, r.mo, r.mo ? +(r.left / r.mo * 100).toFixed(1) : '']));
     $('sc-abs-note').textContent = `객실은 인허가 기록의 ${yH}년 말 영업 객실(빈 칸은 업종 중앙값)입니다. 일반호텔·생활숙박시설은 호텔업 운영현황에 없는 호텔형 객실이라, 같은 시도 미등급 호텔(응답 3곳 미만이면 시도 호텔 전체)과 이용률·외국인 비중이 같다고 보고 3천만 때도 이용률 ${SC.cap}% 밑으로 남는 여유만큼 부족분을 받아 준다고 계산했습니다(실제 이용률 자료가 없어 추정). `
       + '외국인관광 도시민박은 객실 규모만 보여 줍니다(이용률 자료 없음). 여관·여인숙은 외국인이 잘 쓰지 않는 유형(외래관광객조사 모텔·여관 이용 2~3%)이라, 남는 부족을 리모델링·업종 전환으로 메운다면 이 재고의 몇 %가 필요한지를 규모 비교로만 보여 줍니다. 신축, 오피스 등 비숙박 건물의 용도 전환은 이 표에 없습니다.';
+  }
+  // 야놀자리서치(2026.11) 보고서의 가정·추정값(보고서 표 2·5·6과 본문). 이 값은 보고서 인용이고, 옆 칸은 이 대시보드 자료로 잰 값
+  const YJ = { cap: 46100, seoul: [20800, 27700], hotelShare: 70, rooms: 30, seoul5: 3860, rest10: 14350, motel: [[1000, 7500], [2000, 18800], [3000, 33800]],
+    sell: 25, closeN: 5092, closeShare: 59.4, visit: 76.8, roomShare: 27.4, base: '2026년 정부 전망 2,300만 명 → 3,000만 명(+700만)' };
+  function renderScenYJ(pts, yH, A) {
+    const SY = meta.stock_years || [], yi = SY.length - 1;
+    $('sc-yj-card').hidden = !pts.length || yi < 0; if (!pts.length || yi < 0) return;
+    const f = v => fmt(Math.round(v)), pc1 = v => v.toFixed(1) + '%';
+    // 여관·여인숙 영업 시설·객실(가장 최근 연말, 업종 선택과 무관하게 전부)
+    const mo = T.map((t, i) => ['여관업', '여인숙업'].includes(t.name) ? i : -1).filter(i => i >= 0);
+    let mn = 0, mr = 0; S.forEach(sd => sd.stk.forEach(rows => (rows || []).forEach(r => { if (mo.includes(r[0])) { mn += r[1 + yi]; mr += r[1 + SY.length + yi]; } })));
+    const avg = mn ? mr / mn : null;
+    // 2020~2025년 폐업(인허가 기록): 숙박업(공중위생관리법) 가운데 여관업 비중
+    let cs = 0, cy = 0; for (const [, , t, y, , n] of close) if (y >= 2020 && y <= 2025 && T[t] && T[t].cat === '숙박업') { cs += n; if (T[t].name === '여관업') cy += n; }
+    const seoul = pts.find(p => p.sd === '서울'), rest = pts.filter(p => p.sd !== '서울'), restRooms = rest.reduce((a, p) => a + p.reg, 0);
+    const restRoom80 = rest.reduce((a, p) => a + Math.max(0, p.room80), 0), short = pts.filter(p => p.gap > 0);
+    const reg = sd => { const r = hoRows.find(x => x.year === yH && x.sido === sd && x.sgg === '' && x.grade === '등록'); return r ? r.rooms : null; };
+    const yI = ivs ? Object.keys(ivs.visit).sort().at(-1) : null;
+    // 외국인 숙박일 중 호텔 비중 = 호텔 이용 비중×호텔 숙박 기간 ÷ Σ(유형 이용 비중×유형 숙박 기간), 외래관광객조사 전국
+    const hs = ivs && ivs.lodge_nights ? Object.keys(ivs.lodge_nights).sort().map(y => { const sh = ivs.lodge[y], nt = ivs.lodge_nights[y]; if (!sh || !nt || !sh['호텔'] || !nt['호텔']) return null;
+      const ks = Object.keys(sh).filter(k => nt[k] != null), tot = ks.reduce((a, k) => a + sh[k] * nt[k], 0), nights = tot / ks.reduce((a, k) => a + sh[k], 0);
+      return { y, share: sh['호텔'] * nt['호텔'] / tot * 100, nights, use: sh['호텔'], hn: nt['호텔'] }; }).filter(Boolean) : [];
+    const hsN = hs.at(-1);
+    const rows = [
+      ['3천만 명 때 필요한 호텔 수용력', `전국 약 ${f(YJ.cap)}실 (추가 수요 환산, 순부족 아님)`, `부족한 시도의 순부족 합 ${f(short.reduce((a, p) => a + p.gap, 0))}실 (${short.map(p => p.sd).join('·') || '없음'})`, `보고서: ${YJ.base}, 객실 그대로 두고 추가 수요만. 대시보드: ${yH}년 ${fmt(Math.round(A / 1e4))}만 명 → 3,000만 명, 지금 객실의 80% 여유를 먼저 쓰고 남는 부족`],
+      ['서울 몫', `약 ${f(YJ.seoul[0])}~${f(YJ.seoul[1])}실 (전국의 45~60% 가정)`, seoul ? `${f(seoul.gap)}실 (순부족)` : '·', '같은 방향. 기준 연도·정의가 달라 크기 비교는 참고만'],
+      ['외국인 숙박일 중 호텔 비중', `${YJ.hotelShare}% (기준 시나리오 가정)`, hsN ? `${pc1(hsN.share)} (${hsN.y}년 실측)` : '숙박시설별 숙박 기간 자료 수집 대기', hsN ? `실측을 넣으면 보고서 기준 시나리오의 약 ${Math.round(hsN.share / YJ.hotelShare * 100)}%(약 ${f(YJ.cap * hsN.share / YJ.hotelShare)}실)로 줄어듦` : '실측이 낮으면 필요 호텔 수용력도 그만큼 작아짐'],
+      ['서울 기존 호텔 여유', `이용률 +5%p → 약 ${f(YJ.seoul5)}실`, seoul ? `이용률 ${pc1(seoul.occ)} → 80%까지 ${f(seoul.room80)}실` : '·', '보고서의 +5%p는 이용률 약 84%로 보고서의 80% 기준을 넘음'],
+      ['서울 외 기존 호텔 여유', `이용률 +10%p → 약 ${f(YJ.rest10)}실`, `시도별 80%까지 남은 객실 합 ${f(restRoom80)}실 (등록 ${f(restRooms)}실)`, '여유는 보고서 가정보다 크지만 외국인 방문이 적은 시도에 많음(위 시도 표)'],
+      ['모텔 곳당 객실', `${YJ.rooms}실 (가정)`, avg ? `${avg.toFixed(1)}실 (여관·여인숙 ${f(mn)}곳 ${f(mr)}실, ${SY[yi]}년 말)` : '·', '인허가 객실 기재값(빈 칸은 업종 중앙값)'],
+      ...YJ.motel.map(([n, c]) => [`모텔 ${f(n)}곳 전환 효과`, `약 ${f(c)}실`, avg ? `약 ${f(n * avg * YJ.sell / 100 / 0.8)}실` : '·', `같은 산식(객실 × 외국인 추가 판매 ${YJ.sell}% ÷ 80%)에 실제 곳당 객실만 바꿈`]),
+      ['2020~2025년 폐업 중 여관업', `${f(YJ.closeN)}곳 중 ${pc1(YJ.closeShare)}`, cs ? `${f(cs)}곳 중 ${f(cy)}곳, ${pc1(cy / cs * 100)}` : '·', '둘 다 행정안전부 인허가, 숙박업(공중위생관리법) 기준. 집계 시점만 다름'],
+      ['서울: 외국인 방문율 vs 객실 비중', `${YJ.visit}% vs ${YJ.roomShare}% (관광숙박업 = 호텔업 + 휴양콘도)`, yI && reg('서울') ? `${ivs.visit[yI]['서울']}% vs ${pc1(reg('서울') / reg('전국') * 100)} (호텔업만, ${yH}년)` : '·', '콘도를 빼면 서울 비중이 커짐. 분모가 달라 순서만 비교'],
+    ];
+    const head = ['항목', '보고서 (가정·추정)', '이 대시보드 (실측)', '메모'];
+    $('sc-yj').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + rows.map(r => `<tr>${r.map((c, i) => `<td${i === 2 ? ' style="font-weight:700"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('sc-yj', head, rows);
+    $('sc-yj-hotel').innerHTML = hs.length ? '<thead><tr><th>연도</th><th>호텔 이용 비중</th><th>호텔 숙박 기간</th><th>숙박시설 이용자 평균 숙박</th><th>숙박일 중 호텔 비중</th></tr></thead><tbody>'
+      + hs.map(h => `<tr><td>${h.y}</td><td>${pc1(h.use)}</td><td>${h.hn}박</td><td>${h.nights.toFixed(1)}박</td><td style="font-weight:700">${pc1(h.share)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td>외래관광객조사 숙박시설별 숙박 기간이 아직 들어오지 않았습니다(다음 정기 수집 때 들어옴).</td></tr></tbody>';
+    $('sc-yj-note').textContent = '숙박일 중 호텔 비중 = 주요 이용 숙박시설이 호텔인 응답 비중 × 호텔 숙박 기간 ÷ Σ(유형별 응답 비중 × 유형별 숙박 기간), 외래관광객조사 전국 전체 응답, 60박 이상 제외. 주요 이용 숙박시설(하나만 고르는 문항) 기준이라 여러 유형에 나눠 묵은 경우는 반영되지 않습니다. '
+      + '보고서 값은 원문 그대로 옮겼고(표 2·5·6과 본문), 보고서가 쓴 민간 자료(야놀자 분기 동향, CBRE, 쿠시먼)는 이 대시보드에 없습니다.';
   }
   $('sc-seoul').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; scSeoul = b.dataset.v ? +b.dataset.v : null; renderScen(); });
   /* ---------- 3T 상황판(종합 탭): 시점(숙소 증가 vs 방문 증가)·등급(호텔 등급별 이용률·요금)·지역(외국인 방문율 vs 호텔 객실 비중)과
