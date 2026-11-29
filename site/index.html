@@ -88,6 +88,11 @@
     <div class="sechead"><h2 id="sum-title">종합</h2><p class="sub" id="sum-sub"></p>
       <button class="btn rep-btn" type="button" data-report>📄 지역 진단 리포트 (PDF)</button>
       <div class="seg" id="peer-seg" role="group" aria-label="비교 대상" hidden style="margin-top:8px"><button data-v="all" aria-pressed="true">전국 시군구와 비교</button><button data-v="decl" aria-pressed="false">인구감소지역끼리 비교</button><button data-v="type" aria-pressed="false">같은 유형끼리 비교</button></div></div>
+    <div class="card" id="t3-card" hidden><button class="btn csv" data-csv="t3-alerts" data-name="3T_경보">CSV</button><h3 style="margin-bottom:4px">3T 상황판: 시점·등급·지역</h3><p class="sub" id="t3-sub" style="margin-bottom:10px"></p>
+      <div class="kpis" id="t3-kpis"></div>
+      <h4 style="margin:14px 0 6px">이번에 달라진 것</h4><ul class="sumlist" id="t3-news"></ul>
+      <h4 style="margin:14px 0 6px" id="t3-alert-title">검토 신호</h4><div class="tablewrap" style="max-height:420px;overflow:auto"><table id="t3-alerts"></table></div>
+      <p class="note" id="t3-note"></p></div>
     <div class="card"><button class="btn csv" id="sum-print" type="button">인쇄 · PDF</button><h3 style="margin-bottom:8px">한눈에 보기</h3><ul class="sumlist" id="sum-text"></ul></div>
     <div class="sumgrid" id="sum-grid"></div>
     <button class="btn more" id="sum-more" type="button" hidden></button>
