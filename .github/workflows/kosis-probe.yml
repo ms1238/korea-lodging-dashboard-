@@ -1,4 +1,4 @@
-# 임시: 외래관광객조사 표의 연령 분류 표기를 연도별로 확인. 확인 후 삭제.
+# 임시: 공공데이터포털에서 한국관광공사 관광빅데이터(DataLabService) 기능 목록 확인. 확인 후 삭제.
 name: KOSIS probe
 on:
   push:
@@ -9,25 +9,27 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Age labels per year
-        env:
-          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
+      - name: DataLab operations
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request, urllib.parse, collections
-          key = os.environ["KOSIS_KEY"]
-          for tid, p, n in (("1027417", "13103121870", 20), ("1031448", "13103135832", 20), ("1031446", "13103135839", 18), ("1031450", "13103135833", 17), ("1031886", "13103136723", 8)):
-              q = {"method": "getList", "apiKey": key, "itmId": " ".join(f"{p}T{i}" for i in range(1, n + 1)) + " ", "objL1": "ALL", "format": "json", "jsonVD": "Y",
-                   "prdSe": "Y", "newEstPrdCnt": "10", "orgId": "113", "tblId": "DT_113_STBL_" + tid}
-              d = json.load(urllib.request.urlopen("https://kosis.kr/openapi/Param/statisticsParameterData.do?" + urllib.parse.urlencode(q).replace("+", "%20"), timeout=90))
-              by = collections.defaultdict(set)
-              for r in d:
-                  c = r.get("C1_NM", "")
-                  if re.search(r"세|대", c) and not re.search(r"방문|여행", c): by[r["PRD_DE"]].add(c)
-              print("####", tid, d[0]["TBL_NM"])
-              for y in sorted(by): print(" ", y, sorted(by[y]))
-              ex = [r for r in d if r.get("C1_NM") == "20대"][:3]
-              print("  sample", [(r["PRD_DE"], r["ITM_NM"], r["DT"]) for r in ex])
-              ns = [(r["PRD_DE"], r["C1_NM"], r["DT"]) for r in d if r["ITM_NM"] == "사례수" and re.search(r"세|대", r.get("C1_NM", ""))][:14]
-              print("  n", ns)
+          import json, re, urllib.request
+          def get(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+              return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+          for u in ("https://www.data.go.kr/catalog/15101972/openapi.json",):
+              try:
+                  t = get(u); print("####", u, len(t))
+                  d = json.loads(t); print("keys", list(d)[:20])
+                  s = json.dumps(d, ensure_ascii=False)
+                  for m in sorted(set(re.findall(r'"/?([A-Za-z]+(?:List|DDList|Info))"', s))): print("  op", m)
+                  print(s[:6000])
+              except Exception as e: print("ERR", u, repr(e))
+          for u in ("https://www.data.go.kr/data/15101972/openapi.do?format=md", "https://www.data.go.kr/data/15101972/openapi.do"):
+              try:
+                  t = get(u); print("####", u, len(t))
+                  txt = re.sub(r"<[^>]+>", " ", t); txt = re.sub(r"\s+", " ", txt)
+                  for k in ("연령", "성별", "성·연령", "VisitrDDList", "List", "상세기능"):
+                      for m in re.finditer(k, txt): print(" ", k, "|", txt[max(0, m.start()-120):m.start()+160]); break
+                  print(txt[:3000])
+              except Exception as e: print("ERR", u, repr(e))
           PY
