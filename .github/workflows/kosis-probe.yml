@@ -1,4 +1,4 @@
-# 임시: 공공데이터포털에서 한국관광공사 관광빅데이터(DataLabService) 기능 목록 확인. 확인 후 삭제.
+# 임시: 바뀐 fetch_kosis_ivs·write_ivs를 실제 KOSIS로 돌려 ivs.json을 아티팩트로 남김. 확인 후 삭제.
 name: KOSIS probe
 on:
   push:
@@ -7,23 +7,27 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: DataLab operations
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch KOSIS and build ivs.json
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
         run: |
-          python3 - <<'PY'
-          import json, re, urllib.request
-          def get(u):
-              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-              return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-          t = get("https://www.data.go.kr/data/15101972/openapi.do")
-          paths = re.findall(r'"(/[A-Za-z]+)":\{"get"', t)
-          print("PATHS", sorted(set(paths)))
-          for pth in sorted(set(paths)):
-              k = t.index('"%s":{"get"' % pth); seg = t[k:k + 6000]
-              summ = re.findall(r'"summary":"([^"]*)"', seg)[:1]
-              props = re.findall(r'"([A-Za-z]+)":\{"type":"[a-z]+","description":"([^"]*)"', seg)
-              params = re.findall(r'"name":"([A-Za-z]+)"[^{}]*?"description":"([^"]*)"', seg)
-              print("####", pth, summ); print("  params", params[:15]); print("  fields", [p for p in props if p[0] not in ("header", "body", "items", "response")][:25])
-          for k in ("연령", "성별", "성·연령", "연령대"): print(k, t.count(k))
+          python scripts/fetch.py kosis_ivs
+          mkdir -p site/data
+          cd scripts && python -c "import build; build.write_ivs()"
+          python - <<'PY'
+          import json; d = json.load(open("../site/data/ivs.json")); a = d["age"]
+          for t in a: print(t, {y: sorted(a[t][y]) for y in sorted(a[t])})
+          print("visit 2025 20대", a["visit"]["2025"]["20대"]); print("lodge 2025 20대", a["lodge"]["2025"]["20대"])
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ivs
+          path: site/data/ivs.json
