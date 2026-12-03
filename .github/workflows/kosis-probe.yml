@@ -1,0 +1,33 @@
+# 임시: 외래관광객조사 표의 연령 분류 표기를 연도별로 확인. 확인 후 삭제.
+name: KOSIS probe
+on:
+  push:
+    branches: [claude/dreamy-bell-2hibbc]
+    paths: [".github/workflows/kosis-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Age labels per year
+        env:
+          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, urllib.parse, collections
+          key = os.environ["KOSIS_KEY"]
+          for tid, p, n in (("1027417", "13103121870", 20), ("1031448", "13103135832", 20), ("1031446", "13103135839", 18), ("1031450", "13103135833", 17), ("1031886", "13103136723", 8)):
+              q = {"method": "getList", "apiKey": key, "itmId": " ".join(f"{p}T{i}" for i in range(1, n + 1)) + " ", "objL1": "ALL", "format": "json", "jsonVD": "Y",
+                   "prdSe": "Y", "newEstPrdCnt": "10", "orgId": "113", "tblId": "DT_113_STBL_" + tid}
+              d = json.load(urllib.request.urlopen("https://kosis.kr/openapi/Param/statisticsParameterData.do?" + urllib.parse.urlencode(q).replace("+", "%20"), timeout=90))
+              by = collections.defaultdict(set)
+              for r in d:
+                  c = r.get("C1_NM", "")
+                  if re.search(r"세|대", c) and not re.search(r"방문|여행", c): by[r["PRD_DE"]].add(c)
+              print("####", tid, d[0]["TBL_NM"])
+              for y in sorted(by): print(" ", y, sorted(by[y]))
+              ex = [r for r in d if r.get("C1_NM") == "20대"][:3]
+              print("  sample", [(r["PRD_DE"], r["ITM_NM"], r["DT"]) for r in ex])
+              ns = [(r["PRD_DE"], r["C1_NM"], r["DT"]) for r in d if r["ITM_NM"] == "사례수" and re.search(r"세|대", r.get("C1_NM", ""))][:14]
+              print("  n", ns)
+          PY
