@@ -16,20 +16,14 @@ jobs:
           def get(u):
               req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
               return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-          for u in ("https://www.data.go.kr/catalog/15101972/openapi.json",):
-              try:
-                  t = get(u); print("####", u, len(t))
-                  d = json.loads(t); print("keys", list(d)[:20])
-                  s = json.dumps(d, ensure_ascii=False)
-                  for m in sorted(set(re.findall(r'"/?([A-Za-z]+(?:List|DDList|Info))"', s))): print("  op", m)
-                  print(s[:6000])
-              except Exception as e: print("ERR", u, repr(e))
-          for u in ("https://www.data.go.kr/data/15101972/openapi.do?format=md", "https://www.data.go.kr/data/15101972/openapi.do"):
-              try:
-                  t = get(u); print("####", u, len(t))
-                  txt = re.sub(r"<[^>]+>", " ", t); txt = re.sub(r"\s+", " ", txt)
-                  for k in ("연령", "성별", "성·연령", "VisitrDDList", "List", "상세기능"):
-                      for m in re.finditer(k, txt): print(" ", k, "|", txt[max(0, m.start()-120):m.start()+160]); break
-                  print(txt[:3000])
-              except Exception as e: print("ERR", u, repr(e))
+          t = get("https://www.data.go.kr/data/15101972/openapi.do")
+          paths = re.findall(r'"(/[A-Za-z]+)":\{"get"', t)
+          print("PATHS", sorted(set(paths)))
+          for pth in sorted(set(paths)):
+              k = t.index('"%s":{"get"' % pth); seg = t[k:k + 6000]
+              summ = re.findall(r'"summary":"([^"]*)"', seg)[:1]
+              props = re.findall(r'"([A-Za-z]+)":\{"type":"[a-z]+","description":"([^"]*)"', seg)
+              params = re.findall(r'"name":"([A-Za-z]+)"[^{}]*?"description":"([^"]*)"', seg)
+              print("####", pth, summ); print("  params", params[:15]); print("  fields", [p for p in props if p[0] not in ("header", "body", "items", "response")][:25])
+          for k in ("연령", "성별", "성·연령", "연령대"): print(k, t.count(k))
           PY
