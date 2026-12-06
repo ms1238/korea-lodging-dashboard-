@@ -1403,7 +1403,7 @@
   // 외국인 숙박 수요만 3천만 명 비율로 늘고 내국인 수요·시도 분포는 그대로라는 가정. 수준은 호텔 운영 실적에서, 구성은 조사에서 씀
   const SC = { target: 3e7, cap: 80 };
   let ivs = null, scSeoul = null;  // scSeoul: 분산 시나리오의 서울 외국인 방문율(%), null이면 조사 값 그대로
-  getJSON('data/ivs.json', null).then(d => { ivs = d; renderScen(); render3T(); });
+  getJSON('data/ivs.json', null).then(d => { ivs = d; renderScen(); render3T(); renderVisAge(); });
   // 호텔 외 영업 숙박시설만(친척·친구 집, 기숙사·연수원, 기타는 숙박업 공급과 무관해 뺌)
   const SC_TYPES = { 게스트하우스호스텔: '게스트하우스·호스텔', 민박펜션: '민박·펜션', 모텔여관: '모텔·여관', 콘도미니엄리조트: '콘도·리조트' };
   function renderScen() {
@@ -1530,6 +1530,54 @@
       : '<tbody><tr><td>외래관광객조사 숙박시설별 숙박 기간이 아직 들어오지 않았습니다(다음 정기 수집 때 들어옴).</td></tr></tbody>';
     $('sc-yj-note').textContent = '숙박일 중 호텔 비중 = 주요 이용 숙박시설이 호텔인 응답 비중 × 호텔 숙박 기간 ÷ Σ(유형별 응답 비중 × 유형별 숙박 기간), 외래관광객조사 전국 전체 응답, 60박 이상 제외. 주요 이용 숙박시설(하나만 고르는 문항) 기준이라 여러 유형에 나눠 묵은 경우는 반영되지 않습니다. '
       + '보고서 값은 원문 그대로 옮겼고(표 2·5·6과 본문), 보고서가 쓴 민간 자료(야놀자 분기 동향, CBRE, 쿠시먼)는 이 대시보드에 없습니다.';
+  }
+  /* ---------- 외국인 방문객 연령대별(외래관광객조사, ivs.json "age"): 방문 지역·주요 이용 숙박시설·시도 안 숙박 기간 ---------- */
+  const AGE_G = ['15~19세', '20대', '30대', '40대', '50대', '60대 이상'];
+  const AGE_LODGE = [['호텔', '호텔'], ['게스트하우스호스텔', '게스트하우스·호스텔'], ['민박펜션', '민박·펜션'], ['모텔여관', '모텔·여관'], ['콘도미니엄리조트', '콘도·리조트'], ['친척또는친구집', '친척·친구 집'], ['학교회사기숙사연수원등', '기숙사·연수원'], ['기타', '기타']];
+  function renderVisAge() {
+    const A = ivs && ivs.age, ok = A && A.visit && Object.keys(A.visit).length;
+    $('age-sec').hidden = !ok; if (!ok) return;
+    const last = t => A[t] ? Object.keys(A[t]).sort().at(-1) : null, yV = last('visit'), yL = last('lodge'), yN = last('nights'), yLN = last('lodge_nights');
+    const V = A.visit[yV], all = ivs.visit[yV] || {}, nOf = g => (V[g] || {}).n;
+    const pc = v => v == null ? '·' : v.toFixed(1) + '%', cell = (v, hi) => `<td style="${hi ? 'font-weight:700;color:var(--closed)' : ''}">${v == null ? '·' : v}</td>`;
+    const maxOf = (rows, k) => Math.max(...rows.map(r => r[k]).filter(x => x != null));
+    const hasN = AGE_G.some(g => nOf(g) != null);  // 연령대별 사례수는 일부 연도만 공표
+    $('age-sub').textContent = `외래관광객조사(한국문화관광연구원, KOSIS) ${yV}년${hasN ? ` · 연령대별 응답자: ${AGE_G.map(g => `${g} ${nOf(g) == null ? '·' : fmt(nOf(g))}명`).join(', ')}` : ''}`;
+    // 1) 방문 지역: 전체 방문율 상위 6개 시도 + 서울 방문율 첫해→최근
+    const regs = Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+    const y0 = Object.keys(A.visit).sort()[0], V0 = A.visit[y0];
+    const vr = AGE_G.map(g => ({ g, n: nOf(g), ...Object.fromEntries(regs.map(r => [r, (V[g] || {})[r] ?? null])), d: V0 && V0[g] && V0[g]['서울'] != null && V[g] && V[g]['서울'] != null ? V[g]['서울'] - V0[g]['서울'] : null }));
+    $('age-visit-title').textContent = `연령대별 방문 지역 (${yV}년 방문율, 복수응답)`;
+    $('age-visit').innerHTML = `<thead><tr><th>연령대</th>${hasN ? '<th>응답자</th>' : ''}${regs.map(r => `<th>${r}</th>`).join('')}<th>서울 ${y0}→${yV}</th></tr></thead><tbody>`
+      + vr.map(r => `<tr><td>${r.g}</td>${hasN ? `<td>${r.n == null ? '·' : fmt(r.n)}</td>` : ''}${regs.map(k => cell(r[k] == null ? null : pc(r[k]), r[k] != null && r[k] === maxOf(vr, k))).join('')}<td>${r.d == null ? '·' : `${r.d >= 0 ? '+' : '−'}${Math.abs(r.d).toFixed(1)}%p`}</td></tr>`).join('')
+      + `<tr class="sum"><td>전체</td>${hasN ? '<td>·</td>' : ''}${regs.map(k => `<td>${pc(all[k])}</td>`).join('')}<td>·</td></tr></tbody>`;
+    csvSet('age-visit', ['연령대', '응답자', ...regs.map(r => r + '(%)'), `서울 ${y0}→${yV}(%p)`], vr.map(r => [r.g, r.n ?? '', ...regs.map(k => r[k] ?? ''), r.d == null ? '' : +r.d.toFixed(2)]));
+    // 2) 주요 이용 숙박시설 + 숙박일 중 호텔 비중(이용 비중 × 유형별 숙박 기간)
+    const L = (A.lodge || {})[yL] || {}, LN = (A.lodge_nights || {})[yLN] || {};
+    const hs = g => { const sh = L[g], nt = LN[g]; if (!sh || !nt || !sh['호텔'] || !nt['호텔']) return null;
+      const ks = Object.keys(sh).filter(k => k !== 'n' && nt[k] != null), tot = ks.reduce((a, k) => a + sh[k] * nt[k], 0); return tot ? sh['호텔'] * nt['호텔'] / tot * 100 : null; };
+    const lr = AGE_G.map(g => ({ g, ...Object.fromEntries(AGE_LODGE.map(([k]) => [k, (L[g] || {})[k] ?? null])), hn: (LN[g] || {})['호텔'] ?? null, hs: hs(g) }));
+    $('age-lodge-title').textContent = `연령대별 주요 이용 숙박시설 (${yL}년, %)${yLN ? ` · 호텔 숙박 기간·숙박일 중 호텔 비중 ${yLN}년` : ''}`;
+    $('age-lodge').innerHTML = `<thead><tr><th>연령대</th>${AGE_LODGE.map(([, nm]) => `<th>${nm}</th>`).join('')}<th>호텔 숙박 기간</th><th>숙박일 중 호텔 비중</th></tr></thead><tbody>`
+      + lr.map(r => `<tr><td>${r.g}</td>${AGE_LODGE.map(([k]) => cell(r[k] == null ? null : pc(r[k]), r[k] != null && r[k] === maxOf(lr, k))).join('')}<td>${r.hn == null ? '·' : r.hn + '박'}</td>${cell(r.hs == null ? null : pc(r.hs), r.hs != null && r.hs === maxOf(lr, 'hs'))}</tr>`).join('') + '</tbody>';
+    csvSet('age-lodge', ['연령대', ...AGE_LODGE.map(([, nm]) => nm + '(%)'), '호텔 숙박 기간(박)', '숙박일 중 호텔 비중(%)'], lr.map(r => [r.g, ...AGE_LODGE.map(([k]) => r[k] ?? ''), r.hn ?? '', r.hs == null ? '' : +r.hs.toFixed(2)]));
+    // 3) 시도 안 숙박 기간: 방문율 상위 시도
+    const N = (A.nights || {})[yN] || {}, nr = AGE_G.map(g => ({ g, ...Object.fromEntries(regs.map(r => [r, (N[g] || {})[r] ?? null])) }));
+    $('age-nights-title').textContent = `연령대별 시도 안 숙박 기간 (${yN}년, 박, 60박 이상 제외)`;
+    $('age-nights').innerHTML = `<thead><tr><th>연령대</th>${regs.map(r => `<th>${r}</th>`).join('')}</tr></thead><tbody>`
+      + nr.map(r => `<tr><td>${r.g}</td>${regs.map(k => cell(r[k], r[k] != null && r[k] === maxOf(nr, k))).join('')}</tr>`).join('')
+      + `<tr class="sum"><td>전체</td>${regs.map(k => `<td>${ivs.nights[yN] && ivs.nights[yN][k] != null ? ivs.nights[yN][k] : '·'}</td>`).join('')}</tr></tbody>`;
+    csvSet('age-nights', ['연령대', ...regs.map(r => r + '(박)')], nr.map(r => [r.g, ...regs.map(k => r[k] ?? '')]));
+    // 한눈에 보기
+    const top = (rows, k) => rows.filter(r => r[k] != null).sort((a, b) => b[k] - a[k])[0], low = (rows, k) => rows.filter(r => r[k] != null).sort((a, b) => a[k] - b[k])[0];
+    const T = [], sv = top(vr, '서울'), sl = low(vr, '서울'), gh = top(lr, '게스트하우스호스텔'), ho = top(lr, '호텔'), hsT = top(lr, 'hs'), hsL = low(lr, 'hs');
+    if (sv && sl) T.push(`서울 방문율은 ${sv.g}가 ${pc(sv['서울'])}로 가장 높고 ${sl.g}가 ${pc(sl['서울'])}로 가장 낮습니다.`);
+    if (gh && ho) T.push(`게스트하우스·호스텔은 ${gh.g}(${pc(gh['게스트하우스호스텔'])}), 호텔은 ${ho.g}(${pc(ho['호텔'])})가 가장 많이 씁니다.`);
+    if (hsT && hsL) T.push(`숙박일 기준 호텔 비중은 ${hsT.g} ${pc(hsT.hs)}에서 ${hsL.g} ${pc(hsL.hs)}까지입니다. 늘어나는 외국인이 어느 연령대냐에 따라 필요한 숙박 유형이 달라집니다.`);
+    $('age-text').innerHTML = T.map(x => `<li>${esc(x)}</li>`).join('');
+    $('age-note').textContent = '외래관광객조사 연령대별 응답 값입니다(전국 표본, 시군구 없음). 연령 표기가 해마다 달라(2016~2019·2021~2022년은 15~20세·21~30세…61세 이상, 2020·2023년 이후는 15~19세·20대…60대 이상) 같은 연령대로 묶었고, 그래서 연도 비교에는 경계가 1년 어긋난 효과가 섞입니다. '
+      + '연령대별 응답자 수는 KOSIS가 일부 연도에만 공표하며(있으면 표본 크기, 가중 전), 15~19세처럼 표본이 작은 연령대는 값이 크게 흔들립니다. 방문율은 복수응답이라 합이 100%를 넘습니다. 주요 이용 숙박시설은 한 가지만 고르는 문항이라 여러 유형에 나눠 묵은 경우는 주된 것만 반영됩니다. '
+      + '숙박일 중 호텔 비중 = 호텔 이용 비중 × 호텔 숙박 기간 ÷ Σ(유형별 이용 비중 × 유형별 숙박 기간). 붉은 굵은 숫자는 열마다 가장 큰 값입니다.';
   }
   $('sc-seoul').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; scSeoul = b.dataset.v ? +b.dataset.v : null; renderScen(); });
   /* ---------- 3T 상황판(종합 탭): 시점(숙소 증가 vs 방문 증가)·등급(호텔 등급별 이용률·요금)·지역(외국인 방문율 vs 호텔 객실 비중)과

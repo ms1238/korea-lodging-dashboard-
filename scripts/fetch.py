@@ -73,6 +73,11 @@ KOSIS_IVS = {
         ("부산", 1031907, "13103136702"), ("광주", 1031908, "13103136724"), ("전북", 1031909, "13103136640"),
         ("전남", 1031910, "13103136783"), ("제주", 1031912, "13103136675"))},
 }
+# 외래관광객조사의 연령 통계분류 표기 → 연령대. 해마다 표기가 바뀜(2016~2019·2021~2022년 '21~30세' 식, 2020·2023년~ '20대' 식,
+# 표에 따라 '15-19세'·'15세~19세'·'60대이상'), 그래서 경계가 1년 다른 두 방식을 같은 연령대로 묶음
+KOSIS_AGES = {"15~20세": "15~19세", "15~19세": "15~19세", "15-19세": "15~19세", "15세~19세": "15~19세",
+              "21~30세": "20대", "20대": "20대", "31~40세": "30대", "30대": "30대", "41~50세": "40대", "40대": "40대",
+              "51~60세": "50대", "50대": "50대", "61세 이상": "60대 이상", "60대 이상": "60대 이상", "60대이상": "60대 이상"}
 KAC_SPEC = "https://infuser.odcloud.kr/oas/docs?namespace=15002610/v1"  # 한국공항공사 공항별 여객실적 (odcloud)
 # 관광수요지수 구성 지표 (한국관광데이터랩): (operation, indicator parameter, indicator codes). Values are indices, not counts.
 KTO_INDEX = [
@@ -332,7 +337,8 @@ def main():
         have = all(os.path.exists(os.path.join(RAW_DIR, f)) for f in files)
         if have and ep == "kosis_ivs":  # a table added to KOSIS_IVS counts as missing, so the next run (pushes included) fetches it
             try:
-                have = set(KOSIS_IVS) <= set(json.load(open(os.path.join(RAW_DIR, "kosis_ivs.json"), encoding="utf-8")).get("tables", {}))
+                old = json.load(open(os.path.join(RAW_DIR, "kosis_ivs.json"), encoding="utf-8"))
+                have = old.get("v") == 2 and set(KOSIS_IVS) <= set(old.get("tables", {}))  # v2 keeps the age-group rows too
             except Exception:  # noqa: BLE001
                 have = False
         if only_missing and have and ep not in ("food_coords", "festival_intro"):  # these fill over several runs, so they also run on pushes
@@ -580,8 +586,9 @@ def fetch_mcst_lodging(key):
 
 
 def fetch_kosis_ivs(_key):
-    """외래관광객조사 tables in KOSIS_IVS, whole-sample rows only (통계분류 '전체'), every year KOSIS has:
-    {"tables": {name: {"tbl", "name", "unit"}}, "rows": [[name, year, item name, value], …]}. Uses KOSIS_KEY."""
+    """외래관광객조사 tables in KOSIS_IVS, the whole-sample rows (통계분류 '전체') and the age-group rows (KOSIS_AGES), every
+    year KOSIS has: {"v": 2, "tables": {name: {"tbl", "name", "unit"}}, "rows": [[name, year, item name, value, 통계분류], …]}.
+    Uses KOSIS_KEY."""
     key = os.environ.get("KOSIS_KEY")
     if not key:
         raise RuntimeError("KOSIS_KEY is not set")
@@ -602,10 +609,11 @@ def fetch_kosis_ivs(_key):
         else:
             raise RuntimeError(f"kosis {name} failed: {last}")
         tables[name] = {"tbl": tbl, "name": d[0]["TBL_NM"], "unit": d[0].get("UNIT_NM", "")}
-        kept = [[name, r["PRD_DE"], r["ITM_NM"], float(r["DT"])] for r in d if r.get("C1_NM") == "전체" and not r.get("C2") and re.fullmatch(r"-?[\d.]+", str(r.get("DT", "")))]  # "-" = 표본 없음
+        kept = [[name, r["PRD_DE"], r["ITM_NM"], float(r["DT"]), r["C1_NM"]] for r in d
+                if (r.get("C1_NM") == "전체" or r.get("C1_NM") in KOSIS_AGES) and not r.get("C2") and re.fullmatch(r"-?[\d.]+", str(r.get("DT", "")))]  # "-" = 표본 없음
         rows += kept
         print(f"kosis_ivs {name}: {tables[name]['name']} · {len(kept)} rows · years {sorted({r[1] for r in kept})}", flush=True)
-    save_json("kosis_ivs.json", {"tables": tables, "rows": rows})
+    save_json("kosis_ivs.json", {"v": 2, "tables": tables, "rows": rows})
 
 
 def fetch_land_price(_key):

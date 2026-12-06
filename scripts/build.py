@@ -1363,18 +1363,24 @@ def write_icn():
 
 def write_ivs():
     """raw/kosis_ivs.json → ivs.json {"tables", "visit": {year: {시도: %}}, "nights": {year: {시도: 박}},
-    "lodge": {year: {시설: %}}, "lodge_nights": {year: {시설: 박}}, "lodge_sido": {시도: {year: {시설: %}}}}. 시설 names lose spaces, "/" and "·", because the
+    "lodge": {year: {시설: %}}, "lodge_nights": {year: {시설: 박}}, "lodge_sido": {시도: {year: {시설: %}}},
+    "age": {표: {year: {연령대: {항목: 값, "n": 사례수}}}}}. 시설 names lose spaces, "/" and "·", because the
     per-시도 tables write "친척 또는 친구 집" / "콘도미니엄/리조트" where the national one has "친척 또는 친구집" / "콘도미니엄 리조트"."""
     path = os.path.join(RAW, "kosis_ivs.json")
     if not os.path.exists(path):
         return
+    from fetch import KOSIS_AGES  # 연령 통계분류 표기 → 연령대 (scripts/ is on the path when build.py runs)
     raw = json.load(open(path, encoding="utf-8"))
-    out = {"tables": raw["tables"], "visit": {}, "nights": {}, "lodge": {}, "lodge_nights": {}, "lodge_sido": {}}
-    for name, year, item, v in raw["rows"]:
-        if item == "사례수":
-            continue
+    out = {"tables": raw["tables"], "visit": {}, "nights": {}, "lodge": {}, "lodge_nights": {}, "lodge_sido": {}, "age": {}}
+    for name, year, item, v, *c1 in raw["rows"]:
         if name.startswith("lodge"):
             item = re.sub(r"[\s/·]", "", item)
+        if c1 and c1[0] != "전체":  # 연령대 행: 전국 표(방문 지역·시도별 숙박 기간·주요 이용 숙박시설·숙박시설별 숙박 기간)만, 사례수는 n
+            if c1[0] in KOSIS_AGES and name in ("visit", "nights", "lodge", "lodge_nights"):
+                out["age"].setdefault(name, {}).setdefault(year, {}).setdefault(KOSIS_AGES[c1[0]], {})["n" if item == "사례수" else item] = v
+            continue
+        if item == "사례수":
+            continue
         if name.startswith("lodge_") and name != "lodge_nights":
             out["lodge_sido"].setdefault(name[6:], {}).setdefault(year, {})[item] = v
         else:

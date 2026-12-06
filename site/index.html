@@ -229,6 +229,18 @@
       <p class="note" id="sc-yj-note"></p></div>
   </section>
 
+  <section data-tab="balance" id="age-sec" hidden>
+    <div class="sechead"><h2>외국인 방문객 연령대별 방문 지역·숙박</h2><p class="sub" id="age-sub"></p></div>
+    <div class="card"><h3 style="margin-bottom:6px">한눈에 보기</h3><ul class="sumlist" id="age-text"></ul></div>
+    <div class="card"><button class="btn csv" data-csv="age-visit" data-name="외국인_연령대별_방문지역">CSV</button><h3 style="margin-bottom:10px" id="age-visit-title">연령대별 방문 지역 (방문율, 복수응답)</h3>
+      <div class="tablewrap"><table id="age-visit"></table></div></div>
+    <div class="card"><button class="btn csv" data-csv="age-lodge" data-name="외국인_연령대별_숙박유형">CSV</button><h3 style="margin-bottom:10px" id="age-lodge-title">연령대별 주요 이용 숙박시설</h3>
+      <div class="tablewrap"><table id="age-lodge"></table></div></div>
+    <div class="card"><button class="btn csv" data-csv="age-nights" data-name="외국인_연령대별_숙박기간">CSV</button><h3 style="margin-bottom:10px" id="age-nights-title">연령대별 시도 안 숙박 기간 (박)</h3>
+      <div class="tablewrap"><table id="age-nights"></table></div>
+      <p class="note" id="age-note"></p></div>
+  </section>
+
   <section data-tab="balance" id="ho-sec" hidden>
     <div class="sechead"><h2>호텔 객실은 얼마나 찼나</h2><p class="sub" id="ho-sub"></p>
       <div class="seg" id="ho-met" role="group" aria-label="지표" style="margin-top:8px"><button data-v="occ" aria-pressed="true">객실 이용률</button><button data-v="adr" aria-pressed="false">평균 요금</button><button data-v="revpar" aria-pressed="false">객실당 수입</button><button data-v="fr" aria-pressed="false">외국인 비율</button></div></div>
