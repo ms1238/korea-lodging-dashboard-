@@ -1534,7 +1534,12 @@
   $('sc-seoul').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; scSeoul = b.dataset.v ? +b.dataset.v : null; renderScen(); });
   /* ---------- 3T 상황판(종합 탭): 시점(숙소 증가 vs 방문 증가)·등급(호텔 등급별 이용률·요금)·지역(외국인 방문율 vs 호텔 객실 비중)과
      규칙 기반 검토 신호. 기준값은 T3에 모으고 화면 설명도 여기서 만듦. 신호는 현장 확인·정책 검토를 위한 것이지 결론이 아님 ---------- */
-  const T3 = { surge: 20, surgeHi: 40, surgeMin: 1e5, gap: 10, gapHi: 25, roomMin: 300, decline: -10, dep: 30, depHi: 40 };
+  // keep: 급증한 3개월의 전년 대비 증가분이 3개월 뒤에도 이만큼(%) 남으면 '지속'. KTO 「2027 관광 트렌드」(2026.11) 사례의 피크 뒤 증가분 유지율
+  // (영월 청령포 약 80% 지속, 강릉 소돌항 약 20%·고창 청보리밭 약 10% 소진; 발표 그래프에서 읽은 값) 사이에서 정함
+  const T3 = { surge: 20, surgeHi: 40, surgeMin: 1e5, keep: 50, gap: 10, gapHi: 25, roomMin: 300, decline: -10, dep: 30, depHi: 40 };
+  // 설·추석 당일이 든 달(양력). 3개월을 전년 같은 3개월과 견줄 때 두 해 모두 명절이 들거나 모두 빠져야 함(아니면 명절이 옮겨 간 것이 급증·급감으로 보임)
+  const HOLI = [{ 2018: 2, 2019: 2, 2020: 1, 2021: 2, 2022: 2, 2023: 1, 2024: 2, 2025: 1, 2026: 2, 2027: 2, 2028: 1 },
+    { 2018: 9, 2019: 9, 2020: 10, 2021: 9, 2022: 9, 2023: 9, 2024: 9, 2025: 10, 2026: 9, 2027: 9, 2028: 10 }];
   const T3_LV = { HIGH: ['우선 검토', 'var(--closed)', 0], MEDIUM: ['모니터링', '#b7791f', 1], INFO: ['참고', 'var(--muted)', 2] };
   function render3T() {
     const SY = meta.stock_years, ok = visits && SY && SY.length;
@@ -1552,17 +1557,34 @@
     const man = v => v == null ? '·' : fmt(Math.round(v / 1e4)) + '만';
     // ---- 검토 신호(전국 전부 계산, 화면은 고른 지역만) ----
     const alerts = [], sggName = (si, gi) => `${S[si].name} ${S[si].sgg[gi]}`;
-    const mi = visits.m.map((_, i) => i).filter(i => visits.mfull[i]).slice(-3), ok3 = mi.length === 3 && mi[0] >= 12;
-    const m3 = arr => { if (!arr || !ok3) return null; const a = mi.map(i => arr[i]), b = mi.map(i => arr[i - 12]);
+    // 3개월 창(t−2~t): 세 달 모두 완결이고, 설·추석이 든 여부가 전년 같은 3개월과 같아야 비교함
+    const holIn = (i0, i1) => HOLI.map(H => { let hit = false; for (let i = i0; i <= i1; i++) { const y = +visits.m[i].slice(0, 4);
+      if (!(y in H)) return null; if (+visits.m[i].slice(4) === H[y]) hit = true; } return hit; });
+    const w3ok = t => t >= 14 && t < visits.m.length && [t - 2, t - 1, t].every(i => visits.mfull[i])
+      && (a => (b => a.concat(b).every(x => x != null) && a.join() === b.join())(holIn(t - 14, t - 12)))(holIn(t - 2, t));
+    const w3 = (arr, t) => { if (!arr) return null; const a = [t - 2, t - 1, t].map(i => arr[i]), b = [t - 14, t - 13, t - 12].map(i => arr[i]);
       return a.concat(b).some(x => x == null) ? null : [a.reduce((p, q) => p + q, 0), b.reduce((p, q) => p + q, 0)]; };
-    const ymLab = k => `${k.slice(0, 4)}.${k.slice(4)}`, m3lab = ok3 ? `${ymLab(visits.m[mi[0]])}~${ymLab(visits.m[mi[2]])}` : '';
+    const wins = visits.m.map((_, t) => t).filter(w3ok), tw = wins.at(-1), ok3 = tw != null;
+    const m3 = arr => ok3 ? w3(arr, tw) : null;
+    const ymLab = k => `${k.slice(0, 4)}.${k.slice(4)}`, wlab = t => `${ymLab(visits.m[t - 2])}~${ymLab(visits.m[t])}`, m3lab = ok3 ? wlab(tw) : '';
     S.forEach((sd, si) => {
       const surge = (arr, si, gi) => { const x = m3(arr); if (!x || x[1] < T3.surgeMin) return; const g = x[0] / x[1] - 1;
         if (g * 100 >= T3.surge) alerts.push({ lv: g * 100 >= T3.surgeHi ? 'HIGH' : 'MEDIUM', si, gi, kind: '관광객 급증', mag: g,
           what: `외지인 방문자 ${m3lab} ${pc(g)} (전년 같은 달 ${man(x[1])} → ${man(x[0])})`, act: '혼잡·수용 대응 검토, 행사·계절 요인 확인' }); };
-      if ((HO_SIDO[sd.name] || []).length < 2) surge(visits.msido[si], si, -1);  // 통합 시도는 광역 월별 값이 통합 전후로 이어지지 않아 시군구 신호만
+      // 급증 뒤: 전년보다 가장 많이 늘어난 3개월(급증 기준을 넘은 창)을 피크로 보고, 바로 다음 3개월(명절이 어긋나면 한두 달 뒤로)에
+      // 그 증가분이 얼마나 남았는지 봄. 다음 3개월이 아직 없으면 판정하지 않음
+      const persist = (arr, si, gi) => { let pk = null;
+        for (const t of wins) { const x = w3(arr, t); if (!x || x[1] < T3.surgeMin || (x[0] / x[1] - 1) * 100 < T3.surge) continue;
+          if (!pk || x[0] - x[1] > pk.e) pk = { t, e: x[0] - x[1], g: x[0] / x[1] - 1 }; }
+        if (!pk) return;
+        const u = [3, 4, 5].map(d => pk.t + d).find(u => wins.includes(u) && w3(arr, u)); if (u == null) return;
+        const y = w3(arr, u), r = (y[0] - y[1]) / pk.e, keep = r * 100 >= T3.keep;
+        alerts.push({ lv: keep ? 'INFO' : 'MEDIUM', si, gi, kind: keep ? '급증 후 지속' : '급증 후 소진', mag: pk.g,
+          what: `${wlab(pk.t)} 외지인 방문자 전년보다 ${pc(pk.g)}(${man(pk.e)} 더) → ${wlab(u)} 증가분 유지율 ${(r * 100).toFixed(0)}%`,
+          act: keep ? '일시 수요가 아닐 수 있음: 이용률·객실 공급 계획 점검' : '일시 수요로 끝남: 상설 숙소 확충보다 기존 재고·임시 수용 활용, 콘텐츠 연계로 수요 유지 검토' }); };
+      if ((HO_SIDO[sd.name] || []).length < 2) { surge(visits.msido[si], si, -1); persist(visits.msido[si], si, -1); }  // 통합 시도는 광역 월별 값이 통합 전후로 이어지지 않아 시군구 신호만
       sd.sgg.forEach((_, gi) => {
-        surge(visits.msgg[si] && visits.msgg[si][gi], si, gi);
+        surge(visits.msgg[si] && visits.msgg[si][gi], si, gi); persist(visits.msgg[si] && visits.msgg[si][gi], si, gi);
         const v = visits.sgg[si] && visits.sgg[si][gi], r0 = stock(si, [gi], y0, true), r1 = stock(si, [gi], y1, true);
         const gd = chg(yv(v, y0), yv(v, y1)), gs = chg(r0, r1);
         if (gd != null && gs != null && r0 >= T3.roomMin && (gs - gd) * 100 >= T3.gap)
@@ -1636,7 +1658,9 @@
       `<tr><td style="color:${T3_LV[a.lv][1]};font-weight:700">${T3_LV[a.lv][0]}</td><td>${esc(a.kind)}</td><td>${esc(where(a))}</td><td>${esc(a.what)}</td><td>${esc(a.act)}</td></tr>`).join('') + '</tbody>'
       : '<tbody><tr><td>이 지역에서 기준을 넘은 신호가 없습니다.</td></tr></tbody>';
     csvSet('t3-alerts', ['단계', '신호', '지역', '근거', '검토할 일'], mine.map(a => [T3_LV[a.lv][0], a.kind, where(a), a.what, a.act]));
-    $('t3-note').textContent = `신호 기준(연구용): 관광객 급증 = 최근 완결 3개월(${m3lab}) 외지인 방문자가 전년 같은 달보다 ${T3.surge}% 이상(${T3.surgeHi}% 이상이면 우선 검토, 전년 3개월 ${man(T3.surgeMin)} 미만 지역 제외) · `
+    $('t3-note').textContent = `신호 기준(연구용): 관광객 급증 = 설·추석 위치가 전년과 같은 최근 완결 3개월(${m3lab}) 외지인 방문자가 전년 같은 달보다 ${T3.surge}% 이상(${T3.surgeHi}% 이상이면 우선 검토, 전년 3개월 ${man(T3.surgeMin)} 미만 지역 제외) · `
+      + `급증 후 지속·소진 = 최근 2년 월별 자료에서 급증 기준을 넘은 3개월 가운데 전년보다 가장 많이 늘어난 때를 피크로 보고, 다음 3개월에 그 증가분이 ${T3.keep}% 이상 남으면 지속, 아니면 소진(다음 3개월이 아직 없으면 판정 안 함). `
+      + `${T3.keep}%는 KTO 「2027 관광 트렌드」(2026.11) 사례(영월 청령포 지속, 강릉 소돌항·고창 청보리밭 소진)의 피크 뒤 유지율 사이 값입니다. KTO는 관광지 한 곳의 방문자를 계절 보정 없이 봤고 이 신호는 시군구 전체를 전년 같은 달과 비교하므로 판정이 다를 수 있습니다 · `
       + `공급 과잉 가능성 = ${y0}→${y1}년 객실 증가율이 방문자 증가율보다 ${T3.gap}%p 이상 높음(${T3.gapHi}%p 이상 우선 검토, 시작 객실 ${T3.roomMin}실 미만 제외) · 공급 부족 = 시도 유형이 병목형(수급 균형 탭) · `
       + `지역 관광 쇠퇴 = 방문자 ${Math.abs(T3.decline)}% 이상 감소하고 숙소가 순감 · 시장 의존 = 최근 12개월 방한 외래관광객 중 1위 국적 비중 ${T3.dep}% 이상(${T3.depHi}% 이상 우선 검토, 전국만). `
       + '신호는 기준을 넘었다는 사실일 뿐 원인이나 정책 결론이 아니며, 행사·계절·통계 개편 같은 요인을 현장에서 확인해야 합니다. 객실은 인허가 기록(빈 칸은 업종 중앙값), 방문자는 이동통신 기반 연인원, 호텔 지표는 응답 호텔업만입니다. '
