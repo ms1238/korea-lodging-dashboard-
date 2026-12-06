@@ -25,7 +25,7 @@ jobs:
           python - <<'PY'
           import json; d = json.load(open("../site/data/ivs.json")); a = d["age"]
           for t in a: print(t, {y: sorted(a[t][y]) for y in sorted(a[t])})
-          print("visit 2025 20대", a["visit"]["2025"]["20대"]); print("lodge 2025 20대", a["lodge"]["2025"]["20대"])
+          print("AGEJSON " + json.dumps(a, ensure_ascii=False, separators=(",", ":")))
           PY
       - uses: actions/upload-artifact@v4
         with:
