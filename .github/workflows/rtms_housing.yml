@@ -1,0 +1,32 @@
+name: Housing indicators for PM briefs (MOLIT 실거래가)
+
+# 법정동별 집값·소형 임대 지표를 받아 analysis/housing_bjd.json 으로 같은 브랜치에 커밋 (집계값만)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["scripts/rtms_housing.py", ".github/workflows/rtms_housing.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch and aggregate
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python scripts/rtms_housing.py
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/housing_bjd.json
+          git diff --cached --quiet || git commit -m "법정동별 실거래 지표 갱신"
+          git push
