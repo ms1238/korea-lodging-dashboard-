@@ -1,0 +1,3959 @@
+{
+"months": [
+"202512",
+"202611"
+],
+"small_m2": 30.0,
+"kinds": [
+"AptTrade",
+"OffiRent",
+"RHRent",
+"SHRent"
+],
+"rows": [
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "탑동",
+"AptTrade": {
+"n": 160,
+"med_manwon_m2": 485.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 7,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 7,
+"small": 2,
+"monthly": 3,
+"dagagu": 4
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "금천동",
+"AptTrade": {
+"n": 455,
+"med_manwon_m2": 244.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 14,
+"small": 0,
+"monthly": 11
+},
+"SHRent": {
+"n": 136,
+"small": 29,
+"monthly": 103,
+"dagagu": 104
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "방서동",
+"AptTrade": {
+"n": 299,
+"med_manwon_m2": 535.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 49,
+"small": 9,
+"monthly": 47,
+"dagagu": 47
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "용암동",
+"AptTrade": {
+"n": 911,
+"med_manwon_m2": 261.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 12,
+"small": 2,
+"monthly": 11
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 709,
+"small": 169,
+"monthly": 596,
+"dagagu": 648
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문화동",
+"AptTrade": {
+"n": 31,
+"med_manwon_m2": 435.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 26,
+"small": 21,
+"monthly": 25,
+"dagagu": 19
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "용정동",
+"AptTrade": {
+"n": 63,
+"med_manwon_m2": 421.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 301,
+"small": 71,
+"monthly": 258,
+"dagagu": 271
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "미원면 미원리",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 122.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "용담동",
+"AptTrade": {
+"n": 175,
+"med_manwon_m2": 306.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 16,
+"small": 0,
+"monthly": 12
+},
+"SHRent": {
+"n": 6,
+"small": 0,
+"monthly": 5,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "영운동",
+"AptTrade": {
+"n": 121,
+"med_manwon_m2": 136.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 50,
+"small": 15,
+"monthly": 48,
+"dagagu": 36
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "북문로3가",
+"AptTrade": {
+"n": 36,
+"med_manwon_m2": 444.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 32,
+"small": 27,
+"monthly": 23
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "대성동",
+"AptTrade": {
+"n": 21,
+"med_manwon_m2": 164.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 7,
+"small": 3,
+"monthly": 6,
+"dagagu": 4
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "영동",
+"AptTrade": {
+"n": 13,
+"med_manwon_m2": 169.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "북문로2가",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 210.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "수동",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 103.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 8,
+"small": 2,
+"monthly": 5,
+"dagagu": 5
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "서운동",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 100.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 71,
+"small": 38,
+"monthly": 66,
+"dagagu": 65
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남문로1가",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 198.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 14,
+"small": 5,
+"monthly": 14,
+"dagagu": 13
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남주동",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 91.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 효촌리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 12,
+"small": 3,
+"monthly": 10
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 쌍수리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 송암리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문의면 미천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "가덕면 계산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 은행리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문의면 두모리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "가덕면 병암리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "미원면 성대리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "지북동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 4,
+"dagagu": 4
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "가덕면 노동리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 신송리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "미원면 중리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "미원면 운암리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 고은리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 가산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "운동동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "낭성면 호정리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남일면 두산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문의면 노현리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "서문동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "가덕면 내암리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "남문로2가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "낭성면 지산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문의면 품곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43111",
+"dong": "문의면 후곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "수곡동",
+"AptTrade": {
+"n": 277,
+"med_manwon_m2": 216.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 8,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 216,
+"small": 90,
+"monthly": 151,
+"dagagu": 171
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "산남동",
+"AptTrade": {
+"n": 272,
+"med_manwon_m2": 333.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 9,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 227,
+"small": 62,
+"monthly": 175,
+"dagagu": 199
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "사직동",
+"AptTrade": {
+"n": 224,
+"med_manwon_m2": 352.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 23,
+"small": 7,
+"monthly": 19,
+"dagagu": 20
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "모충동",
+"AptTrade": {
+"n": 362,
+"med_manwon_m2": 407.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 265,
+"small": 176,
+"monthly": 194,
+"dagagu": 152
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "개신동",
+"AptTrade": {
+"n": 502,
+"med_manwon_m2": 259.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 4,
+"small": 4,
+"monthly": 2
+},
+"RHRent": {
+"n": 6,
+"small": 5,
+"monthly": 5
+},
+"SHRent": {
+"n": 268,
+"small": 203,
+"monthly": 224,
+"dagagu": 140
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "분평동",
+"AptTrade": {
+"n": 503,
+"med_manwon_m2": 230.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 16,
+"small": 0,
+"monthly": 15
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 126,
+"small": 64,
+"monthly": 104,
+"dagagu": 109
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "죽림동",
+"AptTrade": {
+"n": 41,
+"med_manwon_m2": 305.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 56,
+"small": 11,
+"monthly": 43,
+"dagagu": 43
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "성화동",
+"AptTrade": {
+"n": 123,
+"med_manwon_m2": 357.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 58,
+"small": 0,
+"monthly": 18
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 265,
+"small": 72,
+"monthly": 230,
+"dagagu": 173
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "사창동",
+"AptTrade": {
+"n": 71,
+"med_manwon_m2": 256.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 29,
+"small": 2,
+"monthly": 22
+},
+"RHRent": {
+"n": 10,
+"small": 1,
+"monthly": 8
+},
+"SHRent": {
+"n": 763,
+"small": 528,
+"monthly": 675,
+"dagagu": 311
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 척북리",
+"AptTrade": {
+"n": 49,
+"med_manwon_m2": 69.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 가마리",
+"AptTrade": {
+"n": 59,
+"med_manwon_m2": 395.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 11,
+"small": 1,
+"monthly": 9,
+"dagagu": 9
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 척산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 문동리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 석판리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 외천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "남이면 구미리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "장성동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "현도면 죽전리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "현도면 매봉리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "현도면 양지리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43112",
+"dong": "장암동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "가경동",
+"AptTrade": {
+"n": 855,
+"med_manwon_m2": 352.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 19,
+"small": 1,
+"monthly": 15
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 625,
+"small": 195,
+"monthly": 543,
+"dagagu": 514
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "복대동",
+"AptTrade": {
+"n": 1221,
+"med_manwon_m2": 451.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 376,
+"small": 120,
+"monthly": 300
+},
+"RHRent": {
+"n": 22,
+"small": 8,
+"monthly": 16
+},
+"SHRent": {
+"n": 1821,
+"small": 1153,
+"monthly": 1597,
+"dagagu": 994
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "운천동",
+"AptTrade": {
+"n": 63,
+"med_manwon_m2": 172.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 66,
+"small": 7,
+"monthly": 52,
+"dagagu": 17
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "송절동",
+"AptTrade": {
+"n": 260,
+"med_manwon_m2": 606.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 39,
+"small": 0,
+"monthly": 23
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 581,
+"small": 426,
+"monthly": 549,
+"dagagu": 293
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "옥산면 가락리",
+"AptTrade": {
+"n": 207,
+"med_manwon_m2": 374.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "비하동",
+"AptTrade": {
+"n": 362,
+"med_manwon_m2": 376.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 49,
+"small": 1,
+"monthly": 26
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 9
+},
+"SHRent": {
+"n": 462,
+"small": 242,
+"monthly": 415,
+"dagagu": 367
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강서동",
+"AptTrade": {
+"n": 307,
+"med_manwon_m2": 329.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 374,
+"small": 306,
+"monthly": 354
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 109,
+"small": 44,
+"monthly": 95,
+"dagagu": 88
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 봉산리",
+"AptTrade": {
+"n": 260,
+"med_manwon_m2": 626.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1139,
+"small": 533,
+"monthly": 1083,
+"dagagu": 669
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 탑연리",
+"AptTrade": {
+"n": 26,
+"med_manwon_m2": 274.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 월곡리",
+"AptTrade": {
+"n": 73,
+"med_manwon_m2": 357.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 35,
+"small": 30,
+"monthly": 34,
+"dagagu": 16
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "봉명동",
+"AptTrade": {
+"n": 324,
+"med_manwon_m2": 278.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 12,
+"small": 0,
+"monthly": 4
+},
+"RHRent": {
+"n": 37,
+"small": 0,
+"monthly": 28
+},
+"SHRent": {
+"n": 2077,
+"small": 980,
+"monthly": 1824,
+"dagagu": 1262
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "옥산면 오산리",
+"AptTrade": {
+"n": 72,
+"med_manwon_m2": 135.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "문암동",
+"AptTrade": {
+"n": 107,
+"med_manwon_m2": 746.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 48,
+"small": 36,
+"monthly": 44,
+"dagagu": 24
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 만수리",
+"AptTrade": {
+"n": 19,
+"med_manwon_m2": 364.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 117,
+"small": 25,
+"monthly": 100
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 428,
+"small": 248,
+"monthly": 372,
+"dagagu": 162
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 월탄리",
+"AptTrade": {
+"n": 39,
+"med_manwon_m2": 135.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 107,
+"small": 84,
+"monthly": 98,
+"dagagu": 87
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 연제리",
+"AptTrade": {
+"n": 134,
+"med_manwon_m2": 429.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 453,
+"small": 349,
+"monthly": 381
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 102,
+"small": 52,
+"monthly": 95,
+"dagagu": 49
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 서평리",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 157.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 1,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 황탄리",
+"AptTrade": {
+"n": 29,
+"med_manwon_m2": 98.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "신봉동",
+"AptTrade": {
+"n": 57,
+"med_manwon_m2": 190.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 7,
+"small": 1,
+"monthly": 3,
+"dagagu": 7
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 오송리",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 209.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 8,
+"small": 2,
+"monthly": 6,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 정중리",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 156.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 5,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 궁평리",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 257.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 18,
+"small": 1,
+"monthly": 17,
+"dagagu": 2
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "외북동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 13,
+"small": 9,
+"monthly": 13
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 학천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 쌍청리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 동평리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 7,
+"small": 0,
+"monthly": 7,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 궁현리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "원평동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 3,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 사인리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "신전동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 6,
+"small": 0,
+"monthly": 5,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "석곡동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "신성동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 공북리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 상봉리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "신대동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 다락리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "강내면 석화리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "옥산면 소로리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "오송읍 호계리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "옥산면 국사리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "지동동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "옥산면 덕촌리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43113",
+"dong": "동막동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 마산리",
+"AptTrade": {
+"n": 50,
+"med_manwon_m2": 121.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "율량동",
+"AptTrade": {
+"n": 551,
+"med_manwon_m2": 233.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 45,
+"small": 45,
+"monthly": 41
+},
+"RHRent": {
+"n": 14,
+"small": 1,
+"monthly": 11
+},
+"SHRent": {
+"n": 1291,
+"small": 581,
+"monthly": 1157,
+"dagagu": 1139
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 은곡리",
+"AptTrade": {
+"n": 135,
+"med_manwon_m2": 95.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 각리",
+"AptTrade": {
+"n": 483,
+"med_manwon_m2": 336.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 96,
+"small": 89,
+"monthly": 84
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "우암동",
+"AptTrade": {
+"n": 76,
+"med_manwon_m2": 186.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 44,
+"small": 14,
+"monthly": 35
+},
+"RHRent": {
+"n": 16,
+"small": 10,
+"monthly": 15
+},
+"SHRent": {
+"n": 617,
+"small": 441,
+"monthly": 565,
+"dagagu": 378
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "사천동",
+"AptTrade": {
+"n": 244,
+"med_manwon_m2": 209.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 44,
+"small": 17,
+"monthly": 38,
+"dagagu": 29
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "주성동",
+"AptTrade": {
+"n": 104,
+"med_manwon_m2": 526.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 56,
+"small": 3,
+"monthly": 43,
+"dagagu": 48
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 양청리",
+"AptTrade": {
+"n": 154,
+"med_manwon_m2": 517.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 91,
+"small": 63,
+"monthly": 81
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 983,
+"small": 350,
+"monthly": 833,
+"dagagu": 688
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내덕동",
+"AptTrade": {
+"n": 159,
+"med_manwon_m2": 175.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 10,
+"small": 3,
+"monthly": 5
+},
+"RHRent": {
+"n": 64,
+"small": 22,
+"monthly": 60
+},
+"SHRent": {
+"n": 386,
+"small": 235,
+"monthly": 339,
+"dagagu": 281
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 주성리",
+"AptTrade": {
+"n": 55,
+"med_manwon_m2": 394.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 151,
+"small": 66,
+"monthly": 142,
+"dagagu": 100
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 창리",
+"AptTrade": {
+"n": 103,
+"med_manwon_m2": 398.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 15,
+"small": 12,
+"monthly": 14,
+"dagagu": 8
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 내수리",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 111.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3,
+"dagagu": 1
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 우산리",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 70.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 도원리",
+"AptTrade": {
+"n": 35,
+"med_manwon_m2": 106.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "주중동",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 525.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 15,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 232,
+"small": 66,
+"monthly": 196,
+"dagagu": 220
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 복현리",
+"AptTrade": {
+"n": 20,
+"med_manwon_m2": 125.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 7,
+"small": 4,
+"monthly": 6,
+"dagagu": 5
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 괴정리",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 162.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 장대리",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 113.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 8,
+"small": 3,
+"monthly": 7,
+"dagagu": 5
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 양지리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 4,
+"small": 2,
+"monthly": 3,
+"dagagu": 3
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "정하동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 탑리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 구룡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 444,
+"small": 181,
+"monthly": 380,
+"dagagu": 297
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 묵방리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "북이면 서당리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "외남동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍 성산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "오창읍",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "북이면 석화리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "청주",
+"lawd": "43114",
+"dong": "내수읍 형동리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+}
+]
+}
