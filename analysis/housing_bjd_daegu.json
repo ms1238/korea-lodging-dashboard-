@@ -1,0 +1,7787 @@
+{
+"months": [
+"202512",
+"202611"
+],
+"small_m2": 30.0,
+"kinds": [
+"AptTrade",
+"OffiRent",
+"RHRent",
+"SHRent"
+],
+"rows": [
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "장기동",
+"AptTrade": {
+"n": 190,
+"med_manwon_m2": 385.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 22,
+"small": 0,
+"monthly": 15
+},
+"RHRent": {
+"n": 20,
+"small": 12,
+"monthly": 19
+},
+"SHRent": {
+"n": 117,
+"small": 49,
+"monthly": 111,
+"dagagu": 114
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "이곡동",
+"AptTrade": {
+"n": 343,
+"med_manwon_m2": 247.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 152,
+"small": 31,
+"monthly": 145
+},
+"RHRent": {
+"n": 46,
+"small": 32,
+"monthly": 44
+},
+"SHRent": {
+"n": 209,
+"small": 113,
+"monthly": 195,
+"dagagu": 144
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "도원동",
+"AptTrade": {
+"n": 382,
+"med_manwon_m2": 212.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 5,
+"dagagu": 5
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "대천동",
+"AptTrade": {
+"n": 160,
+"med_manwon_m2": 691.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 10,
+"small": 4,
+"monthly": 9
+},
+"SHRent": {
+"n": 9,
+"small": 5,
+"monthly": 9,
+"dagagu": 8
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "월성동",
+"AptTrade": {
+"n": 741,
+"med_manwon_m2": 539.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 14,
+"small": 6,
+"monthly": 13,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "진천동",
+"AptTrade": {
+"n": 258,
+"med_manwon_m2": 423.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 51,
+"small": 5,
+"monthly": 26
+},
+"RHRent": {
+"n": 26,
+"small": 4,
+"monthly": 15
+},
+"SHRent": {
+"n": 339,
+"small": 123,
+"monthly": 317,
+"dagagu": 313
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "상인동",
+"AptTrade": {
+"n": 491,
+"med_manwon_m2": 306.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 3,
+"monthly": 3
+},
+"RHRent": {
+"n": 24,
+"small": 10,
+"monthly": 17
+},
+"SHRent": {
+"n": 432,
+"small": 173,
+"monthly": 401,
+"dagagu": 354
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "두류동",
+"AptTrade": {
+"n": 161,
+"med_manwon_m2": 567.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 142,
+"small": 95,
+"monthly": 116
+},
+"RHRent": {
+"n": 13,
+"small": 4,
+"monthly": 10
+},
+"SHRent": {
+"n": 622,
+"small": 223,
+"monthly": 565,
+"dagagu": 523
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "용산동",
+"AptTrade": {
+"n": 490,
+"med_manwon_m2": 261.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 7,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 310,
+"small": 126,
+"monthly": 269,
+"dagagu": 270
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "감삼동",
+"AptTrade": {
+"n": 381,
+"med_manwon_m2": 546.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 320,
+"small": 79,
+"monthly": 216
+},
+"RHRent": {
+"n": 10,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 360,
+"small": 97,
+"monthly": 292,
+"dagagu": 276
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "죽전동",
+"AptTrade": {
+"n": 73,
+"med_manwon_m2": 725.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 35,
+"small": 0,
+"monthly": 17
+},
+"RHRent": {
+"n": 7,
+"small": 1,
+"monthly": 4
+},
+"SHRent": {
+"n": 196,
+"small": 44,
+"monthly": 158,
+"dagagu": 154
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "본동",
+"AptTrade": {
+"n": 97,
+"med_manwon_m2": 194.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 28,
+"small": 2,
+"monthly": 17
+},
+"RHRent": {
+"n": 10,
+"small": 2,
+"monthly": 4
+},
+"SHRent": {
+"n": 95,
+"small": 31,
+"monthly": 83,
+"dagagu": 76
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "유천동",
+"AptTrade": {
+"n": 403,
+"med_manwon_m2": 571.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "본리동",
+"AptTrade": {
+"n": 314,
+"med_manwon_m2": 429.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 27,
+"small": 0,
+"monthly": 20
+},
+"RHRent": {
+"n": 13,
+"small": 2,
+"monthly": 10
+},
+"SHRent": {
+"n": 28,
+"small": 9,
+"monthly": 23,
+"dagagu": 21
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "대곡동",
+"AptTrade": {
+"n": 166,
+"med_manwon_m2": 355.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 69,
+"small": 23,
+"monthly": 62,
+"dagagu": 64
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "송현동",
+"AptTrade": {
+"n": 131,
+"med_manwon_m2": 315.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 12,
+"small": 0,
+"monthly": 11
+},
+"SHRent": {
+"n": 690,
+"small": 150,
+"monthly": 595,
+"dagagu": 525
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "성당동",
+"AptTrade": {
+"n": 121,
+"med_manwon_m2": 376.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 13,
+"small": 0,
+"monthly": 10
+},
+"RHRent": {
+"n": 13,
+"small": 0,
+"monthly": 9
+},
+"SHRent": {
+"n": 212,
+"small": 49,
+"monthly": 187,
+"dagagu": 139
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "파호동",
+"AptTrade": {
+"n": 65,
+"med_manwon_m2": 289.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 12,
+"small": 7,
+"monthly": 11,
+"dagagu": 10
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "신당동",
+"AptTrade": {
+"n": 75,
+"med_manwon_m2": 212.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 578,
+"small": 436,
+"monthly": 540,
+"dagagu": 517
+}
+},
+{
+"city": "대구",
+"lawd": "27290",
+"dong": "호산동",
+"AptTrade": {
+"n": 46,
+"med_manwon_m2": 291.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 1,
+"monthly": 6
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 239,
+"small": 157,
+"monthly": 228,
+"dagagu": 200
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "칠성동2가",
+"AptTrade": {
+"n": 380,
+"med_manwon_m2": 478.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 528,
+"small": 316,
+"monthly": 441
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 13,
+"small": 3,
+"monthly": 11,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "매천동",
+"AptTrade": {
+"n": 187,
+"med_manwon_m2": 482.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 19,
+"small": 0,
+"monthly": 18,
+"dagagu": 17
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "구암동",
+"AptTrade": {
+"n": 379,
+"med_manwon_m2": 250.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 118,
+"small": 26,
+"monthly": 88,
+"dagagu": 79
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "동천동",
+"AptTrade": {
+"n": 332,
+"med_manwon_m2": 317.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 5,
+"monthly": 6
+},
+"SHRent": {
+"n": 27,
+"small": 2,
+"monthly": 18,
+"dagagu": 22
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "국우동",
+"AptTrade": {
+"n": 250,
+"med_manwon_m2": 352.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 76,
+"small": 10,
+"monthly": 66,
+"dagagu": 54
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "고성동1가",
+"AptTrade": {
+"n": 163,
+"med_manwon_m2": 730.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 142,
+"small": 0,
+"monthly": 82
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "고성동3가",
+"AptTrade": {
+"n": 84,
+"med_manwon_m2": 643.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 6,
+"small": 1,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "노원동3가",
+"AptTrade": {
+"n": 112,
+"med_manwon_m2": 441.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "침산동",
+"AptTrade": {
+"n": 464,
+"med_manwon_m2": 415.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 275,
+"small": 91,
+"monthly": 236
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 48,
+"small": 24,
+"monthly": 43,
+"dagagu": 39
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "태전동",
+"AptTrade": {
+"n": 353,
+"med_manwon_m2": 215.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 0,
+"monthly": 8
+},
+"RHRent": {
+"n": 20,
+"small": 8,
+"monthly": 15
+},
+"SHRent": {
+"n": 406,
+"small": 231,
+"monthly": 366,
+"dagagu": 264
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "대현동",
+"AptTrade": {
+"n": 135,
+"med_manwon_m2": 442.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 12,
+"small": 3,
+"monthly": 7
+},
+"SHRent": {
+"n": 207,
+"small": 131,
+"monthly": 185,
+"dagagu": 141
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "복현동",
+"AptTrade": {
+"n": 337,
+"med_manwon_m2": 412.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 18,
+"small": 0,
+"monthly": 13
+},
+"SHRent": {
+"n": 389,
+"small": 266,
+"monthly": 368,
+"dagagu": 347
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "관음동",
+"AptTrade": {
+"n": 94,
+"med_manwon_m2": 203.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 18,
+"small": 0,
+"monthly": 9
+},
+"SHRent": {
+"n": 57,
+"small": 12,
+"monthly": 39,
+"dagagu": 44
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "학정동",
+"AptTrade": {
+"n": 54,
+"med_manwon_m2": 330.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 177,
+"small": 57,
+"monthly": 151,
+"dagagu": 100
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "팔달동",
+"AptTrade": {
+"n": 33,
+"med_manwon_m2": 233.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "연경동",
+"AptTrade": {
+"n": 72,
+"med_manwon_m2": 372.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 34,
+"small": 4,
+"monthly": 31,
+"dagagu": 25
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "사수동",
+"AptTrade": {
+"n": 97,
+"med_manwon_m2": 305.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 17,
+"small": 0,
+"monthly": 15,
+"dagagu": 16
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "동변동",
+"AptTrade": {
+"n": 91,
+"med_manwon_m2": 257.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 67,
+"small": 10,
+"monthly": 50,
+"dagagu": 64
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "읍내동",
+"AptTrade": {
+"n": 220,
+"med_manwon_m2": 243.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 20,
+"small": 0,
+"monthly": 13
+},
+"SHRent": {
+"n": 154,
+"small": 56,
+"monthly": 125,
+"dagagu": 94
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "서변동",
+"AptTrade": {
+"n": 113,
+"med_manwon_m2": 266.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 89,
+"small": 12,
+"monthly": 74,
+"dagagu": 88
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "검단동",
+"AptTrade": {
+"n": 41,
+"med_manwon_m2": 194.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "산격동",
+"AptTrade": {
+"n": 89,
+"med_manwon_m2": 316.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 676,
+"small": 395,
+"monthly": 611,
+"dagagu": 450
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "노원동2가",
+"AptTrade": {
+"n": 11,
+"med_manwon_m2": 218.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 9,
+"small": 1,
+"monthly": 7,
+"dagagu": 6
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "노원동1가",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 582.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 20,
+"small": 0,
+"monthly": 8
+},
+"RHRent": {
+"n": 10,
+"small": 7,
+"monthly": 10
+},
+"SHRent": {
+"n": 21,
+"small": 11,
+"monthly": 18,
+"dagagu": 19
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "고성동2가",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 234.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 27,
+"small": 7,
+"monthly": 23,
+"dagagu": 22
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "금호동",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 235.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 13,
+"small": 0,
+"monthly": 13,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "칠성동1가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 3,
+"monthly": 3
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27230",
+"dong": "노곡동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "만촌동",
+"AptTrade": {
+"n": 443,
+"med_manwon_m2": 565.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 125,
+"small": 0,
+"monthly": 77
+},
+"RHRent": {
+"n": 46,
+"small": 0,
+"monthly": 34
+},
+"SHRent": {
+"n": 476,
+"small": 165,
+"monthly": 416,
+"dagagu": 324
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "범어동",
+"AptTrade": {
+"n": 1066,
+"med_manwon_m2": 1104.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 790,
+"small": 264,
+"monthly": 525
+},
+"RHRent": {
+"n": 77,
+"small": 4,
+"monthly": 45
+},
+"SHRent": {
+"n": 604,
+"small": 214,
+"monthly": 544,
+"dagagu": 481
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "지산동",
+"AptTrade": {
+"n": 302,
+"med_manwon_m2": 283.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 51,
+"small": 0,
+"monthly": 36
+},
+"SHRent": {
+"n": 447,
+"small": 93,
+"monthly": 412,
+"dagagu": 366
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "상동",
+"AptTrade": {
+"n": 61,
+"med_manwon_m2": 605.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 7,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 419,
+"small": 89,
+"monthly": 386,
+"dagagu": 335
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "신매동",
+"AptTrade": {
+"n": 315,
+"med_manwon_m2": 350.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 102,
+"small": 0,
+"monthly": 38
+},
+"RHRent": {
+"n": 5,
+"small": 1,
+"monthly": 1
+},
+"SHRent": {
+"n": 99,
+"small": 21,
+"monthly": 92,
+"dagagu": 65
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "범물동",
+"AptTrade": {
+"n": 262,
+"med_manwon_m2": 270.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 74,
+"small": 7,
+"monthly": 64,
+"dagagu": 32
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "파동",
+"AptTrade": {
+"n": 166,
+"med_manwon_m2": 533.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 23,
+"small": 0,
+"monthly": 14
+},
+"SHRent": {
+"n": 17,
+"small": 1,
+"monthly": 15,
+"dagagu": 11
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "두산동",
+"AptTrade": {
+"n": 112,
+"med_manwon_m2": 765.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 251,
+"small": 58,
+"monthly": 161
+},
+"RHRent": {
+"n": 17,
+"small": 0,
+"monthly": 13
+},
+"SHRent": {
+"n": 261,
+"small": 63,
+"monthly": 237,
+"dagagu": 207
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "매호동",
+"AptTrade": {
+"n": 158,
+"med_manwon_m2": 312.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 54,
+"small": 9,
+"monthly": 47,
+"dagagu": 46
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "수성동3가",
+"AptTrade": {
+"n": 49,
+"med_manwon_m2": 781.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 29,
+"small": 1,
+"monthly": 25,
+"dagagu": 12
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "시지동",
+"AptTrade": {
+"n": 163,
+"med_manwon_m2": 425.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 46,
+"small": 9,
+"monthly": 40,
+"dagagu": 39
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "수성동4가",
+"AptTrade": {
+"n": 170,
+"med_manwon_m2": 490.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 29,
+"small": 0,
+"monthly": 21
+},
+"SHRent": {
+"n": 27,
+"small": 5,
+"monthly": 24,
+"dagagu": 19
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "수성동1가",
+"AptTrade": {
+"n": 207,
+"med_manwon_m2": 545.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 49,
+"small": 0,
+"monthly": 10
+},
+"SHRent": {
+"n": 24,
+"small": 11,
+"monthly": 22,
+"dagagu": 18
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "사월동",
+"AptTrade": {
+"n": 151,
+"med_manwon_m2": 331.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 8,
+"small": 0,
+"monthly": 6,
+"dagagu": 8
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "황금동",
+"AptTrade": {
+"n": 369,
+"med_manwon_m2": 680.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 11,
+"small": 0,
+"monthly": 9
+},
+"RHRent": {
+"n": 12,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 373,
+"small": 102,
+"monthly": 351,
+"dagagu": 304
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "중동",
+"AptTrade": {
+"n": 147,
+"med_manwon_m2": 729.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 12,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 7,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 159,
+"small": 30,
+"monthly": 138,
+"dagagu": 132
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "욱수동",
+"AptTrade": {
+"n": 29,
+"med_manwon_m2": 389.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 13,
+"small": 4,
+"monthly": 12,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "노변동",
+"AptTrade": {
+"n": 64,
+"med_manwon_m2": 500.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 4,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "수성동2가",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 673.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 18,
+"small": 0,
+"monthly": 14
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 35,
+"small": 12,
+"monthly": 29,
+"dagagu": 26
+}
+},
+{
+"city": "대구",
+"lawd": "27260",
+"dong": "삼덕동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 쌍계리",
+"AptTrade": {
+"n": 39,
+"med_manwon_m2": 365.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 45,
+"small": 14,
+"monthly": 42,
+"dagagu": 39
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 봉리",
+"AptTrade": {
+"n": 493,
+"med_manwon_m2": 338.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 87,
+"small": 60,
+"monthly": 77
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 85,
+"small": 23,
+"monthly": 81,
+"dagagu": 77
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 매곡리",
+"AptTrade": {
+"n": 391,
+"med_manwon_m2": 427.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 86,
+"small": 37,
+"monthly": 61
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 54,
+"small": 11,
+"monthly": 52,
+"dagagu": 40
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 죽곡리",
+"AptTrade": {
+"n": 300,
+"med_manwon_m2": 483.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 60,
+"small": 50,
+"monthly": 59
+},
+"RHRent": {
+"n": 6,
+"small": 6,
+"monthly": 5
+},
+"SHRent": {
+"n": 44,
+"small": 11,
+"monthly": 40,
+"dagagu": 37
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "논공읍 남리",
+"AptTrade": {
+"n": 58,
+"med_manwon_m2": 100.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 8,
+"small": 2,
+"monthly": 7,
+"dagagu": 6
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 명곡리",
+"AptTrade": {
+"n": 103,
+"med_manwon_m2": 261.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 7,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 6,
+"small": 3,
+"monthly": 6,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 세천리",
+"AptTrade": {
+"n": 157,
+"med_manwon_m2": 329.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 4,
+"small": 3,
+"monthly": 4
+},
+"SHRent": {
+"n": 69,
+"small": 31,
+"monthly": 64,
+"dagagu": 52
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 서재리",
+"AptTrade": {
+"n": 263,
+"med_manwon_m2": 304.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 6,
+"small": 2,
+"monthly": 4,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 중리",
+"AptTrade": {
+"n": 110,
+"med_manwon_m2": 292.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 41,
+"small": 41,
+"monthly": 36
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 121,
+"small": 45,
+"monthly": 116,
+"dagagu": 58
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 설화리",
+"AptTrade": {
+"n": 24,
+"med_manwon_m2": 334.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 3,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "옥포읍 교항리",
+"AptTrade": {
+"n": 106,
+"med_manwon_m2": 311.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "논공읍 북리",
+"AptTrade": {
+"n": 101,
+"med_manwon_m2": 97.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 8,
+"small": 1,
+"monthly": 8,
+"dagagu": 7
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "구지읍 창리",
+"AptTrade": {
+"n": 73,
+"med_manwon_m2": 282.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 42,
+"small": 8,
+"monthly": 42,
+"dagagu": 21
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 천내리",
+"AptTrade": {
+"n": 66,
+"med_manwon_m2": 449.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 14,
+"small": 9,
+"monthly": 14
+},
+"RHRent": {
+"n": 25,
+"small": 0,
+"monthly": 18
+},
+"SHRent": {
+"n": 100,
+"small": 33,
+"monthly": 86,
+"dagagu": 72
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 구라리",
+"AptTrade": {
+"n": 99,
+"med_manwon_m2": 343.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 성산리",
+"AptTrade": {
+"n": 34,
+"med_manwon_m2": 208.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 1,
+"monthly": 4,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "화원읍 본리리",
+"AptTrade": {
+"n": 23,
+"med_manwon_m2": 275.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 20,
+"small": 6,
+"monthly": 17,
+"dagagu": 15
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "구지읍 응암리",
+"AptTrade": {
+"n": 119,
+"med_manwon_m2": 227.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 61,
+"small": 21,
+"monthly": 61,
+"dagagu": 22
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 원교리",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 100.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 8,
+"small": 7,
+"monthly": 8,
+"dagagu": 7
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "옥포읍 본리리",
+"AptTrade": {
+"n": 43,
+"med_manwon_m2": 275.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "옥포읍 강림리",
+"AptTrade": {
+"n": 24,
+"med_manwon_m2": 257.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 20,
+"small": 3,
+"monthly": 19,
+"dagagu": 17
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "구지읍 화산리",
+"AptTrade": {
+"n": 21,
+"med_manwon_m2": 235.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 용계리",
+"AptTrade": {
+"n": 21,
+"med_manwon_m2": 200.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 7,
+"monthly": 9
+},
+"SHRent": {
+"n": 11,
+"small": 4,
+"monthly": 9,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "논공읍 금포리",
+"AptTrade": {
+"n": 10,
+"med_manwon_m2": 200.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 16,
+"small": 7,
+"monthly": 15,
+"dagagu": 7
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 상리",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 77.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 21,
+"small": 17,
+"monthly": 19,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "구지읍 내리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 15,
+"small": 15,
+"monthly": 15
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 대일리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 삼산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 7,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 단산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 부리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 42,
+"small": 23,
+"monthly": 39,
+"dagagu": 27
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "하빈면 동곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "옥포읍 반송리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 행정리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 하리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 24,
+"small": 12,
+"monthly": 23,
+"dagagu": 14
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 금리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 31,
+"small": 8,
+"monthly": 31,
+"dagagu": 26
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 상리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 10,
+"small": 5,
+"monthly": 9,
+"dagagu": 9
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 대리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 오산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 양리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "하빈면 현내리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 3,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 초곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 냉천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 우록리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 0,
+"monthly": 4,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 상원리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "하빈면 기곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "하빈면 하산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 문산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "옥포읍 간경리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "현풍읍 성하리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 1,
+"monthly": 2,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "가창면 오리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "다사읍 부곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27710",
+"dong": "유가읍 도의리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "대봉동",
+"AptTrade": {
+"n": 348,
+"med_manwon_m2": 702.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 69,
+"small": 44,
+"monthly": 49
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 104,
+"small": 52,
+"monthly": 94,
+"dagagu": 86
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "남산동",
+"AptTrade": {
+"n": 663,
+"med_manwon_m2": 760.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 248,
+"small": 184,
+"monthly": 202
+},
+"RHRent": {
+"n": 14,
+"small": 2,
+"monthly": 10
+},
+"SHRent": {
+"n": 115,
+"small": 38,
+"monthly": 99,
+"dagagu": 74
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "달성동",
+"AptTrade": {
+"n": 117,
+"med_manwon_m2": 759.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 3,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동인동3가",
+"AptTrade": {
+"n": 69,
+"med_manwon_m2": 599.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 43,
+"small": 18,
+"monthly": 42,
+"dagagu": 35
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동인동4가",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 354.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 71,
+"small": 31,
+"monthly": 64,
+"dagagu": 46
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동인동1가",
+"AptTrade": {
+"n": 34,
+"med_manwon_m2": 637.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 95,
+"small": 0,
+"monthly": 15
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 11,
+"small": 8,
+"monthly": 11,
+"dagagu": 10
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "계산동2가",
+"AptTrade": {
+"n": 12,
+"med_manwon_m2": 362.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "수창동",
+"AptTrade": {
+"n": 156,
+"med_manwon_m2": 670.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 137,
+"small": 67,
+"monthly": 100
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "태평로3가",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 487.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 32,
+"small": 1,
+"monthly": 11
+},
+"RHRent": {
+"n": 4,
+"small": 4,
+"monthly": 3
+},
+"SHRent": {
+"n": 18,
+"small": 12,
+"monthly": 18,
+"dagagu": 16
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "봉산동",
+"AptTrade": {
+"n": 21,
+"med_manwon_m2": 431.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 92,
+"small": 91,
+"monthly": 85
+},
+"RHRent": {
+"n": 2,
+"small": 1,
+"monthly": 1
+},
+"SHRent": {
+"n": 70,
+"small": 45,
+"monthly": 66,
+"dagagu": 58
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "대신동",
+"AptTrade": {
+"n": 183,
+"med_manwon_m2": 648.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 7
+},
+"SHRent": {
+"n": 9,
+"small": 0,
+"monthly": 6,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "삼덕동3가",
+"AptTrade": {
+"n": 56,
+"med_manwon_m2": 626.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 206,
+"small": 129,
+"monthly": 203,
+"dagagu": 181
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "도원동",
+"AptTrade": {
+"n": 31,
+"med_manwon_m2": 888.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 80,
+"small": 0,
+"monthly": 25
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "삼덕동2가",
+"AptTrade": {
+"n": 30,
+"med_manwon_m2": 756.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 31,
+"small": 2,
+"monthly": 23
+},
+"RHRent": {
+"n": 29,
+"small": 12,
+"monthly": 27
+},
+"SHRent": {
+"n": 275,
+"small": 184,
+"monthly": 271,
+"dagagu": 247
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "서성로1가",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 582.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 19,
+"small": 0,
+"monthly": 8
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동산동",
+"AptTrade": {
+"n": 34,
+"med_manwon_m2": 705.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 13,
+"small": 7,
+"monthly": 13,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "태평로2가",
+"AptTrade": {
+"n": 37,
+"med_manwon_m2": 795.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 48,
+"small": 0,
+"monthly": 34
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 30,
+"small": 18,
+"monthly": 28,
+"dagagu": 29
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "수동",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 206.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 6,
+"small": 6,
+"monthly": 6,
+"dagagu": 6
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "태평로1가",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 310.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 26,
+"small": 14,
+"monthly": 14
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "교동",
+"AptTrade": {
+"n": 6,
+"med_manwon_m2": 300.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 69,
+"small": 69,
+"monthly": 69
+},
+"RHRent": {
+"n": 5,
+"small": 3,
+"monthly": 5
+},
+"SHRent": {
+"n": 63,
+"small": 48,
+"monthly": 61,
+"dagagu": 51
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "하서동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 284,
+"small": 128,
+"monthly": 263
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동문동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 124,
+"small": 115,
+"monthly": 75
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 27,
+"small": 14,
+"monthly": 27,
+"dagagu": 23
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "남일동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 122,
+"small": 77,
+"monthly": 78
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "동인동2가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 165,
+"small": 155,
+"monthly": 135
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 38,
+"small": 21,
+"monthly": 37,
+"dagagu": 32
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "포정동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 165,
+"small": 96,
+"monthly": 165
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "북내동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 21,
+"small": 0,
+"monthly": 14
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "사일동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "상서동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 16,
+"small": 16,
+"monthly": 15
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "문화동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 117,
+"small": 117,
+"monthly": 96
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "완전동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 2,
+"monthly": 2
+},
+"SHRent": {
+"n": 85,
+"small": 72,
+"monthly": 85,
+"dagagu": 68
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "인교동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "향촌동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "서내동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 4,
+"monthly": 4,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "공평동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 6,
+"small": 5,
+"monthly": 6,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "서야동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 8,
+"small": 6,
+"monthly": 8,
+"dagagu": 8
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "장관동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 8,
+"small": 4,
+"monthly": 5,
+"dagagu": 5
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "전동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "계산동1가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 5,
+"monthly": 5,
+"dagagu": 5
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "대안동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27110",
+"dong": "서문로1가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신천동",
+"AptTrade": {
+"n": 697,
+"med_manwon_m2": 510.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 614,
+"small": 467,
+"monthly": 464
+},
+"RHRent": {
+"n": 49,
+"small": 4,
+"monthly": 33
+},
+"SHRent": {
+"n": 99,
+"small": 32,
+"monthly": 91,
+"dagagu": 48
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "봉무동",
+"AptTrade": {
+"n": 185,
+"med_manwon_m2": 417.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 189,
+"small": 161,
+"monthly": 173
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "율암동",
+"AptTrade": {
+"n": 41,
+"med_manwon_m2": 491.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신암동",
+"AptTrade": {
+"n": 884,
+"med_manwon_m2": 635.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 185,
+"small": 60,
+"monthly": 132
+},
+"RHRent": {
+"n": 50,
+"small": 8,
+"monthly": 43
+},
+"SHRent": {
+"n": 290,
+"small": 112,
+"monthly": 256,
+"dagagu": 192
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "용계동",
+"AptTrade": {
+"n": 90,
+"med_manwon_m2": 338.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 8
+},
+"SHRent": {
+"n": 15,
+"small": 0,
+"monthly": 12,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "불로동",
+"AptTrade": {
+"n": 39,
+"med_manwon_m2": 224.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 9
+},
+"SHRent": {
+"n": 58,
+"small": 12,
+"monthly": 52,
+"dagagu": 32
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "각산동",
+"AptTrade": {
+"n": 196,
+"med_manwon_m2": 306.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 214,
+"small": 64,
+"monthly": 205,
+"dagagu": 202
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신서동",
+"AptTrade": {
+"n": 258,
+"med_manwon_m2": 272.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 156,
+"small": 120,
+"monthly": 115
+},
+"RHRent": {
+"n": 18,
+"small": 0,
+"monthly": 11
+},
+"SHRent": {
+"n": 170,
+"small": 58,
+"monthly": 165,
+"dagagu": 149
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "검사동",
+"AptTrade": {
+"n": 42,
+"med_manwon_m2": 363.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 9,
+"small": 0,
+"monthly": 6
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 85,
+"small": 27,
+"monthly": 71,
+"dagagu": 48
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "괴전동",
+"AptTrade": {
+"n": 105,
+"med_manwon_m2": 427.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 22,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 17,
+"small": 10,
+"monthly": 15,
+"dagagu": 14
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "율하동",
+"AptTrade": {
+"n": 181,
+"med_manwon_m2": 386.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 14,
+"small": 0,
+"monthly": 12
+},
+"SHRent": {
+"n": 475,
+"small": 194,
+"monthly": 429,
+"dagagu": 431
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "대림동",
+"AptTrade": {
+"n": 32,
+"med_manwon_m2": 307.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "방촌동",
+"AptTrade": {
+"n": 154,
+"med_manwon_m2": 289.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 6,
+"small": 0,
+"monthly": 4
+},
+"RHRent": {
+"n": 43,
+"small": 0,
+"monthly": 33
+},
+"SHRent": {
+"n": 222,
+"small": 64,
+"monthly": 192,
+"dagagu": 108
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "지묘동",
+"AptTrade": {
+"n": 134,
+"med_manwon_m2": 369.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 17,
+"small": 1,
+"monthly": 16,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "사복동",
+"AptTrade": {
+"n": 19,
+"med_manwon_m2": 306.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 28,
+"small": 1,
+"monthly": 27,
+"dagagu": 26
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "효목동",
+"AptTrade": {
+"n": 193,
+"med_manwon_m2": 302.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 41,
+"small": 2,
+"monthly": 23
+},
+"SHRent": {
+"n": 256,
+"small": 123,
+"monthly": 229,
+"dagagu": 187
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "동호동",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 238.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 8,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 88,
+"small": 36,
+"monthly": 85,
+"dagagu": 83
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신기동",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 223.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 21,
+"small": 0,
+"monthly": 16
+},
+"SHRent": {
+"n": 66,
+"small": 24,
+"monthly": 58,
+"dagagu": 58
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "도동",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 105.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 19,
+"small": 0,
+"monthly": 14,
+"dagagu": 9
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "서호동",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 210.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 14,
+"small": 3,
+"monthly": 12
+},
+"SHRent": {
+"n": 67,
+"small": 35,
+"monthly": 66,
+"dagagu": 54
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "숙천동",
+"AptTrade": {
+"n": 6,
+"med_manwon_m2": 270.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 1,
+"monthly": 5,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "지저동",
+"AptTrade": {
+"n": 25,
+"med_manwon_m2": 245.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 8
+},
+"SHRent": {
+"n": 56,
+"small": 6,
+"monthly": 44,
+"dagagu": 23
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신평동",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 163.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 8
+},
+"SHRent": {
+"n": 9,
+"small": 4,
+"monthly": 8,
+"dagagu": 5
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "입석동",
+"AptTrade": {
+"n": 6,
+"med_manwon_m2": 237.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 1,
+"monthly": 5
+},
+"RHRent": {
+"n": 21,
+"small": 0,
+"monthly": 16
+},
+"SHRent": {
+"n": 43,
+"small": 11,
+"monthly": 38,
+"dagagu": 28
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "송정동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "중대동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 6,
+"small": 0,
+"monthly": 2,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "백안동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "신용동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27140",
+"dong": "매여동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "27200",
+"dong": "이천동",
+"AptTrade": {
+"n": 240,
+"med_manwon_m2": 381.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 60,
+"small": 22,
+"monthly": 56,
+"dagagu": 46
+}
+},
+{
+"city": "대구",
+"lawd": "27200",
+"dong": "대명동",
+"AptTrade": {
+"n": 357,
+"med_manwon_m2": 607.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 521,
+"small": 99,
+"monthly": 508
+},
+"RHRent": {
+"n": 105,
+"small": 7,
+"monthly": 73
+},
+"SHRent": {
+"n": 2702,
+"small": 1167,
+"monthly": 2441,
+"dagagu": 2259
+}
+},
+{
+"city": "대구",
+"lawd": "27200",
+"dong": "봉덕동",
+"AptTrade": {
+"n": 284,
+"med_manwon_m2": 444.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 43,
+"small": 0,
+"monthly": 42
+},
+"RHRent": {
+"n": 28,
+"small": 6,
+"monthly": 21
+},
+"SHRent": {
+"n": 471,
+"small": 142,
+"monthly": 427,
+"dagagu": 393
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "평리동",
+"AptTrade": {
+"n": 393,
+"med_manwon_m2": 521.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 22,
+"small": 0,
+"monthly": 15
+},
+"SHRent": {
+"n": 329,
+"small": 63,
+"monthly": 238,
+"dagagu": 179
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "내당동",
+"AptTrade": {
+"n": 388,
+"med_manwon_m2": 702.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 25,
+"small": 0,
+"monthly": 19
+},
+"RHRent": {
+"n": 35,
+"small": 1,
+"monthly": 21
+},
+"SHRent": {
+"n": 458,
+"small": 128,
+"monthly": 403,
+"dagagu": 321
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "원대동3가",
+"AptTrade": {
+"n": 102,
+"med_manwon_m2": 647.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 28,
+"small": 0,
+"monthly": 11
+},
+"RHRent": {
+"n": 24,
+"small": 5,
+"monthly": 22
+},
+"SHRent": {
+"n": 25,
+"small": 7,
+"monthly": 18,
+"dagagu": 10
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "중리동",
+"AptTrade": {
+"n": 81,
+"med_manwon_m2": 302.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 41,
+"small": 7,
+"monthly": 30,
+"dagagu": 24
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "비산동",
+"AptTrade": {
+"n": 39,
+"med_manwon_m2": 221.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 3,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 71,
+"small": 11,
+"monthly": 46
+},
+"SHRent": {
+"n": 277,
+"small": 26,
+"monthly": 182,
+"dagagu": 105
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "원대동1가",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 161.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 11,
+"small": 4,
+"monthly": 10,
+"dagagu": 9
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "원대동2가",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 245.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 8,
+"small": 4,
+"monthly": 7,
+"dagagu": 5
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "상리동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "27170",
+"dong": "이현동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "사동",
+"AptTrade": {
+"n": 204,
+"med_manwon_m2": 210.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 5,
+"monthly": 5
+},
+"RHRent": {
+"n": 9,
+"small": 0,
+"monthly": 7
+},
+"SHRent": {
+"n": 293,
+"small": 71,
+"monthly": 291,
+"dagagu": 269
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 서사리",
+"AptTrade": {
+"n": 134,
+"med_manwon_m2": 407.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 26,
+"small": 17,
+"monthly": 23,
+"dagagu": 22
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "중산동",
+"AptTrade": {
+"n": 484,
+"med_manwon_m2": 578.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 신상리",
+"AptTrade": {
+"n": 54,
+"med_manwon_m2": 211.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 148,
+"small": 83,
+"monthly": 135,
+"dagagu": 129
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 선화리",
+"AptTrade": {
+"n": 115,
+"med_manwon_m2": 120.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 금락리",
+"AptTrade": {
+"n": 143,
+"med_manwon_m2": 202.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 18,
+"small": 17,
+"monthly": 18
+},
+"RHRent": {
+"n": 28,
+"small": 26,
+"monthly": 27
+},
+"SHRent": {
+"n": 195,
+"small": 147,
+"monthly": 172,
+"dagagu": 186
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "옥곡동",
+"AptTrade": {
+"n": 117,
+"med_manwon_m2": 223.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 68,
+"small": 13,
+"monthly": 67,
+"dagagu": 49
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 부기리",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 111.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 2,
+"monthly": 2
+},
+"SHRent": {
+"n": 3,
+"small": 1,
+"monthly": 2,
+"dagagu": 3
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 봉회리",
+"AptTrade": {
+"n": 87,
+"med_manwon_m2": 99.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "대평동",
+"AptTrade": {
+"n": 79,
+"med_manwon_m2": 288.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 21,
+"small": 20,
+"monthly": 19
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 21,
+"small": 1,
+"monthly": 21,
+"dagagu": 11
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "정평동",
+"AptTrade": {
+"n": 179,
+"med_manwon_m2": 276.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 107,
+"small": 32,
+"monthly": 105,
+"dagagu": 50
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "삼풍동",
+"AptTrade": {
+"n": 23,
+"med_manwon_m2": 233.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 58,
+"small": 51,
+"monthly": 50,
+"dagagu": 57
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "중방동",
+"AptTrade": {
+"n": 123,
+"med_manwon_m2": 417.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 1,
+"monthly": 2
+},
+"RHRent": {
+"n": 6,
+"small": 2,
+"monthly": 3
+},
+"SHRent": {
+"n": 297,
+"small": 93,
+"monthly": 276,
+"dagagu": 227
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 신대리",
+"AptTrade": {
+"n": 145,
+"med_manwon_m2": 317.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 4,
+"small": 4,
+"monthly": 4
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 126,
+"small": 69,
+"monthly": 116,
+"dagagu": 114
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "계양동",
+"AptTrade": {
+"n": 66,
+"med_manwon_m2": 502.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 11,
+"small": 11,
+"monthly": 9
+},
+"RHRent": {
+"n": 14,
+"small": 2,
+"monthly": 12
+},
+"SHRent": {
+"n": 175,
+"small": 44,
+"monthly": 160,
+"dagagu": 129
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "상방동",
+"AptTrade": {
+"n": 14,
+"med_manwon_m2": 310.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "자인면 북사리",
+"AptTrade": {
+"n": 14,
+"med_manwon_m2": 118.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 4,
+"small": 2,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 북리",
+"AptTrade": {
+"n": 59,
+"med_manwon_m2": 124.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "임당동",
+"AptTrade": {
+"n": 8,
+"med_manwon_m2": 251.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 38,
+"small": 26,
+"monthly": 34,
+"dagagu": 34
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 동서리",
+"AptTrade": {
+"n": 83,
+"med_manwon_m2": 244.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 16,
+"small": 5,
+"monthly": 13,
+"dagagu": 13
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "백천동",
+"AptTrade": {
+"n": 126,
+"med_manwon_m2": 240.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 10,
+"small": 0,
+"monthly": 8
+},
+"SHRent": {
+"n": 91,
+"small": 14,
+"monthly": 87,
+"dagagu": 55
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "옥산동",
+"AptTrade": {
+"n": 117,
+"med_manwon_m2": 166.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 170,
+"small": 34,
+"monthly": 151,
+"dagagu": 134
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "자인면 교촌리",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 64.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 부적리",
+"AptTrade": {
+"n": 39,
+"med_manwon_m2": 215.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 1,
+"monthly": 2
+},
+"RHRent": {
+"n": 9,
+"small": 3,
+"monthly": 8
+},
+"SHRent": {
+"n": 165,
+"small": 91,
+"monthly": 159,
+"dagagu": 148
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 황제리",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 91.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 양기리",
+"AptTrade": {
+"n": 38,
+"med_manwon_m2": 96.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 인안리",
+"AptTrade": {
+"n": 17,
+"med_manwon_m2": 71.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "사정동",
+"AptTrade": {
+"n": 31,
+"med_manwon_m2": 173.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 9,
+"small": 7,
+"monthly": 8,
+"dagagu": 7
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "와촌면 덕촌리",
+"AptTrade": {
+"n": 27,
+"med_manwon_m2": 111.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "삼북동",
+"AptTrade": {
+"n": 15,
+"med_manwon_m2": 155.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 33,
+"small": 4,
+"monthly": 32,
+"dagagu": 27
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "서상동",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 101.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 23,
+"small": 9,
+"monthly": 21,
+"dagagu": 18
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "조영동",
+"AptTrade": {
+"n": 6,
+"med_manwon_m2": 183.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 15,
+"small": 0,
+"monthly": 14
+},
+"SHRent": {
+"n": 273,
+"small": 229,
+"monthly": 266,
+"dagagu": 200
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 도리리",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 142.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "신교동",
+"AptTrade": {
+"n": 3,
+"med_manwon_m2": 117.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "자인면 동부리",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 87.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "삼남동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 7,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 5,
+"small": 2,
+"monthly": 4,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "평산동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 1
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "유곡동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1
+},
+"SHRent": {
+"n": 4,
+"small": 4,
+"monthly": 4,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 부호리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 2,
+"monthly": 2
+},
+"SHRent": {
+"n": 179,
+"small": 165,
+"monthly": 178,
+"dagagu": 175
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "자인면 서부리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 평사리 (坪沙)",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 152,
+"small": 145,
+"monthly": 139,
+"dagagu": 146
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 내리리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 158,
+"small": 132,
+"monthly": 143,
+"dagagu": 155
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 신제리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 37,
+"small": 20,
+"monthly": 37,
+"dagagu": 27
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "대동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 101,
+"small": 87,
+"monthly": 99,
+"dagagu": 76
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 평사리 (平沙)",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 60,
+"small": 55,
+"monthly": 51,
+"dagagu": 57
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 양지리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 5,
+"small": 5,
+"monthly": 5,
+"dagagu": 4
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "남천면 협석리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 상림리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 92,
+"small": 89,
+"monthly": 87,
+"dagagu": 62
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 청천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 대원리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 14,
+"small": 2,
+"monthly": 14,
+"dagagu": 12
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "점촌동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 7,
+"small": 6,
+"monthly": 7,
+"dagagu": 7
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "용성면 곡신리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 신월리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "와촌면 계당리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 당음리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "용성면 덕천리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 환상리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "압량읍 당리리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 남하리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "갑제동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 은호리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "남산면 인흥리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "대정동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "남천면 원리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "와촌면 소월리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "진량읍 현내리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "대구",
+"lawd": "47290",
+"dong": "하양읍 대곡리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+}
+]
+}
