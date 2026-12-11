@@ -9,12 +9,13 @@ import os
 import statistics as st
 import sys
 import time
-import urllib.parse
-import urllib.request
+import requests
 import xml.etree.ElementTree as ET
 from datetime import date
 
 KEY = os.environ["DATA_GO_KR_KEY"]
+HTTP = requests.Session()
+HTTP.headers["User-Agent"] = "korea-lodging-dashboard (github.com/ms1238/korea-lodging-dashboard-)"
 API = "https://apis.data.go.kr/1613000/RTMSDataSvc{0}/getRTMSDataSvc{0}"
 LAWD = {
     "서울": ["11710", "11440", "11410", "11680", "11740", "11545"],
@@ -25,7 +26,7 @@ LAWD = {
 }
 KINDS = ["AptTrade", "RHTrade", "OffiRent", "RHRent", "SHRent"]
 SMALL = 30.0  # 원룸 근사: 전용(계약) 면적 30㎡ 이하
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis", "housing_bjd.json")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis", f"housing_bjd_{os.environ.get('CITY_KEY', 'all')}.json")
 
 
 def months():
@@ -40,25 +41,26 @@ def months():
 
 
 def call(kind, lawd, ym):
-    """한 시군구·한 달의 거래 목록 (딕셔너리 리스트). 페이지를 끝까지 받음."""
+    """한 시군구·한 달의 거래 목록 (딕셔너리 리스트). 페이지를 끝까지 받음. 키·권한 오류는 바로 멈춤."""
     rows, page = [], 1
     while True:
-        q = urllib.parse.urlencode({"LAWD_CD": lawd, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page})
-        url = API.format(kind) + "?serviceKey=" + urllib.parse.quote(KEY, safe="") + "&" + q
-        for attempt in range(4):
+        params = {"serviceKey": KEY, "LAWD_CD": lawd, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page}
+        for attempt in range(3):
             try:
-                with urllib.request.urlopen(url, timeout=60) as r:
-                    root = ET.fromstring(r.read())
+                r = HTTP.get(API.format(kind), params=params, timeout=30)
+                root = ET.fromstring(r.content)
                 break
-            except Exception as e:  # noqa: BLE001
-                if attempt == 3:
-                    print(f"::warning::{kind} {lawd} {ym} 실패: {type(e).__name__}")
+            except ET.ParseError:
+                sys.exit(f"{kind} 응답이 XML이 아님 (HTTP {r.status_code}): {r.text[:200]}")
+            except requests.RequestException as e:
+                if attempt == 2:
+                    print(f"::warning::{kind} {lawd} {ym} 연결 실패: {type(e).__name__}", flush=True)
                     return rows
                 time.sleep(3 * (attempt + 1))
         code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
         if code not in ("00", "000"):
-            msg = root.findtext(".//resultMsg") or root.findtext(".//errMsg")
-            sys.exit(f"{kind} 오류 {code}: {msg}")  # 키·활용신청 문제는 바로 멈춤
+            msg = root.findtext(".//resultMsg") or root.findtext(".//errMsg") or root.findtext(".//returnAuthMsg")
+            sys.exit(f"{kind} 오류 {code}: {msg} (HTTP {r.status_code})")
         items = [{c.tag: (c.text or "").strip() for c in it} for it in root.iter("item")]
         rows += items
         total = int(root.findtext(".//totalCount") or 0)
@@ -76,7 +78,10 @@ def num(x):
 
 def main():
     ms, res, seen = months(), {}, set()
+    only = os.environ.get("CITY")
     for city, codes in LAWD.items():
+        if only and city != only:
+            continue
         for lawd in codes:
             for kind in KINDS:
                 for ym in ms:
@@ -86,13 +91,13 @@ def main():
                     for r in rows:
                         if kind not in seen:
                             seen.add(kind)
-                            print(kind, "필드:", sorted(r))
+                            print(kind, "필드:", sorted(r), flush=True)
                         if r.get("cdealType"):  # 해제된 거래 제외
                             continue
                         k = f"{lawd}|{r.get('umdNm', '')}"
                         b = res.setdefault(k, {"city": city, "lawd": lawd, "dong": r.get("umdNm", "")})
                         b.setdefault(kind, []).append(r)
-            print(city, lawd, "완료", flush=True)
+            print(city, lawd, "완료", sum(len(v.get(k, [])) for v in res.values() for k in KINDS), flush=True)
     out = []
     for b in res.values():
         o = {"city": b["city"], "lawd": b["lawd"], "dong": b["dong"]}
