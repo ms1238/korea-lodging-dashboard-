@@ -1,0 +1,2393 @@
+{
+"months": [
+"202512",
+"202611"
+],
+"small_m2": 30.0,
+"kinds": [
+"AptTrade",
+"OffiRent",
+"RHRent",
+"SHRent"
+],
+"rows": [
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "성복동",
+"AptTrade": {
+"n": 930,
+"med_manwon_m2": 735.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 144,
+"small": 0,
+"monthly": 100
+},
+"RHRent": {
+"n": 158,
+"small": 35,
+"monthly": 58
+},
+"SHRent": {
+"n": 62,
+"small": 33,
+"monthly": 53,
+"dagagu": 48
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "풍덕천동",
+"AptTrade": {
+"n": 1509,
+"med_manwon_m2": 1356.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 429,
+"small": 235,
+"monthly": 311
+},
+"RHRent": {
+"n": 163,
+"small": 82,
+"monthly": 97
+},
+"SHRent": {
+"n": 1382,
+"small": 884,
+"monthly": 1251,
+"dagagu": 1265
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "신봉동",
+"AptTrade": {
+"n": 630,
+"med_manwon_m2": 882.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 48,
+"small": 0,
+"monthly": 15
+},
+"RHRent": {
+"n": 233,
+"small": 102,
+"monthly": 147
+},
+"SHRent": {
+"n": 160,
+"small": 47,
+"monthly": 115,
+"dagagu": 135
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "죽전동",
+"AptTrade": {
+"n": 1146,
+"med_manwon_m2": 983.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 67,
+"small": 40,
+"monthly": 48
+},
+"RHRent": {
+"n": 187,
+"small": 108,
+"monthly": 145
+},
+"SHRent": {
+"n": 921,
+"small": 663,
+"monthly": 808,
+"dagagu": 787
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "상현동",
+"AptTrade": {
+"n": 1453,
+"med_manwon_m2": 988.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1162,
+"small": 1036,
+"monthly": 1078
+},
+"RHRent": {
+"n": 14,
+"small": 0,
+"monthly": 9
+},
+"SHRent": {
+"n": 57,
+"small": 1,
+"monthly": 38,
+"dagagu": 49
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "동천동",
+"AptTrade": {
+"n": 748,
+"med_manwon_m2": 1271.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 443,
+"small": 376,
+"monthly": 397
+},
+"RHRent": {
+"n": 126,
+"small": 55,
+"monthly": 79
+},
+"SHRent": {
+"n": 352,
+"small": 130,
+"monthly": 292,
+"dagagu": 273
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41465",
+"dong": "고기동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 85,
+"small": 0,
+"monthly": 35
+},
+"SHRent": {
+"n": 79,
+"small": 12,
+"monthly": 51,
+"dagagu": 22
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "상하동",
+"AptTrade": {
+"n": 421,
+"med_manwon_m2": 462.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 4,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 36,
+"small": 0,
+"monthly": 26
+},
+"SHRent": {
+"n": 71,
+"small": 31,
+"monthly": 51,
+"dagagu": 51
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "동백동",
+"AptTrade": {
+"n": 624,
+"med_manwon_m2": 632.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 16,
+"small": 0,
+"monthly": 7
+},
+"SHRent": {
+"n": 340,
+"small": 132,
+"monthly": 288,
+"dagagu": 288
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "구갈동",
+"AptTrade": {
+"n": 744,
+"med_manwon_m2": 1066.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 505,
+"small": 230,
+"monthly": 341
+},
+"RHRent": {
+"n": 95,
+"small": 0,
+"monthly": 47
+},
+"SHRent": {
+"n": 1145,
+"small": 707,
+"monthly": 988,
+"dagagu": 964
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "보라동",
+"AptTrade": {
+"n": 397,
+"med_manwon_m2": 471.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 38,
+"small": 38,
+"monthly": 34
+},
+"RHRent": {
+"n": 55,
+"small": 6,
+"monthly": 27
+},
+"SHRent": {
+"n": 285,
+"small": 165,
+"monthly": 238,
+"dagagu": 249
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "고매동",
+"AptTrade": {
+"n": 52,
+"med_manwon_m2": 325.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 90,
+"small": 71,
+"monthly": 59
+},
+"SHRent": {
+"n": 10,
+"small": 4,
+"monthly": 7,
+"dagagu": 6
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "중동",
+"AptTrade": {
+"n": 714,
+"med_manwon_m2": 623.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 267,
+"small": 143,
+"monthly": 223
+},
+"RHRent": {
+"n": 272,
+"small": 114,
+"monthly": 155
+},
+"SHRent": {
+"n": 76,
+"small": 10,
+"monthly": 46,
+"dagagu": 26
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "공세동",
+"AptTrade": {
+"n": 199,
+"med_manwon_m2": 388.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 19,
+"small": 13,
+"monthly": 18
+},
+"RHRent": {
+"n": 275,
+"small": 104,
+"monthly": 135
+},
+"SHRent": {
+"n": 35,
+"small": 15,
+"monthly": 30,
+"dagagu": 32
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "신갈동",
+"AptTrade": {
+"n": 808,
+"med_manwon_m2": 841.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 68,
+"small": 7,
+"monthly": 50
+},
+"RHRent": {
+"n": 212,
+"small": 104,
+"monthly": 145
+},
+"SHRent": {
+"n": 277,
+"small": 124,
+"monthly": 235,
+"dagagu": 180
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "청덕동",
+"AptTrade": {
+"n": 158,
+"med_manwon_m2": 489.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 14,
+"small": 8,
+"monthly": 12
+},
+"SHRent": {
+"n": 144,
+"small": 48,
+"monthly": 113,
+"dagagu": 118
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "상갈동",
+"AptTrade": {
+"n": 258,
+"med_manwon_m2": 720.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 15,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 29,
+"small": 14,
+"monthly": 26
+},
+"SHRent": {
+"n": 352,
+"small": 223,
+"monthly": 297,
+"dagagu": 318
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "서천동",
+"AptTrade": {
+"n": 386,
+"med_manwon_m2": 807.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 62,
+"small": 53,
+"monthly": 57
+},
+"RHRent": {
+"n": 95,
+"small": 78,
+"monthly": 80
+},
+"SHRent": {
+"n": 497,
+"small": 254,
+"monthly": 417,
+"dagagu": 440
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "보정동",
+"AptTrade": {
+"n": 518,
+"med_manwon_m2": 899.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 47,
+"small": 27,
+"monthly": 35
+},
+"RHRent": {
+"n": 47,
+"small": 24,
+"monthly": 35
+},
+"SHRent": {
+"n": 463,
+"small": 199,
+"monthly": 373,
+"dagagu": 440
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "언남동",
+"AptTrade": {
+"n": 432,
+"med_manwon_m2": 666.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 17,
+"small": 1,
+"monthly": 8
+},
+"RHRent": {
+"n": 78,
+"small": 1,
+"monthly": 42
+},
+"SHRent": {
+"n": 41,
+"small": 24,
+"monthly": 34,
+"dagagu": 34
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "영덕동",
+"AptTrade": {
+"n": 705,
+"med_manwon_m2": 738.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 401,
+"small": 387,
+"monthly": 257
+},
+"RHRent": {
+"n": 25,
+"small": 0,
+"monthly": 12
+},
+"SHRent": {
+"n": 740,
+"small": 259,
+"monthly": 582,
+"dagagu": 638
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "마북동",
+"AptTrade": {
+"n": 692,
+"med_manwon_m2": 749.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 73,
+"small": 29,
+"monthly": 43
+},
+"RHRent": {
+"n": 133,
+"small": 72,
+"monthly": 97
+},
+"SHRent": {
+"n": 38,
+"small": 12,
+"monthly": 30,
+"dagagu": 28
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "하갈동",
+"AptTrade": {
+"n": 54,
+"med_manwon_m2": 428.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 26,
+"small": 0,
+"monthly": 20
+},
+"SHRent": {
+"n": 5,
+"small": 0,
+"monthly": 4,
+"dagagu": 1
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "지곡동",
+"AptTrade": {
+"n": 45,
+"med_manwon_m2": 374.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 12,
+"small": 1,
+"monthly": 4,
+"dagagu": 3
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41463",
+"dong": "농서동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 191,
+"small": 13,
+"monthly": 136,
+"dagagu": 183
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "영통동",
+"AptTrade": {
+"n": 2592,
+"med_manwon_m2": 835.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 346,
+"small": 275,
+"monthly": 308
+},
+"RHRent": {
+"n": 42,
+"small": 32,
+"monthly": 23
+},
+"SHRent": {
+"n": 1054,
+"small": 867,
+"monthly": 941,
+"dagagu": 890
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "매탄동",
+"AptTrade": {
+"n": 1015,
+"med_manwon_m2": 693.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"RHRent": {
+"n": 216,
+"small": 97,
+"monthly": 142
+},
+"SHRent": {
+"n": 1935,
+"small": 901,
+"monthly": 1524,
+"dagagu": 1492
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "이의동",
+"AptTrade": {
+"n": 509,
+"med_manwon_m2": 1461.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 3826,
+"small": 2538,
+"monthly": 3282
+},
+"RHRent": {
+"n": 75,
+"small": 0,
+"monthly": 17
+},
+"SHRent": {
+"n": 404,
+"small": 5,
+"monthly": 192,
+"dagagu": 376
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "망포동",
+"AptTrade": {
+"n": 1263,
+"med_manwon_m2": 935.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 135,
+"small": 67,
+"monthly": 109
+},
+"SHRent": {
+"n": 348,
+"small": 242,
+"monthly": 266,
+"dagagu": 255
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "원천동",
+"AptTrade": {
+"n": 552,
+"med_manwon_m2": 1140.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 787,
+"small": 222,
+"monthly": 423
+},
+"RHRent": {
+"n": 123,
+"small": 72,
+"monthly": 93
+},
+"SHRent": {
+"n": 1040,
+"small": 652,
+"monthly": 788,
+"dagagu": 824
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "하동",
+"AptTrade": {
+"n": 389,
+"med_manwon_m2": 1267.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 655,
+"small": 7,
+"monthly": 262
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 147,
+"small": 1,
+"monthly": 72,
+"dagagu": 135
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41117",
+"dong": "신동",
+"AptTrade": {
+"n": 96,
+"med_manwon_m2": 929.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 493,
+"small": 129,
+"monthly": 255,
+"dagagu": 344
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "율전동",
+"AptTrade": {
+"n": 289,
+"med_manwon_m2": 577.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 41,
+"small": 2,
+"monthly": 26
+},
+"RHRent": {
+"n": 669,
+"small": 535,
+"monthly": 593
+},
+"SHRent": {
+"n": 1145,
+"small": 821,
+"monthly": 994,
+"dagagu": 772
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "정자동",
+"AptTrade": {
+"n": 1555,
+"med_manwon_m2": 816.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 312,
+"small": 37,
+"monthly": 151
+},
+"RHRent": {
+"n": 188,
+"small": 44,
+"monthly": 128
+},
+"SHRent": {
+"n": 364,
+"small": 77,
+"monthly": 271,
+"dagagu": 264
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "조원동",
+"AptTrade": {
+"n": 403,
+"med_manwon_m2": 668.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 7,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 258,
+"small": 32,
+"monthly": 161
+},
+"SHRent": {
+"n": 474,
+"small": 152,
+"monthly": 353,
+"dagagu": 285
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "천천동",
+"AptTrade": {
+"n": 449,
+"med_manwon_m2": 721.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 248,
+"small": 208,
+"monthly": 226
+},
+"SHRent": {
+"n": 647,
+"small": 435,
+"monthly": 556,
+"dagagu": 450
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "연무동",
+"AptTrade": {
+"n": 109,
+"med_manwon_m2": 1121.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 14,
+"small": 1,
+"monthly": 11
+},
+"RHRent": {
+"n": 173,
+"small": 36,
+"monthly": 129
+},
+"SHRent": {
+"n": 614,
+"small": 292,
+"monthly": 504,
+"dagagu": 334
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "송죽동",
+"AptTrade": {
+"n": 97,
+"med_manwon_m2": 641.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 13,
+"small": 1,
+"monthly": 5
+},
+"RHRent": {
+"n": 258,
+"small": 65,
+"monthly": 171
+},
+"SHRent": {
+"n": 248,
+"small": 57,
+"monthly": 194,
+"dagagu": 187
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "이목동",
+"AptTrade": {
+"n": 86,
+"med_manwon_m2": 778.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 1,
+"dagagu": 2
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "파장동",
+"AptTrade": {
+"n": 54,
+"med_manwon_m2": 981.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 8,
+"small": 0,
+"monthly": 4
+},
+"RHRent": {
+"n": 167,
+"small": 34,
+"monthly": 109
+},
+"SHRent": {
+"n": 281,
+"small": 76,
+"monthly": 216,
+"dagagu": 238
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "영화동",
+"AptTrade": {
+"n": 18,
+"med_manwon_m2": 343.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 220,
+"small": 78,
+"monthly": 160
+},
+"SHRent": {
+"n": 719,
+"small": 208,
+"monthly": 593,
+"dagagu": 574
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "하광교동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 5,
+"small": 3,
+"monthly": 4,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41111",
+"dong": "상광교동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "매산로2가",
+"AptTrade": {
+"n": 60,
+"med_manwon_m2": 765.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 77,
+"small": 56,
+"monthly": 72
+},
+"RHRent": {
+"n": 112,
+"small": 74,
+"monthly": 88
+},
+"SHRent": {
+"n": 68,
+"small": 54,
+"monthly": 63,
+"dagagu": 52
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "매교동",
+"AptTrade": {
+"n": 680,
+"med_manwon_m2": 1202.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 6,
+"small": 0,
+"monthly": 2
+},
+"RHRent": {
+"n": 86,
+"small": 57,
+"monthly": 49
+},
+"SHRent": {
+"n": 44,
+"small": 19,
+"monthly": 40,
+"dagagu": 33
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "지동",
+"AptTrade": {
+"n": 12,
+"med_manwon_m2": 356.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 8,
+"small": 0,
+"monthly": 7
+},
+"RHRent": {
+"n": 130,
+"small": 64,
+"monthly": 99
+},
+"SHRent": {
+"n": 336,
+"small": 99,
+"monthly": 257,
+"dagagu": 245
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "인계동",
+"AptTrade": {
+"n": 698,
+"med_manwon_m2": 927.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1007,
+"small": 488,
+"monthly": 792
+},
+"RHRent": {
+"n": 967,
+"small": 765,
+"monthly": 701
+},
+"SHRent": {
+"n": 370,
+"small": 197,
+"monthly": 314,
+"dagagu": 283
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "우만동",
+"AptTrade": {
+"n": 358,
+"med_manwon_m2": 881.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 37,
+"small": 26,
+"monthly": 35
+},
+"RHRent": {
+"n": 672,
+"small": 304,
+"monthly": 438
+},
+"SHRent": {
+"n": 781,
+"small": 430,
+"monthly": 656,
+"dagagu": 595
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "화서동",
+"AptTrade": {
+"n": 682,
+"med_manwon_m2": 838.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 214,
+"small": 46,
+"monthly": 147
+},
+"SHRent": {
+"n": 601,
+"small": 149,
+"monthly": 483,
+"dagagu": 413
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "고등동",
+"AptTrade": {
+"n": 220,
+"med_manwon_m2": 1047.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 56,
+"small": 8,
+"monthly": 28
+},
+"RHRent": {
+"n": 140,
+"small": 54,
+"monthly": 106
+},
+"SHRent": {
+"n": 250,
+"small": 66,
+"monthly": 212,
+"dagagu": 167
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "교동",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 546.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 54,
+"small": 2,
+"monthly": 53
+},
+"RHRent": {
+"n": 109,
+"small": 85,
+"monthly": 103
+},
+"SHRent": {
+"n": 12,
+"small": 4,
+"monthly": 9,
+"dagagu": 12
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "매산로3가",
+"AptTrade": {
+"n": 8,
+"med_manwon_m2": 458.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 8,
+"small": 0,
+"monthly": 8
+},
+"RHRent": {
+"n": 56,
+"small": 36,
+"monthly": 40
+},
+"SHRent": {
+"n": 118,
+"small": 55,
+"monthly": 109,
+"dagagu": 80
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "매산로1가",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 435.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 52,
+"small": 19,
+"monthly": 42
+},
+"RHRent": {
+"n": 7,
+"small": 2,
+"monthly": 5
+},
+"SHRent": {
+"n": 3,
+"small": 1,
+"monthly": 3,
+"dagagu": 1
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "남수동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 17,
+"small": 1,
+"monthly": 16,
+"dagagu": 9
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "구천동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 5,
+"small": 2,
+"monthly": 4
+},
+"RHRent": {
+"n": 22,
+"small": 20,
+"monthly": 19
+},
+"SHRent": {
+"n": 18,
+"small": 6,
+"monthly": 17,
+"dagagu": 6
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "중동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "신풍동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 21,
+"small": 12,
+"monthly": 20
+},
+"SHRent": {
+"n": 22,
+"small": 5,
+"monthly": 18,
+"dagagu": 11
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "매향동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 8,
+"small": 0,
+"monthly": 6
+},
+"SHRent": {
+"n": 33,
+"small": 9,
+"monthly": 21,
+"dagagu": 18
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "남창동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 1,
+"monthly": 5
+},
+"SHRent": {
+"n": 25,
+"small": 4,
+"monthly": 16,
+"dagagu": 18
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "북수동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 8,
+"small": 7,
+"monthly": 8
+},
+"SHRent": {
+"n": 47,
+"small": 27,
+"monthly": 36,
+"dagagu": 42
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "팔달로1가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 3,
+"monthly": 3
+},
+"SHRent": {
+"n": 7,
+"small": 3,
+"monthly": 7,
+"dagagu": 6
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "팔달로3가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 1,
+"monthly": 1
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "장안동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 31,
+"small": 8,
+"monthly": 20,
+"dagagu": 16
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "영동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 1,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41115",
+"dong": "팔달로2가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 7,
+"small": 0,
+"monthly": 4,
+"dagagu": 7
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "정자동",
+"AptTrade": {
+"n": 802,
+"med_manwon_m2": 2457.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 2728,
+"small": 1301,
+"monthly": 2004
+},
+"RHRent": {
+"n": 33,
+"small": 0,
+"monthly": 11
+},
+"SHRent": {
+"n": 1212,
+"small": 576,
+"monthly": 1028,
+"dagagu": 1118
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "백현동",
+"AptTrade": {
+"n": 144,
+"med_manwon_m2": 2543.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 417,
+"small": 59,
+"monthly": 220
+},
+"RHRent": {
+"n": 10,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 106,
+"small": 1,
+"monthly": 46,
+"dagagu": 103
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "이매동",
+"AptTrade": {
+"n": 285,
+"med_manwon_m2": 2132.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 54,
+"small": 3,
+"monthly": 17
+},
+"SHRent": {
+"n": 242,
+"small": 93,
+"monthly": 142,
+"dagagu": 221
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "서현동",
+"AptTrade": {
+"n": 425,
+"med_manwon_m2": 2376.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 659,
+"small": 13,
+"monthly": 519
+},
+"RHRent": {
+"n": 106,
+"small": 0,
+"monthly": 28
+},
+"SHRent": {
+"n": 459,
+"small": 268,
+"monthly": 356,
+"dagagu": 382
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "구미동",
+"AptTrade": {
+"n": 394,
+"med_manwon_m2": 2115.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 520,
+"small": 0,
+"monthly": 446
+},
+"RHRent": {
+"n": 238,
+"small": 0,
+"monthly": 102
+},
+"SHRent": {
+"n": 245,
+"small": 160,
+"monthly": 207,
+"dagagu": 225
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "야탑동",
+"AptTrade": {
+"n": 633,
+"med_manwon_m2": 1788.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 472,
+"small": 102,
+"monthly": 377
+},
+"RHRent": {
+"n": 258,
+"small": 1,
+"monthly": 79
+},
+"SHRent": {
+"n": 796,
+"small": 482,
+"monthly": 621,
+"dagagu": 671
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "분당동",
+"AptTrade": {
+"n": 145,
+"med_manwon_m2": 1994.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 11,
+"small": 1,
+"monthly": 5
+},
+"RHRent": {
+"n": 122,
+"small": 0,
+"monthly": 29
+},
+"SHRent": {
+"n": 814,
+"small": 345,
+"monthly": 702,
+"dagagu": 751
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "운중동",
+"AptTrade": {
+"n": 155,
+"med_manwon_m2": 2353.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 81,
+"small": 2,
+"monthly": 40
+},
+"RHRent": {
+"n": 100,
+"small": 0,
+"monthly": 52
+},
+"SHRent": {
+"n": 132,
+"small": 1,
+"monthly": 67,
+"dagagu": 118
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "판교동",
+"AptTrade": {
+"n": 154,
+"med_manwon_m2": 2067.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 25,
+"small": 4,
+"monthly": 10
+},
+"RHRent": {
+"n": 38,
+"small": 0,
+"monthly": 10
+},
+"SHRent": {
+"n": 178,
+"small": 7,
+"monthly": 76,
+"dagagu": 146
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "삼평동",
+"AptTrade": {
+"n": 106,
+"med_manwon_m2": 2646.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 380,
+"small": 295,
+"monthly": 255
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "수내동",
+"AptTrade": {
+"n": 380,
+"med_manwon_m2": 2436.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 743,
+"small": 119,
+"monthly": 614
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 535,
+"small": 266,
+"monthly": 472,
+"dagagu": 517
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "금곡동",
+"AptTrade": {
+"n": 268,
+"med_manwon_m2": 2526.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 530,
+"small": 13,
+"monthly": 452
+},
+"RHRent": {
+"n": 11,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "대장동",
+"AptTrade": {
+"n": 150,
+"med_manwon_m2": 1470.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 65,
+"small": 2,
+"monthly": 31
+},
+"RHRent": {
+"n": 86,
+"small": 0,
+"monthly": 34
+},
+"SHRent": {
+"n": 103,
+"small": 3,
+"monthly": 89,
+"dagagu": 97
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "동원동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 23,
+"small": 2,
+"monthly": 17
+},
+"SHRent": {
+"n": 18,
+"small": 11,
+"monthly": 18,
+"dagagu": 18
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "궁내동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 71,
+"small": 0,
+"monthly": 23
+},
+"SHRent": {
+"n": 61,
+"small": 17,
+"monthly": 48,
+"dagagu": 59
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "율동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 17,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 22,
+"small": 7,
+"monthly": 19,
+"dagagu": 14
+}
+},
+{
+"city": "용인·수원",
+"lawd": "41135",
+"dong": "석운동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+}
+]
+}
