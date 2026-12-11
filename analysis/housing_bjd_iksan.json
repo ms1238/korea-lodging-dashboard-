@@ -1,0 +1,1610 @@
+{
+"months": [
+"202512",
+"202611"
+],
+"small_m2": 30.0,
+"kinds": [
+"AptTrade",
+"OffiRent",
+"RHRent",
+"SHRent"
+],
+"rows": [
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "금마면 서고도리",
+"AptTrade": {
+"n": 5,
+"med_manwon_m2": 105.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "영등동",
+"AptTrade": {
+"n": 517,
+"med_manwon_m2": 176.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"RHRent": {
+"n": 10,
+"small": 0,
+"monthly": 8
+},
+"SHRent": {
+"n": 268,
+"small": 118,
+"monthly": 258,
+"dagagu": 221
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "남중동",
+"AptTrade": {
+"n": 31,
+"med_manwon_m2": 106.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 82,
+"small": 26,
+"monthly": 73,
+"dagagu": 54
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "부송동",
+"AptTrade": {
+"n": 423,
+"med_manwon_m2": 175.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 85,
+"small": 31,
+"monthly": 79,
+"dagagu": 69
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "어양동",
+"AptTrade": {
+"n": 366,
+"med_manwon_m2": 174.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 69,
+"small": 16,
+"monthly": 51
+},
+"RHRent": {
+"n": 16,
+"small": 0,
+"monthly": 11
+},
+"SHRent": {
+"n": 33,
+"small": 15,
+"monthly": 33,
+"dagagu": 20
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "왕궁면 흥암리",
+"AptTrade": {
+"n": 18,
+"med_manwon_m2": 354.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1,
+"dagagu": 1
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 쌍정리",
+"AptTrade": {
+"n": 66,
+"med_manwon_m2": 114.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "모현동1가",
+"AptTrade": {
+"n": 426,
+"med_manwon_m2": 212.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 37,
+"small": 35,
+"monthly": 37
+},
+"RHRent": {
+"n": 32,
+"small": 3,
+"monthly": 27
+},
+"SHRent": {
+"n": 180,
+"small": 95,
+"monthly": 174,
+"dagagu": 154
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "동산동",
+"AptTrade": {
+"n": 332,
+"med_manwon_m2": 118.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 20,
+"small": 9,
+"monthly": 19,
+"dagagu": 17
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "평화동",
+"AptTrade": {
+"n": 45,
+"med_manwon_m2": 147.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "금강동",
+"AptTrade": {
+"n": 33,
+"med_manwon_m2": 90.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "마동",
+"AptTrade": {
+"n": 136,
+"med_manwon_m2": 411.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4
+},
+"SHRent": {
+"n": 57,
+"small": 16,
+"monthly": 44,
+"dagagu": 37
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "신동",
+"AptTrade": {
+"n": 87,
+"med_manwon_m2": 353.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 34,
+"small": 34,
+"monthly": 10
+},
+"RHRent": {
+"n": 27,
+"small": 22,
+"monthly": 18
+},
+"SHRent": {
+"n": 580,
+"small": 364,
+"monthly": 502,
+"dagagu": 501
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "송학동",
+"AptTrade": {
+"n": 97,
+"med_manwon_m2": 269.5
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 28,
+"small": 12,
+"monthly": 28,
+"dagagu": 14
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "모현동2가",
+"AptTrade": {
+"n": 54,
+"med_manwon_m2": 349.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 2,
+"monthly": 5
+},
+"SHRent": {
+"n": 53,
+"small": 29,
+"monthly": 48,
+"dagagu": 43
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "팔봉동",
+"AptTrade": {
+"n": 41,
+"med_manwon_m2": 136.4
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 16,
+"small": 0,
+"monthly": 5
+},
+"SHRent": {
+"n": 5,
+"small": 0,
+"monthly": 5,
+"dagagu": 4
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "함열읍 와리",
+"AptTrade": {
+"n": 28,
+"med_manwon_m2": 143.1
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "창인동1가",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 277.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 3,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 3,
+"small": 2,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "황등면 황등리",
+"AptTrade": {
+"n": 32,
+"med_manwon_m2": 91.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 3,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "인화동2가",
+"AptTrade": {
+"n": 8,
+"med_manwon_m2": 224.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 덕실리",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 142.6
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "금마면 동고도리",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 89.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 10,
+"small": 0,
+"monthly": 3
+},
+"SHRent": {
+"n": 4,
+"small": 0,
+"monthly": 4,
+"dagagu": 3
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "목천동",
+"AptTrade": {
+"n": 20,
+"med_manwon_m2": 88.7
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "주현동",
+"AptTrade": {
+"n": 9,
+"med_manwon_m2": 97.0
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2
+},
+"SHRent": {
+"n": 3,
+"small": 1,
+"monthly": 3,
+"dagagu": 2
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "낭산면 용기리",
+"AptTrade": {
+"n": 4,
+"med_manwon_m2": 39.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 용연리",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 55.2
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "여산면 제남리",
+"AptTrade": {
+"n": 1,
+"med_manwon_m2": 41.8
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "황등면 율촌리",
+"AptTrade": {
+"n": 7,
+"med_manwon_m2": 48.9
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "창인동2가",
+"AptTrade": {
+"n": 2,
+"med_manwon_m2": 193.3
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "중앙동2가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 1,
+"small": 1,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "갈산동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 11,
+"small": 1,
+"monthly": 11,
+"dagagu": 9
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "여산면 여산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "신용동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 6,
+"small": 4,
+"monthly": 5
+},
+"SHRent": {
+"n": 37,
+"small": 25,
+"monthly": 35,
+"dagagu": 34
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 오산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 춘포리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "인화동1가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 2,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "오산면 장신리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "삼기면 서두리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "황등면 죽촌리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "석왕동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "여산면 두여리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "웅포면 웅포리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "금마면 용순리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 창평리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "삼기면 용연리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "춘포면 천동리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "신흥동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 2,
+"small": 0,
+"monthly": 2,
+"dagagu": 2
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "용제동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "정족동",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "오산면 송학리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "함라면 함열리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "중앙동3가",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 1,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "용동면 대조리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "용안면 중신리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 0,
+"dagagu": 0
+}
+},
+{
+"city": "익산",
+"lawd": "52140",
+"dong": "오산면 오산리",
+"AptTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"RHTrade": {
+"n": 0,
+"med_manwon_m2": null
+},
+"OffiRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"RHRent": {
+"n": 0,
+"small": 0,
+"monthly": 0
+},
+"SHRent": {
+"n": 1,
+"small": 0,
+"monthly": 1,
+"dagagu": 0
+}
+}
+]
+}
