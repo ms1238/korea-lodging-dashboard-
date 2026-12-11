@@ -40,7 +40,7 @@ def months():
     return out
 
 
-def call(kind, lawd, ym):
+def call(kind, lawd, ym, probe=False):
     """한 시군구·한 달의 거래 목록 (딕셔너리 리스트). 페이지를 끝까지 받음. 키·권한 오류는 바로 멈춤."""
     rows, page = [], 1
     while True:
@@ -58,6 +58,8 @@ def call(kind, lawd, ym):
                     return rows
                 time.sleep(3 * (attempt + 1))
         code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
+        if code == "30" and probe:
+            return None  # 이 API는 키에 등록 안 됨
         if code not in ("00", "000"):
             msg = root.findtext(".//resultMsg") or root.findtext(".//errMsg") or root.findtext(".//returnAuthMsg")
             sys.exit(f"{kind} 오류 {code}: {msg} (HTTP {r.status_code})")
@@ -79,11 +81,19 @@ def num(x):
 def main():
     ms, res, seen = months(), {}, set()
     only = os.environ.get("CITY")
+    kinds = []
+    for kind in KINDS:  # 활용신청이 반영 안 된 API는 건너뜀
+        ok = call(kind, "11440", ms[0], probe=True) is not None
+        print(kind, "사용 가능" if ok else "키 미등록 → 건너뜀", flush=True)
+        if ok:
+            kinds.append(kind)
+    if not kinds:
+        sys.exit("쓸 수 있는 API가 없음 (활용신청 반영 여부 확인)")
     for city, codes in LAWD.items():
         if only and city != only:
             continue
         for lawd in codes:
-            for kind in KINDS:
+            for kind in kinds:
                 for ym in ms:
                     rows = call(kind, lawd, ym)
                     if not rows and lawd.startswith("52"):  # 전북특별자치도 전환 전 코드(45)로 남은 경우
@@ -114,7 +124,7 @@ def main():
                 o[kind]["dagagu"] = sum(1 for r in rs if "다가구" in r.get("houseType", ""))
         out.append(o)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"months": [ms[-1], ms[0]], "small_m2": SMALL, "rows": out}, open(OUT, "w", encoding="utf-8"),
+    json.dump({"months": [ms[-1], ms[0]], "small_m2": SMALL, "kinds": kinds, "rows": out}, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=0)
     print("법정동", len(out), "곳 저장")
 
