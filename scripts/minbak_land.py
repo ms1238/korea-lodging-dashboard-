@@ -15,13 +15,19 @@ Inputs
   (about 5,500 IDs, 40 minutes the first time). Answers are kept in raw/minbak_land_reb.json.
 - The 건물용도·용도지역 of each 외도민 record (from its 인허가 data) for the building mix of 외도민. The housing mix and age
   of the dongs themselves (건축물대장, data.go.kr 건축HUB 건축물대장정보 서비스) are not used yet.
+- 서울시 부동산 전월세가 정보 (서울 열린데이터광장 OA-21276, one zip per year, no key; kept in raw/seoul_rent_<year>.zip) for
+  the rent of 단독다가구·연립다세대 (아파트·오피스텔 as checks) per 법정동. Seoul only: the 국토교통부 전월세 실거래 API for the
+  rest of the country needs a data.go.kr key registered for it.
 
 R-ONE gives many 읍면동 the same series (dongs with few sample parcels are priced as one group), so the panel treats each
 group of dongs with an identical 2018~2025 series in one 시군구 as one unit, and a control may not share the treated dong's series.
 """
+import codecs
+import io
 import json
 import os
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -29,7 +35,7 @@ import pandas as pd
 import requests
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-from scipy import stats
+from scipy import linalg, stats
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = "https://ms1238.github.io/korea-lodging-dashboard-/data/"
@@ -38,6 +44,9 @@ CACHE = os.path.join(ROOT, "raw", "minbak_land_reb.json")
 OUT = os.path.join(ROOT, "site", "minbak_land.json")
 RANGES = [(510000, 510430), (530000, 536100)]  # 시도·시군구, 전국 읍면동
 YEARS, PRE, POST = list(range(2018, 2026)), [2018, 2019, 2020, 2021], [2022, 2023, 2024, 2025]
+RENT = "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false"
+RENT_SEQ = {2018: 31, 2019: 32, 2020: 33, 2021: 34, 2022: 36, 2023: 38, 2024: 39, 2025: 40}  # OA-21276 file numbers (서울특별시_전월세가_<연도>.zip)
+RENT_RATE = 0.05  # 보증금 → 월세 전환율 (연): 환산 월세 = 월세 + 보증금 × 5% / 12
 MINBAK = {"외국인관광 도시민박업": "외도민", "농어촌민박업": "농어촌"}
 METRO = ["서울특별시", "부산광역시", "대전광역시"]
 SIDO = {"서울": "서울특별시", "부산": "부산광역시", "대구": "대구광역시", "인천": "인천광역시", "광주": "전남광주통합특별시", "전남": "전남광주통합특별시",
@@ -90,6 +99,94 @@ def buildings(picks):
     rows += [[f"{t.시군구} {t.읍면동} (영업 중)", mix(live[(live["시도"] == t.시도) & (live["시군구"] == t.시군구) & (live["읍면동"] == t.읍면동)])]
              for lab, t in picks if t.kind == "외도민"]
     return {"kinds": kinds, "rows": rows}
+
+
+def seoul_rent():
+    """서울 전월세 계약 one row per contract, 계약일 2018~2025. A year's file also holds contracts filed late from earlier
+    years, so contracts in two files are kept once."""
+    cols = ["자치구명", "법정동명", "층", "계약일", "전월세구분", "임대면적", "보증금(만원)", "임대료(만원)", "건축년도", "건물용도"]
+    out = []
+    for y, seq in RENT_SEQ.items():
+        path = os.path.join(ROOT, "raw", f"seoul_rent_{y}.zip")
+        if not os.path.exists(path):
+            r = requests.post(RENT, data={"infId": "OA-21276", "seqNo": "", "seq": seq, "infSeq": 3}, timeout=600,
+                              headers={"Referer": "https://data.seoul.go.kr/dataList/OA-21276/S/1/datasetView.do"})
+            r.raise_for_status()
+            if not r.content.startswith(b"PK"):
+                raise RuntimeError(f"서울 전월세 {y}: 파일 번호 {seq}가 zip이 아님 (열린데이터광장 파일 목록이 바뀌었을 수 있음)")
+            open(path, "wb").write(r.content)
+        z = zipfile.ZipFile(path)
+        raw = z.read(z.namelist()[0])
+        try:  # 2023 is UTF-8, the other years CP949
+            codecs.getincrementaldecoder("utf-8")().decode(raw[:200000], final=False)
+            enc = "utf-8-sig"
+        except UnicodeDecodeError:
+            enc = "cp949"
+        df = pd.read_csv(io.BytesIO(raw), encoding=enc, dtype=str, usecols=lambda c: c.strip('" ') in cols)
+        df.columns = [c.strip('" ') for c in df.columns]
+        out.append(df)
+    d = pd.concat(out, ignore_index=True)
+    for c in ("자치구명", "법정동명", "건물용도", "전월세구분", "계약일"):
+        d[c] = d[c].str.strip()
+    for c, k in (("층", "floor"), ("임대면적", "area"), ("보증금(만원)", "dep"), ("임대료(만원)", "rent"), ("건축년도", "built")):
+        d[k] = pd.to_numeric(d[c].str.replace(",", "").str.strip(), errors="coerce")
+    d["area"] = d.area.round(2)
+    d = d.drop_duplicates(["자치구명", "법정동명", "floor", "계약일", "전월세구분", "area", "dep", "rent", "built", "건물용도"])
+    d["y"] = pd.to_numeric(d.계약일.str[:4], errors="coerce")
+    return d[d.y.between(2018, 2025) & d.자치구명.notna() & d.법정동명.notna() & d.전월세구분.isin(["전세", "월세"])]
+
+
+def rent(st):
+    """서울 법정동의 외도민 증가 (2021→2025 로그)와 ㎡당 환산 월세 (로그) 헤도닉 이중차분: 면적·건물 나이·층 통제, 법정동×유형 및
+    자치구×연도×유형×전세/월세 고정효과, 법정동 군집 표준오차."""
+    s = st[st.시도 == "서울특별시"].pivot_table(index=["시군구", "읍면동"], columns="연도", values="외도민", fill_value=0)
+    X = (np.log1p(s[2025]) - np.log1p(s[2021])).rename("X")
+    d = seoul_rent()
+    d = d[d.area.between(10, 200) & (d.dep >= 0) & (d.rent >= 0)].copy()
+    d["cm"] = d.rent + d.dep * RENT_RATE / 12
+    d = d[d.cm > 0]
+    d["ly"] = np.log(d.cm / d.area)
+    d = d[d.groupby("건물용도").ly.transform(lambda v: v.between(v.quantile(.01), v.quantile(.99)))]
+    d = d.join(X, on=["자치구명", "법정동명"]).fillna({"X": 0})
+    age = (d.y - d.built).where(d.built.between(1900, 2026))
+    band = lambda v, bins: pd.cut(v, bins).cat.add_categories("미상").fillna("미상")  # 건축년도·층이 빈 계약도 한 구간 (단독다가구는 층이 모두 빔)
+    dm = pd.get_dummies(pd.DataFrame({"a": band(age, [-5, 4, 9, 19, 29, 200]), "f": band(d.floor, [-10, 0, 1, 3, 6, 1000])})).astype(float)
+    d = pd.concat([d, dm], axis=1)
+    d["lna"] = np.log(d.area)
+    ctrl = ["lna"] + list(dm.columns)  # 겹치는 구간 더미는 hdfe가 뺌
+    d["dong"] = pd.factorize(d.자치구명 + " " + d.법정동명)[0]
+    d["fe1"] = pd.factorize(d.자치구명 + " " + d.법정동명 + d.건물용도)[0]
+    d["fe2"] = pd.factorize(d.자치구명 + d.y.astype(str) + d.건물용도 + d.전월세구분)[0]
+    d["ep"] = d.X * (d.y >= 2022)
+    for y in YEARS:
+        d[f"e{y}"] = d.X * (d.y == y)
+    low = d[d.건물용도.isin(["단독다가구", "연립다세대"])]
+    fit = lambda df, xs: hdfe(df, "ly", xs + ctrl, ["fe1", "fe2"], "dong")
+    pc = lambda m, k: [round(float(m.params[k]) * 100, 2), round(float(m.bse[k]) * 100, 2), round(float(m.tvalues[k]), 2), round(float(m.pvalues[k]), 3)]  # % (로그×100)
+    row = lambda df, m: pc(m, "ep") + [int(len(df)), int(df.dong.nunique())]
+    specs = {"저층 주거(단독다가구+연립다세대)": row(low, fit(low, ["ep"]))}
+    for lab, sub in (("단독다가구", d[d.건물용도 == "단독다가구"]), ("연립다세대", d[d.건물용도 == "연립다세대"]),
+                     ("저층 주거 전세만", low[low.전월세구분 == "전세"]), ("저층 주거 월세만", low[low.전월세구분 == "월세"])):
+        specs[lab] = row(sub, fit(sub, ["ep"]))
+    # 거래가 많은 동에 끌리지 않게: 특성·자치구×연도 효과를 뺀 잔차를 법정동×연도 평균으로 모아 동마다 같은 무게로
+    r1 = hdfe(low, "ly", ctrl, ["fe2"], "dong")
+    low = low.assign(res=r1.resid)
+    dy = low.groupby(["dong", "자치구명", "법정동명", "y"]).agg(res=("res", "mean"), n=("res", "size"), X=("X", "first")).reset_index()
+    dy = dy[dy.n >= 5]
+    dy["ep"], dy["gy"] = dy.X * (dy.y >= 2022), pd.factorize(dy.자치구명 + dy.y.astype(str))[0]
+    specs["저층 주거, 동×연도 평균(동마다 같은 무게)"] = pc(hdfe(dy, "res", ["ep"], ["dong", "gy"], "dong"), "ep") + [int(dy.n.sum()), int(dy.dong.nunique())]
+    for lab, sub in (("아파트 (외도민이 거의 없는 비교 대상)", d[d.건물용도 == "아파트"]), ("오피스텔", d[d.건물용도 == "오피스텔"])):
+        specs[lab] = row(sub, fit(sub, ["ep"]))
+    m_es = fit(low, [f"e{y}" for y in YEARS if y != 2021])
+    es = {str(y): ([0, 0] if y == 2021 else pc(m_es, f"e{y}")[:2]) for y in YEARS}
+    # 외도민 순증 상위 10개 동: 자치구 평균 대비 저층 임대료(잔차)의 사전(2018~21) → 사후(2022~25) 변화
+    s["순증"] = s[2025] - s[2021]
+    top = []
+    for (g, e), v in s.sort_values("순증", ascending=False).head(10).iterrows():
+        x = low[(low.자치구명 == g) & (low.법정동명 == e)]
+        pre, post = x[x.y <= 2021].res.mean(), x[x.y >= 2022].res.mean()
+        top.append([g, e, int(v[2021]), int(v[2025]), round(float((post - pre) * 100), 1) if len(x) else None, int(len(x))])
+    return {"rate": RENT_RATE * 100, "specs": specs, "es": es, "top": top}
 
 
 def visitors():
@@ -153,7 +250,8 @@ def land():
 
 
 def hdfe(df, y, xs, fes, cl):
-    """OLS of y on xs after absorbing the fixed effects `fes` (alternating projections); SE clustered by `cl`."""
+    """OLS of y on xs after absorbing the fixed effects `fes` (alternating projections); SE clustered by `cl`.
+    Controls that the fixed effects and the other columns already span are left out (pivoted QR), which keeps the fit."""
     z = df[[y] + xs].astype(float).copy()
     for _ in range(500):
         prev = z.copy()
@@ -161,6 +259,8 @@ def hdfe(df, y, xs, fes, cl):
             z = z - z.groupby(df[f]).transform("mean")
         if (z - prev).abs().max().max() < 1e-10:
             break
+    _, r, piv = linalg.qr(z[xs].values, mode="economic", pivoting=True)
+    xs = [xs[i] for i in sorted(piv[:int((np.abs(np.diag(r)) > 1e-8 * abs(r[0, 0])).sum())])]
     return sm.OLS(z[y], z[xs]).fit(cov_type="cluster", cov_kwds={"groups": df[cl]})
 
 
@@ -304,7 +404,7 @@ def main():
            "national": {k: [int(tot.loc[y, k]) for y in (2021, 2025, 2026)] for k in ("외도민", "농어촌")},
            "evidence": {k: ev(v) for k, v in evidence.items()}, "pairs": pairs,
            "pooled": [round(float(pdid.mean()), 3), round(float(t1.statistic), 2), round(float(t1.pvalue), 3)], "panel": panel, "sgg": sgg,
-           "bldg": buildings(picks)}
+           "bldg": buildings(picks), "rent": rent(st)}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(json.dumps({k: out[k] for k in ("pooled",)}, ensure_ascii=False), json.dumps(panel["cdid"]), json.dumps(sgg["med"], ensure_ascii=False))
     for p in pairs:
