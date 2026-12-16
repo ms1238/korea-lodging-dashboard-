@@ -11,8 +11,10 @@ Inputs
   외국인관광 도시민박업 + 농어촌민박업 per 법정동, and data/meta.json + data/visits.json for 시군구 방문자 연인원 (외지인 + 외국인).
 - 한국부동산원 R-ONE (연) 지역별 지가변동률 (A_2024_00902, 시도 > 시군구 > 읍면동). Without a key R-ONE only answers a
   sample of five rows, except when one class ID is asked for, so the class IDs in RANGES are asked one by one (two calls each:
-  2021~2025, then 2018~2020). The IDs follow the 시도 > 시군구 > 읍면동 order; RANGES holds every 시군구 and the 읍면동 of the
-  시군구 the selection below picks (found by a coarse scan every 100 IDs). Answers are kept in raw/minbak_land_reb.json.
+  2021~2025, then 2018~2020). The IDs follow the 시도 > 시군구 > 읍면동 order; RANGES holds every 시군구 and every 읍면동
+  (about 5,500 IDs, 40 minutes the first time). Answers are kept in raw/minbak_land_reb.json.
+- The 건물용도·용도지역 of each 외도민 record (from its 인허가 data) for the building mix of 외도민. The housing mix and age
+  of the dongs themselves (건축물대장, data.go.kr 건축HUB 건축물대장정보 서비스) are not used yet.
 
 R-ONE gives many 읍면동 the same series (dongs with few sample parcels are priced as one group), so the panel treats each
 group of dongs with an identical 2018~2025 series in one 시군구 as one unit, and a control may not share the treated dong's series.
@@ -34,9 +36,7 @@ SITE = "https://ms1238.github.io/korea-lodging-dashboard-/data/"
 REB = "https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
 CACHE = os.path.join(ROOT, "raw", "minbak_land_reb.json")
 OUT = os.path.join(ROOT, "site", "minbak_land.json")
-RANGES = [(510000, 510430),  # 시도·시군구 (all)
-          (530300, 530400), (530600, 530720), (531400, 531500),  # 서울 도봉~금천(마포 포함), 부산 부산진~사상(수영 포함), 대전 중구~유성(서구 포함)
-          (531900, 532000), (534300, 534470)]  # 경기 평택~고양(안산 포함), 경북 포항·경주
+RANGES = [(510000, 510430), (530000, 536100)]  # 시도·시군구, 전국 읍면동
 YEARS, PRE, POST = list(range(2018, 2026)), [2018, 2019, 2020, 2021], [2022, 2023, 2024, 2025]
 MINBAK = {"외국인관광 도시민박업": "외도민", "농어촌민박업": "농어촌"}
 METRO = ["서울특별시", "부산광역시", "대전광역시"]
@@ -71,6 +71,25 @@ def stock():
     st = st.pivot_table(index=["시도", "시군구", "읍면동", "연도"], columns="업종", values="n", fill_value=0).reset_index()
     st["민박"] = st["외도민"] + st["농어촌"]
     return st
+
+
+def buildings(picks):
+    """외도민 인허가 기록의 건물용도 구성 (%, 미상 제외) by 인허가 시기 (전국) and of the open ones in the picked 대도시 동,
+    each row [단독·다가구, 다세대·연립, 아파트, 기타 %, 건물용도가 있는 업소, 전체 업소, 주거지역 % of those with a 용도지역]."""
+    df = pd.read_csv(os.path.join(ROOT, "raw", "lodging_download.csv.gz"), dtype=str)
+    df = df[df["업종대분류"] == "외국인관광 도시민박업"].copy()
+    df["y"] = pd.to_datetime(df["인허가일"], errors="coerce").dt.year
+    kinds = ["단독·다가구", "다세대·연립", "아파트", "기타"]
+
+    def mix(x):
+        b, z = x[x["건물용도"].isin(kinds)], x[x["용도지역"].notna() & (x["용도지역"] != "미상")]
+        sh = [round(float((b["건물용도"] == k).mean() * 100), 1) if len(b) else None for k in kinds]
+        return sh + [int(len(b)), int(len(x)), round(float((z["용도지역"] == "주거지역").mean() * 100), 1) if len(z) else None]
+    rows = [[lab, mix(df[df.y.between(a, b)])] for lab, a, b in (("~2021년 인허가", 0, 2021), ("2022~23년 인허가", 2022, 2023), ("2024년~ 인허가", 2024, 2026))]
+    live = df[df["영업상태"].isin(["영업", "휴업"])]
+    rows += [[f"{t.시군구} {t.읍면동} (영업 중)", mix(live[(live["시도"] == t.시도) & (live["시군구"] == t.시군구) & (live["읍면동"] == t.읍면동)])]
+             for lab, t in picks if t.kind == "외도민"]
+    return {"kinds": kinds, "rows": rows}
 
 
 def visitors():
@@ -230,8 +249,9 @@ def main():
         P[f"p_{col}"] = P[f"x_{col}"] * P.post
     for y in YEARS:
         P[f"e{y}"] = P.x_민박 * (P.연도 == y)
+    P["xt"] = P.x_민박 * (P.연도 - 2021)  # 민박 증가 정도별 선형 추세 (사전 추세가 이어진 것인지)
     fe = ["gid", "sy"]
-    m_c, m_b = hdfe(P, "지가", ["ep"], fe, "gid"), hdfe(P, "지가", ["tp"], fe, "gid")
+    m_c, m_b, m_t = hdfe(P, "지가", ["ep"], fe, "gid"), hdfe(P, "지가", ["tp"], fe, "gid"), hdfe(P, "지가", ["ep", "xt"], fe, "gid")
     m_es = hdfe(P, "지가", [f"e{y}" for y in YEARS if y != 2021], fe, "gid")
     metro = P.시도.isin(METRO)
     m_k = hdfe(P, "지가", ["p_외도민", "p_농어촌"], fe, "gid")
@@ -243,7 +263,8 @@ def main():
              "es": {str(y): ([0, 0] if y == 2021 else [round(float(m_es.params[f"e{y}"]), 3), round(float(m_es.bse[f"e{y}"]), 3)]) for y in YEARS},
              "lags": {str(k): est(hdfe(LG, "지가", [v], fe, "gid"), v) for k, v in enumerate(["dlnm", "dlnm_l1", "dlnm_l2", "dlnm_l3"])},
              "het": {"대도시(서울·부산·대전)": est(m_m, "ep") + [int(P[metro].gid.nunique())], "그 외 시군": est(m_r, "ep") + [int(P[~metro].gid.nunique())],
-                     "외도민 증가(동시 투입)": est(m_k, "p_외도민"), "농어촌민박 증가(동시 투입)": est(m_k, "p_농어촌"), "2020년 제외": est(m_x, "ep")},
+                     "외도민 증가(동시 투입)": est(m_k, "p_외도민"), "농어촌민박 증가(동시 투입)": est(m_k, "p_농어촌"), "2020년 제외": est(m_x, "ep"),
+                     "민박 증가 정도별 선형 추세 통제": est(m_t, "ep")},
              "raw": {str(y): [round(float(P[(P.연도 == y) & (P.treat == 1)].res.mean()), 3), round(float(P[(P.연도 == y) & (P.treat == 0)].res.mean()), 3)] for y in YEARS}}
 
     # ---- 4. 시군구 패널: 시차, 방문자 매개·조절 ----
@@ -282,7 +303,8 @@ def main():
     out = {"made": time.strftime("%Y-%m-%d"), "years": YEARS, "stock_years": [2021, 2025, 2026],
            "national": {k: [int(tot.loc[y, k]) for y in (2021, 2025, 2026)] for k in ("외도민", "농어촌")},
            "evidence": {k: ev(v) for k, v in evidence.items()}, "pairs": pairs,
-           "pooled": [round(float(pdid.mean()), 3), round(float(t1.statistic), 2), round(float(t1.pvalue), 3)], "panel": panel, "sgg": sgg}
+           "pooled": [round(float(pdid.mean()), 3), round(float(t1.statistic), 2), round(float(t1.pvalue), 3)], "panel": panel, "sgg": sgg,
+           "bldg": buildings(picks)}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(json.dumps({k: out[k] for k in ("pooled",)}, ensure_ascii=False), json.dumps(panel["cdid"]), json.dumps(sgg["med"], ensure_ascii=False))
     for p in pairs:

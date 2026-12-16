@@ -3793,7 +3793,7 @@
     $('lf-did').innerHTML = `<thead><tr>${didHead.map((h, i) => `<th${i < 3 ? ' style="text-align:left"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`
       + didRows.map((r, j) => `<tr${j === didRows.length - 1 ? ' style="font-weight:700"' : ''}>${r.map((c, i) => `<td${i < 3 ? ' style="text-align:left"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
     csvSet('lf-did', didHead, didRows);
-    $('lf-es-sub').textContent = `법정동 ${fmt(pn.dongs)}곳(시군구 ${pn.sgg}곳)을 같은 지가 값을 쓰는 묶음 ${pn.groups}개로 합쳐, 2021→2025 민박 로그 증가분 × 연도 계수를 묶음·시군구×연도 고정효과와 함께 추정. 음영은 95% 구간(묶음 단위 군집 표준오차). 2018~2020년이 0 근처면 사전 추세가 평행합니다.`;
+    $('lf-es-sub').textContent = `법정동 ${fmt(pn.dongs)}곳(시군구 ${pn.sgg}곳)을 같은 지가 값을 쓰는 묶음 ${fmt(pn.groups)}개로 합쳐, 2021→2025 민박 로그 증가분 × 연도 계수를 묶음·시군구×연도 고정효과와 함께 추정. 음영은 95% 구간(묶음 단위 군집 표준오차). 2018~2020년이 0 근처면 사전 추세가 평행합니다.`;
     const es = Y.map(y => pn.es[y]);
     lfChart($('lf-es'), $('lf-es-tip'), Y.map(String), [{ name: '민박 로그 1 증가당 지가변동률 차이', color: 'var(--c0)', vals: es.map(e => e[0]), band: es.map(e => [e[0] - 1.96 * e[1], e[0] + 1.96 * e[1]]) }], mk, v => (v > 0 ? '+' : '') + v.toFixed(2) + '%p');
     const lagHead = ['시차 k', `동 묶음 β (SE)`, '동 묶음 p', `시군구 β (SE)`, '시군구 p'];
@@ -3813,11 +3813,20 @@
     const H = pn.het, hetHead = ['설정', 'β (%p/년)', 'SE', 't', 'p', '묶음 수'];
     const hetRows = [['기본: 민박 전체', ...pn.cdid, pn.groups], ['민박 2배 이상 묶음 = 처리(이분형)', ...pn.bdid, `처리 ${pn.treated}`],
       ...Object.entries(H).map(([k, v]) => [k, v[0], v[1], v[2], v[3], v[4] ?? pn.groups])];
-    const hetFmt = r => [r[0], sg1(r[1]) + star(r[4]), (+r[2]).toFixed(3), (+r[3]).toFixed(2), (+r[4]).toFixed(3), r[5]];
+    const hetFmt = r => [r[0], sg1(r[1]) + star(r[4]), (+r[2]).toFixed(3), (+r[3]).toFixed(2), (+r[4]).toFixed(3), typeof r[5] === 'number' ? fmt(r[5]) : r[5]];
     $('lf-het').innerHTML = `<thead><tr>${hetHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + hetRows.map(hetFmt).map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
     csvSet('lf-het', hetHead, hetRows.map(hetFmt));
-    $('lf-note').textContent = '* p<0.1, ** p<0.05, *** p<0.01. 읽는 법: 민박이 많이 는 동일수록 2022년 이후 지가변동률이 같은 시군구의 다른 동보다 낮았고, 이 차이는 대도시 외국인관광 도시민박에서 나옵니다. 외도민이 값이 덜 오르는 노후 저층 주거지에 들어선 결과일 수 있어 인과효과로 읽으면 안 됩니다(주택 유형·노후도는 통제하지 못함). '
-      + '한국부동산원 동 단위 지가변동률은 표본이 적은 동을 묶어 같은 값을 주므로 실제 비교 단위는 묶음입니다. 지가는 연 단위이고 2026년 값은 아직 없습니다. 분석 대상 동은 선정 시군구와 그 주변 ID 범위에 한정됩니다(전국 법정동 아님).';
+    $('lf-note').textContent = '* p<0.1, ** p<0.05, *** p<0.01. 읽는 법: 민박이 많이 는 동일수록 2022년 이후 지가변동률이 같은 시군구의 다른 동보다 낮았고, 이 차이는 주로 대도시 외국인관광 도시민박에서 나옵니다. 민박 증가 정도별 선형 추세를 통제해도 남아 사전 추세가 이어진 것만은 아닙니다. '
+      + '다만 외도민이 값이 덜 오르는 저층 주거지에 들어선 결과일 수 있어 인과효과로 읽으면 안 됩니다(아래 표: 외도민은 대부분 단독·다가구·다세대에 있음. 동 전체의 주택 유형·노후도는 건축물대장이 필요해 아직 통제하지 못함). '
+      + '한국부동산원 동 단위 지가변동률은 표본이 적은 동을 묶어 같은 값을 주므로 실제 비교 단위는 묶음입니다. 지가는 연 단위이고 2026년 값은 아직 없습니다.';
+    const B = LF.bldg;
+    if (B) {
+      const bHead = ['구분', ...B.kinds.map(k => `${k} %`), '건물용도 확인/전체', '주거지역 % (용도지역 확인분)'];
+      const bRows = B.rows.map(([lab, v]) => [lab, ...v.slice(0, 4).map(x => x == null ? '-' : x.toFixed(1)), `${fmt(v[4])}/${fmt(v[5])}`, v[6] == null ? '-' : v[6].toFixed(1)]);
+      $('lf-bldg').innerHTML = `<thead><tr>${bHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + bRows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+      csvSet('lf-bldg', bHead, bRows);
+      $('lf-bldg-note').textContent = '외국인관광 도시민박 인허가 기록에 적힌 건물용도(건물용도명)와 용도지역의 구성비. 건물용도·용도지역이 빈 기록은 빼고 셉니다. 해외에서 단기임대가 집값을 올리는 주된 경로는 집 한 채를 통째로 장기 임대 시장에서 빼는 것인데, 외도민은 거주자가 사는 단독·다가구·다세대 주택에 주로 있고 아파트는 드뭅니다. 아파트 외도민이 너무 적어 건물 유형별 효과를 따로 추정하지는 않았습니다.';
+    }
   }
   $('lf-pair').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { lfPair = +b.dataset.v; renderLand(); } });
 
