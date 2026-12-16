@@ -505,6 +505,28 @@
     <div class="card"><button class="btn csv" data-csv="mb-area" data-name="도시민박_지역별">CSV</button><h3 id="mb-area-title" style="margin-bottom:10px"></h3><div class="legend" id="mb-legend"></div><div class="sharelist" id="mb-area"></div></div>
   </section>
 
+  <section data-tab="landfx" id="lf-sec">
+    <div class="sechead"><h2>민박이 늘면 땅값이 오르나: 엔데믹(2022년) 이후</h2><p class="sub" id="lf-sub"></p></div>
+    <div class="kpis" id="lf-kpis"></div>
+    <div class="card"><button class="btn csv" data-csv="lf-sel" data-name="민박_지가_분석대상">CSV</button><h3 style="margin-bottom:4px">분석 대상 6쌍과 선정 근거</h3>
+      <p class="sub" style="margin-bottom:10px">처리 동: 서울·부산·대전은 외국인관광 도시민박 순증 1위 법정동, 그 외는 외지인 방문자가 5% 넘게 는 시군구에서 농어촌민박 순증 상위 3곳(시군구당 1곳). 대조 동: 같은 시군구에서 민박 순증이 처리 동의 10% 이하이고 처리 동과 다른 지가 값을 쓰는 동 가운데, 2018~2021년 지가변동률 경로가 가장 비슷한 곳(같은 읍·면 또는 동끼리).</p>
+      <div class="tablewrap"><table id="lf-sel"></table></div></div>
+    <div class="card"><div class="tlrow" style="margin-bottom:8px"><div class="seg" id="lf-pair" role="group" aria-label="지역 쌍"></div></div>
+      <h3 style="margin-bottom:6px" id="lf-pair-title"></h3><div class="legend" id="lf-legend"></div>
+      <div class="chartwrap"><svg id="lf-chart" viewBox="0 0 900 260" role="img" aria-label="처리 동과 대조 동의 연간 지가변동률"></svg><div class="tip" id="lf-tip" hidden></div></div>
+      <p class="note" id="lf-pair-note"></p></div>
+    <div class="card"><button class="btn csv" data-csv="lf-did" data-name="민박_지가_이중차분">CSV</button><h3 style="margin-bottom:10px">쌍별 이중차분 (연평균 지가변동률, %p)</h3>
+      <div class="tablewrap"><table id="lf-did"></table></div></div>
+    <div class="card"><h3 style="margin-bottom:4px">동 단위 이벤트 스터디: 민박이 많이 는 곳의 지가변동률 차이 (2021년 = 0)</h3><p class="sub" id="lf-es-sub" style="margin-bottom:8px"></p>
+      <div class="chartwrap"><svg id="lf-es" viewBox="0 0 900 240" role="img" aria-label="연도별 민박 증가 계수와 95% 신뢰구간"></svg><div class="tip" id="lf-es-tip" hidden></div></div></div>
+    <div class="two">
+      <div class="card"><button class="btn csv" data-csv="lf-lag" data-name="민박_지가_시차">CSV</button><h3 style="margin-bottom:10px">시차: 민박이 는 k년 뒤의 지가변동률</h3><div class="tablewrap"><table id="lf-lag"></table></div><p class="note" id="lf-lag-note"></p></div>
+      <div class="card"><button class="btn csv" data-csv="lf-med" data-name="민박_방문자_지가_매개">CSV</button><h3 style="margin-bottom:10px">방문자는 매개하나 (시군구)</h3><div class="tablewrap"><table id="lf-med"></table></div><p class="note" id="lf-med-note"></p></div>
+    </div>
+    <div class="card"><button class="btn csv" data-csv="lf-het" data-name="민박_지가_강건성">CSV</button><h3 style="margin-bottom:10px">강건성과 이질성 (동 단위 연속 처리 이중차분)</h3><div class="tablewrap"><table id="lf-het"></table></div>
+      <p class="note" id="lf-note"></p></div>
+  </section>
+
   <section data-tab="effect" id="eff-sec">
     <div class="sechead"><h2>사업 전후 비교</h2><p class="sub" id="eff-sub">사업(지정·공모 선정 등)이 시작된 해를 기준으로, 대상 지역과 비교 집단의 숙박 공급 변화를 전후로 나눠 봅니다.</p></div>
     <div class="card">
