@@ -3736,6 +3736,100 @@
   }
   ['eff-who', 'eff-year', 'eff-span', 'eff-ctrl'].forEach(id => { $(id).onchange = renderEffect; });
 
+  /* ---------- 민박과 지가: scripts/minbak_land.py가 만든 site/minbak_land.json (손으로 갱신, 지역 선택과 무관) ---------- */
+  let LF, lfPair = 0;  // LF: undefined = 아직 안 받음, 0 = 받는 중, null = 실패
+  function lfChart(svg, tip, labels, series, mark, unit) {  // 부호 있는 꺾은선: 0선, mark 앞에 세로 점선, band = 신뢰구간
+    const W = 900, H = +svg.getAttribute('viewBox').split(' ')[3], L = 52, R = 14, Tp = 14, B = 26, iw = W - L - R, ih = H - Tp - B, n = labels.length, bw = iw / n;
+    const all = series.flatMap(s => [...s.vals, ...(s.band || []).flat()]).filter(v => v != null);
+    let lo = Math.min(0, ...all), hi = Math.max(0, ...all);
+    const step = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10].find(s => (hi - lo) / s <= 6) || 20;
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    const X = i => L + i * bw + bw / 2, Y = v => Tp + (hi - v) / (hi - lo) * ih, nd = step < 1 ? (step < .25 ? 1 : 2) : 0;
+    let s = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"${Math.abs(v) < 1e-9 ? ' stroke="var(--muted)"' : ''}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${unit(+v.toFixed(nd))}</text>`;
+    if (mark > 0) s += `<line x1="${L + mark * bw}" x2="${L + mark * bw}" y1="${Tp}" y2="${Tp + ih}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="${L + mark * bw + 4}" y="${Tp + 10}">엔데믹 이후</text>`;
+    labels.forEach((l, i) => { s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`; });
+    for (const se of series) {
+      if (se.band) s += `<polygon points="${[...se.band.map((b, i) => `${X(i)},${Y(b[1])}`), ...se.band.map((b, i) => `${X(i)},${Y(b[0])}`).reverse()].join(' ')}" fill="${se.color}" fill-opacity=".14"/>`;
+      let d = ''; se.vals.forEach((v, i) => { if (v != null) d += (d && se.vals[i - 1] != null ? 'L' : 'M') + `${X(i)},${Y(v)}`; });
+      s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.4"/>` + se.vals.map((v, i) => v == null ? '' : `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${se.color}"/>`).join('');
+    }
+    labels.forEach((_, i) => { s += `<rect data-i="${i}" x="${L + i * bw}" y="${Tp}" width="${bw}" height="${ih}" fill="transparent"/>`; });
+    svg.innerHTML = s;
+    attachTip(svg, tip, i => `<b>${esc(labels[i])}</b><br>` + series.map(se => `<span class="sw" style="background:${se.color}"></span>${esc(se.name)} ${se.vals[i] == null ? '자료 없음' : unit(se.vals[i])}${se.band ? ` (95% 구간 ${unit(se.band[i][0])} ~ ${unit(se.band[i][1])})` : ''}`).join('<br>'));
+  }
+  function renderLand() {
+    if (tab !== 'landfx') return;
+    if (LF === undefined) { LF = 0; fetch(V ? `minbak_land.json?v=${V}` : 'minbak_land.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { LF = j; renderLand(); }); return; }
+    if (LF === 0) return;
+    if (!LF) { $('lf-sub').textContent = '분석 자료(minbak_land.json)를 불러오지 못했습니다.'; return; }
+    const P = LF.pairs, Y = LF.years, pn = LF.panel, sg = LF.sgg, nat = LF.national;
+    const sg1 = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}`, pctS = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, pp = v => sg1(v) + '%p';
+    const tp = (t, p) => `t=${t.toFixed(2)}, p=${p < .001 ? '<0.001' : p.toFixed(3)}`, star = p => p < .01 ? '***' : p < .05 ? '**' : p < .1 ? '*' : '';
+    $('lf-sub').textContent = `민박(외국인관광 도시민박·농어촌민박) 증가가 지가변동률을 끌어올렸는지, 방문자가 그 사이를 잇는지 봅니다. 지가: 한국부동산원 (연) 지역별 지가변동률 ${Y[0]}~${Y.at(-1)}년(법정동·시군구) · 민박: 인허가 자료의 연말 영업 재고 · 방문자: 한국관광공사 데이터랩 시군구 외지인+외국인. 지역을 고르는 것과 무관한 고정 분석입니다(${LF.made} 기준).`;
+    $('lf-kpis').innerHTML = [
+      [`${fmt(nat['외도민'][0])} → ${fmt(nat['외도민'][1])}곳`, `외국인관광 도시민박 연말 영업, 2021→2025 (2026년 ${fmt(nat['외도민'][2])}곳)`],
+      [`${fmt(nat['농어촌'][0])} → ${fmt(nat['농어촌'][1])}곳`, `농어촌민박 연말 영업, 2021→2025 (2026년 ${fmt(nat['농어촌'][2])}곳)`],
+      [pp(pn.cdid[0]) + star(pn.cdid[3]), `민박 로그 1 증가(약 2.7배)당 2022~2025 연 지가변동률, 같은 시군구 안 비교 (${tp(pn.cdid[2], pn.cdid[3])})`],
+      [`${sg1(sg.med.ab)}%p`, `방문자를 거친 간접효과 (95% 구간 ${sg1(sg.med.ab_ci[0])} ~ ${sg1(sg.med.ab_ci[1])}, 시군구 ${sg.med.n}곳): 0을 포함해 매개 없음`],
+    ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+    const selHead = ['구분', '업종', '시군구', '처리 동', '처리 민박 2021→2025(2026)', '시군구 외지인 22→25', '대조 동', '대조 민박 2021→2025(2026)', '사전 경로 차이(RMSE, %p)', '같은 지가 값을 쓰는 동'];
+    const selRows = P.map(p => [p.grp, p.kind, `${p.sido} ${p.sgg}`, p.treat, `${p.tn[0]}→${p.tn[1]} (${p.tn[2]})`, pctS(p.dom_g), p.ctrl, `${p.cn[0]}→${p.cn[1]} (${p.cn[2]})`, p.pre_rmse.toFixed(2), p.shared.join('·') || '-']);
+    $('lf-sel').innerHTML = `<thead><tr>${selHead.map((h, i) => `<th${i < 4 || i === 6 || i === 9 ? ' style="text-align:left"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`
+      + selRows.map(r => `<tr>${r.map((c, i) => `<td${i < 4 || i === 6 || i === 9 ? ' style="text-align:left"' : ''}>${i === 3 ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('lf-sel', selHead, selRows);
+    lfPair = Math.min(lfPair, P.length - 1);
+    $('lf-pair').innerHTML = P.map((p, i) => `<button type="button" data-v="${i}" aria-pressed="${i === lfPair}">${esc(p.grp.replace(/\d$/, ''))} ${esc(p.treat)}</button>`).join('');
+    const p = P[lfPair], mk = Y.indexOf(2022);
+    $('lf-pair-title').textContent = `${p.sido} ${p.sgg} ${p.treat}(처리) vs ${p.ctrl}(대조): 연간 지가변동률`;
+    const ser = [{ name: `${p.treat} (민박 ${p.tn[0]}→${p.tn[1]})`, color: 'var(--c0)', vals: p.tl }, { name: `${p.ctrl} (민박 ${p.cn[0]}→${p.cn[1]})`, color: 'var(--c3)', vals: p.cl }];
+    $('lf-legend').innerHTML = ser.map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('');
+    lfChart($('lf-chart'), $('lf-tip'), Y.map(String), ser, mk, v => v.toFixed(Math.abs(v) < 10 ? 2 : 1).replace(/\.?0+$/, '') + '%');
+    $('lf-pair-note').textContent = `누적 지가 상승: 2018~2021년 ${p.treat} ${pctS(p.t_pre)} · ${p.ctrl} ${pctS(p.c_pre)} → 2022~2025년 ${p.treat} ${pctS(p.t_cum)} · ${p.ctrl} ${pctS(p.c_cum)}. `
+      + `이중차분 ${pp(p.did)}/년 (${tp(p.did_t, p.did_p)}, 사전·사후 각 4년이라 검정력이 낮음).` + (p.shared.length ? ` ${p.treat}의 지가는 ${p.shared.join('·')}와 같은 값입니다(한국부동산원이 표본이 적은 동을 묶어 산정).` : '');
+    const didHead = ['구분', '처리 동', '대조 동', '처리 2018~21 누적', '대조 2018~21 누적', '처리 2022~25 누적', '대조 2022~25 누적', '이중차분(%p/년)', 't', 'p'];
+    const didRows = P.map(q => [q.grp, q.treat, q.ctrl, pctS(q.t_pre), pctS(q.c_pre), pctS(q.t_cum), pctS(q.c_cum), pp(q.did) + star(q.did_p), q.did_t.toFixed(2), q.did_p.toFixed(3)]);
+    didRows.push(['6쌍 평균', '', '', '', '', '', '', pp(LF.pooled[0]) + star(LF.pooled[2]), LF.pooled[1].toFixed(2), LF.pooled[2].toFixed(3)]);
+    $('lf-did').innerHTML = `<thead><tr>${didHead.map((h, i) => `<th${i < 3 ? ' style="text-align:left"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`
+      + didRows.map((r, j) => `<tr${j === didRows.length - 1 ? ' style="font-weight:700"' : ''}>${r.map((c, i) => `<td${i < 3 ? ' style="text-align:left"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('lf-did', didHead, didRows);
+    $('lf-es-sub').textContent = `법정동 ${fmt(pn.dongs)}곳(시군구 ${pn.sgg}곳)을 같은 지가 값을 쓰는 묶음 ${fmt(pn.groups)}개로 합쳐, 2021→2025 민박 로그 증가분 × 연도 계수를 묶음·시군구×연도 고정효과와 함께 추정. 음영은 95% 구간(묶음 단위 군집 표준오차). 2018~2020년이 0 근처면 사전 추세가 평행합니다.`;
+    const es = Y.map(y => pn.es[y]);
+    lfChart($('lf-es'), $('lf-es-tip'), Y.map(String), [{ name: '민박 로그 1 증가당 지가변동률 차이', color: 'var(--c0)', vals: es.map(e => e[0]), band: es.map(e => [e[0] - 1.96 * e[1], e[0] + 1.96 * e[1]]) }], mk, v => (v > 0 ? '+' : '') + v.toFixed(2) + '%p');
+    const lagHead = ['시차 k', `동 묶음 β (SE)`, '동 묶음 p', `시군구 β (SE)`, '시군구 p'];
+    const lagRows = ['0', '1', '2', '3'].map(k => [`${k}년`, `${sg1(pn.lags[k][0])} (${pn.lags[k][1].toFixed(3)})`, pn.lags[k][3].toFixed(3), `${sg1(sg.lags[k][0])} (${sg.lags[k][1].toFixed(3)})`, sg.lags[k][3].toFixed(3)]);
+    $('lf-lag').innerHTML = `<thead><tr>${lagHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + lagRows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('lf-lag', lagHead, lagRows);
+    $('lf-lag-note').textContent = `그해 지가변동률(%)을 k년 전 민박 로그 증가분에 회귀(2021~2025년, 동 묶음은 묶음·시군구×연도, 시군구는 시군구·시도×연도 고정효과). 0~3년 어느 시차에서도 유의한 양(+)의 반응이 없습니다. 지가가 연 단위라 분기 시차는 볼 수 없습니다.`;
+    const m1 = sg.med, m2 = sg.med19;
+    const medHead = ['경로', '방문 2022→25 기준', '방문 2019→25 기준'];
+    const medRows = [['총효과 c: 민박 → 지가', `${sg1(m1.c[0])} (t=${m1.c[1]})`, `${sg1(m2.c[0])} (t=${m2.c[1]})`], ['a: 민박 → 방문자', `${sg1(m1.a[0])} (t=${m1.a[1]})`, `${sg1(m2.a[0])} (t=${m2.a[1]})`],
+      ['b: 방문자 → 지가 (민박 통제)', `${sg1(m1.b[0])} (t=${m1.b[1]})`, `${sg1(m2.b[0])} (t=${m2.b[1]})`], ["직접효과 c'", `${sg1(m1.cp[0])} (t=${m1.cp[1]})`, `${sg1(m2.cp[0])} (t=${m2.cp[1]})`],
+      ['간접효과 a×b (95% 구간)', `${sg1(m1.ab)} (${sg1(m1.ab_ci[0])} ~ ${sg1(m1.ab_ci[1])})`, `${sg1(m2.ab)} (${sg1(m2.ab_ci[0])} ~ ${sg1(m2.ab_ci[1])})`],
+      ['조절: 민박 × 방문자', `${sg1(sg.mod.XM[0])} (t=${sg.mod.XM[1]})`, '-']];
+    $('lf-med').innerHTML = `<thead><tr>${medHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + medRows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('lf-med', medHead, medRows);
+    $('lf-med-note').textContent = `시군구 ${m1.n}곳. 민박 = 2021→2025 로그 증가, 방문자 = 외지인+외국인 로그 증가, 지가 = 2022~2025 연 지가변동률 합(%p). 사전(2018~2021) 지가와 시도 고정효과 통제, 이분산 강건 표준오차, 간접효과는 부트스트랩 2,000회. 방문자는 지가와 함께 움직이지만(b), 민박이 방문자를 늘리지 않아(a≈0) 매개 경로가 성립하지 않습니다.`;
+    const H = pn.het, hetHead = ['설정', 'β (%p/년)', 'SE', 't', 'p', '묶음 수'];
+    const hetRows = [['기본: 민박 전체', ...pn.cdid, pn.groups], ['민박 2배 이상 묶음 = 처리(이분형)', ...pn.bdid, `처리 ${pn.treated}`],
+      ...Object.entries(H).map(([k, v]) => [k, v[0], v[1], v[2], v[3], v[4] ?? pn.groups])];
+    const hetFmt = r => [r[0], sg1(r[1]) + star(r[4]), (+r[2]).toFixed(3), (+r[3]).toFixed(2), (+r[4]).toFixed(3), typeof r[5] === 'number' ? fmt(r[5]) : r[5]];
+    $('lf-het').innerHTML = `<thead><tr>${hetHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + hetRows.map(hetFmt).map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    csvSet('lf-het', hetHead, hetRows.map(hetFmt));
+    $('lf-note').textContent = '* p<0.1, ** p<0.05, *** p<0.01. 읽는 법: 민박이 많이 는 동일수록 2022년 이후 지가변동률이 같은 시군구의 다른 동보다 낮았고, 이 차이는 주로 대도시 외국인관광 도시민박에서 나옵니다. 민박 증가 정도별 선형 추세를 통제해도 남아 사전 추세가 이어진 것만은 아닙니다. '
+      + '다만 외도민이 값이 덜 오르는 저층 주거지에 들어선 결과일 수 있어 인과효과로 읽으면 안 됩니다(아래 표: 외도민은 대부분 단독·다가구·다세대에 있음. 동 전체의 주택 유형·노후도는 건축물대장이 필요해 아직 통제하지 못함). '
+      + '한국부동산원 동 단위 지가변동률은 표본이 적은 동을 묶어 같은 값을 주므로 실제 비교 단위는 묶음입니다. 지가는 연 단위이고 2026년 값은 아직 없습니다.';
+    const B = LF.bldg;
+    if (B) {
+      const bHead = ['구분', ...B.kinds.map(k => `${k} %`), '건물용도 확인/전체', '주거지역 % (용도지역 확인분)'];
+      const bRows = B.rows.map(([lab, v]) => [lab, ...v.slice(0, 4).map(x => x == null ? '-' : x.toFixed(1)), `${fmt(v[4])}/${fmt(v[5])}`, v[6] == null ? '-' : v[6].toFixed(1)]);
+      $('lf-bldg').innerHTML = `<thead><tr>${bHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + bRows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+      csvSet('lf-bldg', bHead, bRows);
+      $('lf-bldg-note').textContent = '외국인관광 도시민박 인허가 기록에 적힌 건물용도(건물용도명)와 용도지역의 구성비. 건물용도·용도지역이 빈 기록은 빼고 셉니다. 해외에서 단기임대가 집값을 올리는 주된 경로는 집 한 채를 통째로 장기 임대 시장에서 빼는 것인데, 외도민은 거주자가 사는 단독·다가구·다세대 주택에 주로 있고 아파트는 드뭅니다. 아파트 외도민이 너무 적어 건물 유형별 효과를 따로 추정하지는 않았습니다.';
+    }
+  }
+  $('lf-pair').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { lfPair = +b.dataset.v; renderLand(); } });
+
   /* ---------- 관심 지역: 이 기기(localStorage)에만 저장, 칩을 누르면 그 지역으로 ---------- */
   const FAV_KEY = 'favRegions';
   // 여기서는 형식만 확인(parseReg는 아래에서 정의되어 지금 부르면 안 됨). 이름이 바뀐 지역은 그릴 때 건너뜀
@@ -3769,7 +3863,7 @@
   const GROUPS = [['diag', [['summary', '종합'], ['compare', '지역 비교']]], ['dem', [['demand', '방문자·수요']]], ['supply', [['now', '현황'], ['trend', '동향']]],
     ['bal', [['balance', '수요 대비 숙소'], ['event', '행사 수용력']]], ['access', [['transit', '대중교통']]],
     ['res', [['tourist', '관광지·단지'], ['park', '국립공원'], ['festival', '축제'], ['food', '미식']]],
-    ['policy', [['policy', '규제·지정과 검토 신호'], ['effect', '사업 전후 비교'], ['minbak', '도시민박']]], ['method', [['method', '데이터·방법']]]];
+    ['policy', [['policy', '규제·지정과 검토 신호'], ['effect', '사업 전후 비교'], ['minbak', '도시민박'], ['landfx', '민박과 지가']]], ['method', [['method', '데이터·방법']]]];
   const TABS = GROUPS.flatMap(g => g[1].map(x => x[0])), groupOf = t => GROUPS.find(g => g[1].some(x => x[0] === t));
   const lastSub = {};
   let tab = TABS.includes(initHash.get('tab')) ? initHash.get('tab') : 'summary';
@@ -3794,6 +3888,7 @@
     if (t === 'policy') renderPolicy();
     if (t === 'event') renderEvent();
     if (t === 'effect') renderEffect();
+    if (t === 'landfx') renderLand();
     writeHash();
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (b) { const g = GROUPS.find(x => x[0] === b.dataset.g); setTab(lastSub[g[0]] || g[1][0][0]); scrollTo({ top: 0, behavior: 'smooth' }); } });
