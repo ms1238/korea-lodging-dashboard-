@@ -3737,7 +3737,7 @@
   ['eff-who', 'eff-year', 'eff-span', 'eff-ctrl'].forEach(id => { $(id).onchange = renderEffect; });
 
   /* ---------- 민박과 지가: scripts/minbak_land.py가 만든 site/minbak_land.json (손으로 갱신, 지역 선택과 무관) ---------- */
-  let LF, lfPair = 0;  // LF: undefined = 아직 안 받음, 0 = 받는 중, null = 실패
+  let LF, lfPair = 0, lfReg = '서울';  // LF: undefined = 아직 안 받음, 0 = 받는 중, null = 실패
   function lfChart(svg, tip, labels, series, mark, unit) {  // 부호 있는 꺾은선: 0선, mark 앞에 세로 점선, band = 신뢰구간
     const W = 900, H = +svg.getAttribute('viewBox').split(' ')[3], L = 52, R = 14, Tp = 14, B = 26, iw = W - L - R, ih = H - Tp - B, n = labels.length, bw = iw / n;
     const all = series.flatMap(s => [...s.vals, ...(s.band || []).flat()]).filter(v => v != null);
@@ -3766,12 +3766,13 @@
     const P = LF.pairs, Y = LF.years, pn = LF.panel, sg = LF.sgg, nat = LF.national;
     const sg1 = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}`, pctS = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, pp = v => sg1(v) + '%p';
     const tp = (t, p) => `t=${t.toFixed(2)}, p=${p < .001 ? '<0.001' : p.toFixed(3)}`, star = p => p < .01 ? '***' : p < .05 ? '**' : p < .1 ? '*' : '';
-    $('lf-sub').textContent = `민박(외국인관광 도시민박·농어촌민박) 증가가 지가변동률과 임대료를 끌어올렸는지, 방문자가 그 사이를 잇는지 봅니다. 지가: 한국부동산원 (연) 지역별 지가변동률 ${Y[0]}~${Y.at(-1)}년(법정동·시군구) · 민박: 인허가 자료의 연말 영업 재고 · 방문자: 한국관광공사 데이터랩 시군구 외지인+외국인${LF.rent ? ' · 임대료: 서울 열린데이터광장 전월세 실거래(서울만)' : ''}. 지역을 고르는 것과 무관한 고정 분석입니다(${LF.made} 기준).`;
-    const RT = LF.rent, rm = RT && RT.specs['저층 주거(단독다가구+연립다세대)'];
+    $('lf-sub').textContent = `민박(외국인관광 도시민박·농어촌민박) 증가가 지가변동률과 임대료를 끌어올렸는지, 방문자가 그 사이를 잇는지 봅니다. 지가: 한국부동산원 (연) 지역별 지가변동률 ${Y[0]}~${Y.at(-1)}년(법정동·시군구) · 민박: 인허가 자료의 연말 영업 재고 · 방문자: 한국관광공사 데이터랩 시군구 외지인+외국인${LF.rent ? ` · 임대료: 전월세 실거래(${Object.keys(LF.rent.regions).filter(k => k !== '세 도시 합산').join('·')}, 서울 열린데이터광장·국토교통부)` : ''}. 지역을 고르는 것과 무관한 고정 분석입니다(${LF.made} 기준).`;
+    const RT = LF.rent, LOW = '저층 주거(단독다가구+연립다세대)', rk = RT && (RT.regions['세 도시 합산'] ? '세 도시 합산' : '서울'), rm = RT && RT.regions[rk].specs[LOW];
     $('lf-kpis').innerHTML = [
       [`${fmt(nat['외도민'][0])} → ${fmt(nat['외도민'][1])}곳`, `외국인관광 도시민박 연말 영업, 2021→2025 (2026년 ${fmt(nat['외도민'][2])}곳)`],
       [pp(pn.cdid[0]) + star(pn.cdid[3]), `민박 로그 1 증가(약 2.7배)당 2022~2025 연 지가변동률, 같은 시군구 안 비교 (${tp(pn.cdid[2], pn.cdid[3])})`],
-      rm ? [`${sg1(rm[0])}%` + star(rm[3]), `서울 단독다가구·연립다세대 ㎡당 임대료, 외도민 로그 1 증가당 2022~2025 (${tp(rm[2], rm[3])}, 95% 상한 ${sg1(rm[0] + 1.96 * rm[1])}%)`]
+      rm ? [`${sg1(rm[0])}%` + star(rm[3]), `${rk === '서울' ? '서울' : '서울·부산·대전 합산'} 단독다가구·연립다세대 ㎡당 임대료, 외도민 로그 1 증가당 2022~2025 (${tp(rm[2], rm[3])})`
+        + (rk === '서울' ? `, 95% 상한 ${sg1(rm[0] + 1.96 * rm[1])}%` : `. 도시별 ${Object.entries(RT.regions).filter(([k]) => k !== rk).map(([k, v]) => `${k} ${sg1(v.specs[LOW][0])}%${star(v.specs[LOW][3])}`).join(' · ')}`)]
         : [`${fmt(nat['농어촌'][0])} → ${fmt(nat['농어촌'][1])}곳`, `농어촌민박 연말 영업, 2021→2025 (2026년 ${fmt(nat['농어촌'][2])}곳)`],
       [`${sg1(sg.med.ab)}%p`, `방문자를 거친 간접효과 (95% 구간 ${sg1(sg.med.ab_ci[0])} ~ ${sg1(sg.med.ab_ci[1])}, 시군구 ${sg.med.n}곳): 0을 포함해 매개 없음`],
     ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
@@ -3822,20 +3823,34 @@
       + '다만 외도민이 값이 덜 오르는 저층 주거지에 들어선 결과일 수 있어 인과효과로 읽으면 안 됩니다(아래 표: 외도민은 대부분 단독·다가구·다세대에 있음. 동 전체의 주택 유형·노후도는 건축물대장이 필요해 아직 통제하지 못함). '
       + '한국부동산원 동 단위 지가변동률은 표본이 적은 동을 묶어 같은 값을 주므로 실제 비교 단위는 묶음입니다. 지가는 연 단위이고 2026년 값은 아직 없습니다.';
     if (RT) {
-      $('lf-rent-sub').textContent = `서울 열린데이터광장 전월세 실거래 2018~2025년 계약 중 단독다가구·연립다세대 ${fmt(rm[4])}건(법정동 ${rm[5]}곳). ㎡당 환산 월세(월세 + 보증금 × ${RT.rate}% ÷ 12)의 로그를 2021→2025 외도민 로그 증가분 × 연도로 추정(면적·건물 나이·층 통제, 법정동 및 자치구×연도×유형×전세/월세 고정효과, 법정동 군집 표준오차). 값은 외도민 로그 1 증가(약 2.7배)당 % 차이, 음영은 95% 구간.`;
-      const res = Y.map(y => RT.es[y]);
+      const R = RT.regions, regs = Object.keys(R);
+      if (!R[lfReg]) lfReg = regs[0];
+      const rr = R[lfReg], rl = rr.specs[LOW], whole = lfReg === '세 도시 합산', place = whole ? '서울·부산·대전' : lfReg;
+      $('lf-rent-reg').innerHTML = regs.map(k => `<button type="button" data-v="${esc(k)}" aria-pressed="${k === lfReg}">${esc(k)}</button>`).join('');
+      $('lf-rent-title').textContent = `임대료는 올랐나: ${place} 단독다가구·연립다세대 전월세 (외도민 증가 계수, 2021년 = 0)`;
+      const src = lfReg === '서울' ? '서울 열린데이터광장' : whole ? '서울 열린데이터광장·국토교통부' : '국토교통부';
+      $('lf-rent-sub').textContent = `${src} 전월세 실거래 2018~2025년 계약 중 단독다가구·연립다세대 ${fmt(rl[4])}건(법정동 ${fmt(rl[5])}곳). ㎡당 환산 월세(월세 + 보증금 × ${RT.rate}% ÷ 12)의 로그를 2021→2025 외도민 로그 증가분 × 연도로 추정(면적·건물 나이·층 통제, 법정동 및 자치구×연도×유형×전세/월세 고정효과, 법정동 군집 표준오차). 값은 외도민 로그 1 증가(약 2.7배)당 % 차이, 음영은 95% 구간.`;
+      const res = Y.map(y => rr.es[y]);
       lfChart($('lf-rent-es'), $('lf-rent-tip'), Y.map(String), [{ name: '외도민 로그 1 증가당 ㎡당 임대료 차이', color: 'var(--c0)', vals: res.map(e => e[0]), band: res.map(e => [e[0] - 1.96 * e[1], e[0] + 1.96 * e[1]]) }], mk, v => (v > 0 ? '+' : '') + v.toFixed(1) + '%');
+      $('lf-rent-h').textContent = `외도민 증가와 ㎡당 임대료 (${place} 헤도닉 이중차분)`;
       const rHead = ['표본', 'β (%)', 'SE', 't', 'p', '계약 수'];
-      const rRows = Object.entries(RT.specs).map(([k, v]) => [k, sg1(v[0]) + star(v[3]), v[1].toFixed(2), v[2].toFixed(2), v[3].toFixed(3), fmt(v[4])]);
+      const rRows = Object.entries(rr.specs).map(([k, v]) => [k, sg1(v[0]) + star(v[3]), v[1].toFixed(2), v[2].toFixed(2), v[3].toFixed(3), fmt(v[4])]);
       $('lf-rent').innerHTML = `<thead><tr>${rHead.map((h, i) => `<th${i ? '' : ' style="text-align:left"'}>${h}</th>`).join('')}</tr></thead><tbody>` + rRows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
       csvSet('lf-rent', rHead, rRows);
-      $('lf-rent-note').textContent = `β = 외도민 로그 1 증가당 2022~2025년 ㎡당 임대료 차이(%). 저층 주거 전체의 95% 구간 상한이 ${sg1(rm[0] + 1.96 * rm[1])}%라 외도민이 2.7배 늘어도 임대료 상승은 많아야 그 정도입니다. 아파트는 외도민이 거의 없어 비교 대상입니다. `
-        + `2018년 계수만 음(−)으로 유의해 사전 추세가 완전히 평행하지는 않습니다. 신규·갱신 계약을 모두 담고, 2021년 6월 전월세 신고제 전에는 확정일자를 받은 계약만 잡혀 계약 구성이 바뀝니다(자치구×연도 효과로 흡수). 전국 자료(국토교통부 전월세 실거래 API)는 인증키가 필요해 서울만 봅니다.`;
-      const tHead = ['자치구', '법정동', '외도민 2021→2025', '자치구 대비 임대료 변화', '계약 수'];
-      const tRows = RT.top.map(t => [t[0], t[1], `${t[2]}→${t[3]}`, t[4] == null ? '-' : pctS(t[4]), fmt(t[5])]);
-      $('lf-rent-top').innerHTML = `<thead><tr>${tHead.map((h, i) => `<th${i < 2 ? ' style="text-align:left"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>` + tRows.map(r => `<tr>${r.map((c, i) => `<td${i < 2 ? ' style="text-align:left"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+      const pre = [2018, 2019, 2020].filter(y => Math.abs(rr.es[y][0]) > 1.96 * rr.es[y][1]);
+      const apt = rr.specs['아파트 (외도민이 거의 없는 비교 대상)'];
+      const read = !(rl[3] < .05 && rl[0] > 0) ? `저층 주거 전체의 95% 구간 상한이 ${sg1(rl[0] + 1.96 * rl[1])}%라 외도민이 2.7배 늘어도 임대료 상승은 많아야 그 정도입니다. 아파트는 외도민이 거의 없어 비교 대상입니다. `
+        : `저층 주거 β가 양(+)으로 유의합니다(95% 구간 ${sg1(rl[0] - 1.96 * rl[1])} ~ ${sg1(rl[0] + 1.96 * rl[1])}%). `
+          + (apt[3] < .05 && apt[0] > 0 ? `그러나 외도민이 거의 없는 아파트도 ${sg1(apt[0])}% 올라(p=${apt[3].toFixed(3)}) 외도민보다 그 동네 전체의 수요 변화로 읽는 편이 맞습니다. `
+            : `외도민이 거의 없는 아파트에서는 차이가 없어(${sg1(apt[0])}%, p=${apt[3].toFixed(3)}) 저층 주거에 한정된 변화입니다. 다만 외도민이 수요가 오르던 동을 골라 들어갔을 가능성(선택)은 이 설계로 배제하지 못합니다. `);
+      $('lf-rent-note').textContent = `β = 외도민 로그 1 증가당 2022~2025년 ㎡당 임대료 차이(%). ${read}`
+        + (pre.length ? `${pre.join('·')}년 계수가 0과 달라 사전 추세가 완전히 평행하지는 않습니다. ` : '2018~2020년 계수가 모두 0과 다르지 않아 사전 추세는 평행합니다. ')
+        + '신규·갱신 계약을 모두 담고, 2021년 6월 전월세 신고제 전에는 확정일자를 받은 계약만 잡혀 계약 구성이 바뀝니다(자치구×연도 효과로 흡수). 부산·대전(국토교통부 자료)은 오피스텔을 받지 않았습니다.';
+      const tHead = ['시도', '자치구', '법정동', '외도민 2021→2025', '자치구 대비 임대료 변화', '계약 수'];
+      const tRows = RT.top.map(t => [t[0], t[1], t[2], `${t[3]}→${t[4]}`, t[5] == null ? '-' : pctS(t[5]), fmt(t[6])]);
+      $('lf-rent-top').innerHTML = `<thead><tr>${tHead.map((h, i) => `<th${i < 3 ? ' style="text-align:left"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>` + tRows.map(r => `<tr>${r.map((c, i) => `<td${i < 3 ? ' style="text-align:left"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
       csvSet('lf-rent-top', tHead, tRows);
-      $('lf-rent-top-note').textContent = '단독다가구·연립다세대 계약의 ㎡당 임대료를 같은 자치구·연도·유형·전세/월세 평균과 면적·건물 나이·층을 맞춰 비교한 차이가 2018~2021년 평균에서 2022~2025년 평균으로 얼마나 바뀌었는지(로그×100, 약 %). 양(+)이면 외도민이 는 뒤 구 평균보다 더 올랐다는 뜻입니다.';
+      $('lf-rent-top-note').textContent = '단독다가구·연립다세대 계약의 ㎡당 임대료를 같은 자치구·연도·유형·전세/월세 평균과 면적·건물 나이·층을 맞춰 비교한 차이가 2018~2021년 평균에서 2022~2025년 평균으로 얼마나 바뀌었는지(로그×100, 약 %). 양(+)이면 외도민이 는 뒤 구 평균보다 더 올랐다는 뜻입니다. 계약이 적은 동은 값이 크게 흔들립니다.';
     }
     const B = LF.bldg;
     if (B) {
@@ -3847,6 +3862,7 @@
     }
   }
   $('lf-pair').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { lfPair = +b.dataset.v; renderLand(); } });
+  $('lf-rent-reg').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { lfReg = b.dataset.v; renderLand(); } });
 
   /* ---------- 관심 지역: 이 기기(localStorage)에만 저장, 칩을 누르면 그 지역으로 ---------- */
   const FAV_KEY = 'favRegions';
