@@ -18,9 +18,9 @@ Inputs
 - 서울시 부동산 전월세가 정보 (서울 열린데이터광장 OA-21276, one zip per year, no key; kept in raw/seoul_rent_<year>.zip) for
   the rent of 단독다가구·연립다세대 (아파트·오피스텔 as checks) per 법정동.
 - 국토교통부 연립다세대·단독다가구·아파트 전월세 실거래 API (data.go.kr RTMSDataSvcRHRent/SHRent/AptRent; DATA_GO_KR_KEY must be
-  registered for all three) for the same rent outside Seoul: 부산·대전 every month, the other 시군구 with 민박 (RTMS_MORE) the
-  months 3·6·9·12 (아파트 only where there is 외도민). About 23,000 calls (under the 10,000 a day of each API), two hours the
-  first time, kept in raw/rtms_rent/. Without the key the rent is Seoul only.
+  registered for all three) for the same rent outside Seoul, every month: 부산·대전 and the other 시군구 with 민박 (RTMS_MORE;
+  아파트 there only where there is 외도민). About 60,000 calls the first time, over the 10,000 a day of each API, so it takes
+  about three days: a run stopped by the limit goes on from raw/rtms_rent/ the next day. Without the key the rent is Seoul only.
 
 R-ONE gives many 읍면동 the same series (dongs with few sample parcels are priced as one group), so the panel treats each
 group of dongs with an identical 2018~2025 series in one 시군구 as one unit, and a control may not share the treated dong's series.
@@ -97,7 +97,6 @@ RTMS_MORE = {
              "48840": "남해군", "48850": "하동군", "48860": "산청군", "48870": "함양군", "48880": "거창군", "48890": "합천군"},
     "제주특별자치도": {"50110": "제주시", "50130": "서귀포시"},
 }
-RTMS_SAMPLE_MONTHS = (3, 6, 9, 12)
 MINBAK = {"외국인관광 도시민박업": "외도민", "농어촌민박업": "농어촌"}
 METRO = ["서울특별시", "부산광역시", "대전광역시"]
 SIDO = {"서울": "서울특별시", "부산": "부산광역시", "대구": "대구광역시", "인천": "인천광역시", "광주": "전남광주통합특별시", "전남": "전남광주통합특별시",
@@ -223,25 +222,25 @@ def rtms_month(key, kind, lawd, ym):
 
 def rtms_rent(apt_sgg):
     """전월세 계약 (2018~2025년 계약월) outside Seoul from the 국토교통부 API, in the columns of seoul_rent() plus 시도; None without
-    DATA_GO_KR_KEY. 부산·대전 every month, the 시군구 of RTMS_MORE the months of RTMS_SAMPLE_MONTHS, and 아파트 there only for the
-    (시도, 시군구) in apt_sgg. Each 유형·시군구 코드 is kept in raw/rtms_rent/<유형>_<코드>.json, so a run stopped by the daily limit
+    DATA_GO_KR_KEY. Every month of 부산·대전 and the 시군구 of RTMS_MORE, and 아파트 in RTMS_MORE only for the (시도, 시군구) in
+    apt_sgg. Each 유형·시군구 코드 is kept in raw/rtms_rent/<유형>_<코드>.json, so a run stopped by the daily limit
     goes on from there the next day (the rest of that 유형 is skipped for this run). 읍·면 contracts name 읍면 and 리; the 읍면 is kept."""
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
         print("DATA_GO_KR_KEY가 없어 서울 밖 임대료는 건너뜀", flush=True)
         return None
     os.makedirs(os.path.join(ROOT, "raw", "rtms_rent"), exist_ok=True)
-    plan = [(sido, sggs, range(1, 13)) for sido, sggs in RTMS_SGG.items()] + [(sido, sggs, RTMS_SAMPLE_MONTHS) for sido, sggs in RTMS_MORE.items()]
+    plan = [*RTMS_SGG.items(), *RTMS_MORE.items()]
     rows, spent = [], set()
     with ThreadPoolExecutor(4) as p:
-        for sido, sggs, mons in plan:
+        for sido, sggs in plan:
             for lawd, gu in sggs.items():
                 for kind, label in RTMS_KIND.items():
                     if kind == "Apt" and sido in RTMS_MORE and (sido, gu) not in apt_sgg:
                         continue
                     path = os.path.join(ROOT, "raw", "rtms_rent", f"{kind}_{lawd}.json")
                     have = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-                    todo = [f"{y}{m:02d}" for y in YEARS for m in mons if f"{y}{m:02d}" not in have]
+                    todo = [f"{y}{m:02d}" for y in YEARS for m in range(1, 13) if f"{y}{m:02d}" not in have]
                     if todo and kind not in spent:
                         try:
                             have.update(zip(todo, p.map(lambda ym: rtms_month(key, kind, lawd, ym), todo)))
@@ -388,7 +387,7 @@ def rent(st):
         m = fit(part, xs) if xs else None
         by_sido.append([short[sido], int(len(part)), int(part.dong.nunique()), int(part.loc[part.X > 0, "dong"].nunique()), int(part.loc[part.XN > 0, "dong"].nunique()),
                         pc(m, "ep") if "ep" in xs else None, pc(m, "epN") if "epN" in xs else None])
-    return {"rate": RENT_RATE * 100, "months": list(RTMS_SAMPLE_MONTHS), "regions": regions, "top": top, "by_sido": sorted(by_sido, key=lambda r: -r[1])}
+    return {"rate": RENT_RATE * 100, "regions": regions, "top": top, "by_sido": sorted(by_sido, key=lambda r: -r[1])}
 
 
 def visitors():
