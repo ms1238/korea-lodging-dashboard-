@@ -282,12 +282,12 @@ def rent(st):
     age = (d.y - d.built).where(d.built.between(1900, 2026))
     band = lambda v, bins: pd.cut(v, bins).cat.add_categories("미상").fillna("미상")  # 건축년도·층이 빈 계약도 한 구간 (단독다가구는 층이 모두 빔)
     dm = pd.get_dummies(pd.DataFrame({"a": band(age, [-5, 4, 9, 19, 29, 200]), "f": band(d.floor, [-10, 0, 1, 3, 6, 1000])})).astype(np.float32)  # 0/1이라 float32로 충분 (계약 수백만 건의 메모리)
-    d = pd.concat([d, dm], axis=1)
     d["lna"] = np.log(d.area)
+    d = pd.concat([d.drop(columns=["floor", "rent", "dep", "area", "built", "cm"]), dm], axis=1)  # 통제 변수를 만든 뒤 원자료 숫자 열은 버림
     ctrl = ["lna"] + list(dm.columns)  # 겹치는 구간 더미는 hdfe가 뺌
-    d["dong"] = pd.factorize(d.시도 + d.자치구명 + " " + d.법정동명)[0]
-    d["fe1"] = pd.factorize(d.시도 + d.자치구명 + " " + d.법정동명 + d.건물용도)[0]
-    d["fe2"] = pd.factorize(d.시도 + d.자치구명 + d.y.astype(str) + d.건물용도 + d.전월세구분)[0]
+    d["dong"] = d.groupby(["시도", "자치구명", "법정동명"], sort=False).ngroup()  # 문자열을 이어 붙이지 않고 묶음 번호 (계약 천만 건)
+    d["fe1"] = d.groupby(["dong", "건물용도"], sort=False).ngroup()
+    d["fe2"] = d.groupby(["시도", "자치구명", "y", "건물용도", "전월세구분"], sort=False).ngroup()
     d["ep"], d["epN"] = d.X * (d.y >= 2022), d.XN * (d.y >= 2022)
     for c in ("법정동명", "건물용도", "전월세구분"):  # 시도·자치구명은 아래에서 문자열로 이어 붙여 그대로 둠
         d[c] = d[c].astype("category")
@@ -299,6 +299,24 @@ def rent(st):
     LOW = "저층 주거(단독다가구+연립다세대)"
 
     def did(d):
+        # 삼중차분: 같은 동·같은 해 안에서 저층 주거와 아파트를 비교 (동×연도 고정효과가 동네 전체의 수요 변화를 흡수).
+        # 가장 큰 표본이라 저층 표본(low)을 만들기 전에 하고, 쓰는 열만 가져와 제자리에서 열을 더함 (전국은 계약 천만 건이 넘음)
+        both = d.loc[d.건물용도.isin(["단독다가구", "연립다세대", "아파트"]), ["ly", "y", "X", "ep", "dong", "fe1", "fe2", "건물용도"] + ctrl]
+        both = both[both.groupby("dong").건물용도.transform(lambda v: (v == "아파트").any() and (v != "아파트").any())]
+        both["lo"] = (both.건물용도 != "아파트").astype(np.float32)
+        both["fe3"] = pd.factorize(both.dong * 10000 + both.y)[0]  # 동×연도
+        both["ddd"] = both.ep * both.lo
+        for c in ctrl:
+            both[f"c{c}"] = both[c] * both.lo
+        for y in YEARS:
+            if y != 2021:
+                both[f"d{y}"] = both.X * (both.y == y) * both.lo
+        cl = ctrl + [f"c{c}" for c in ctrl]
+        ddd = row(both, hdfe(both, "ly", ["ddd"] + cl, ["fe1", "fe2", "fe3"], "dong"), "ddd")
+        m_d = hdfe(both, "ly", [f"d{y}" for y in YEARS if y != 2021] + cl, ["fe1", "fe2", "fe3"], "dong")
+        ddd_es = {str(y): ([0, 0] if y == 2021 else pc(m_d, f"d{y}")[:2]) for y in YEARS}
+        del both
+
         low = es_cols(d[d.건물용도.isin(["단독다가구", "연립다세대"])])
         specs = {LOW: row(low, fit(low, ["ep"]))}
         for lab, sub in (("단독다가구", d[d.건물용도 == "단독다가구"]), ("연립다세대", d[d.건물용도 == "연립다세대"]),
@@ -353,15 +371,6 @@ def rent(st):
         mm = sm.OLS(gap.gap, gap[["X"]]).fit(cov_type="HC1")
         sel["사전 수준·추세 매칭 이중차분 (외도민 없는 동 3곳씩)"] = pc(mm, "X") + [None, int(len(gap))]
 
-        # 삼중차분: 같은 동·같은 해 안에서 저층 주거와 아파트를 비교 (동×연도 고정효과가 동네 전체의 수요 변화를 흡수)
-        both = d.loc[d.건물용도.isin(["단독다가구", "연립다세대", "아파트"]), ["ly", "y", "X", "ep", "dong", "fe1", "fe2", "건물용도"] + ctrl]  # 쓰는 열만
-        both = both[both.groupby("dong").건물용도.transform(lambda v: (v == "아파트").any() and (v != "아파트").any())]
-        both = both.assign(lo=(both.건물용도 != "아파트").astype(np.float32), fe3=pd.factorize(both.dong.astype(str) + "_" + both.y.astype(str))[0])
-        both = both.assign(ddd=both.ep * both.lo, **{f"c{c}": both[c] * both.lo for c in ctrl}, **{f"d{y}": both.X * (both.y == y) * both.lo for y in YEARS if y != 2021})
-        cl = ctrl + [f"c{c}" for c in ctrl]
-        ddd = row(both, hdfe(both, "ly", ["ddd"] + cl, ["fe1", "fe2", "fe3"], "dong"), "ddd")
-        m_d = hdfe(both, "ly", [f"d{y}" for y in YEARS if y != 2021] + cl, ["fe1", "fe2", "fe3"], "dong")
-        ddd_es = {str(y): ([0, 0] if y == 2021 else pc(m_d, f"d{y}")[:2]) for y in YEARS}
         return {"specs": specs, "es": es, "sel": sel, "ddd": ddd, "ddd_es": ddd_es}, low
 
     short = {v: k for k, v in SIDO.items()} | {"전남광주통합특별시": "전남광주"}
@@ -456,7 +465,7 @@ def land():
 def hdfe(df, y, xs, fes, cl):
     """OLS of y on xs after absorbing the fixed effects `fes` (alternating projections); SE clustered by `cl`.
     Controls that the fixed effects and the other columns already span are left out (pivoted QR), which keeps the fit."""
-    z = np.empty((len(df), 1 + len(xs)))
+    z = np.empty((len(df), 1 + len(xs)), order="F")  # 열 단위로 다루므로 열 우선
     for j, c in enumerate([y] + xs):  # 열마다 채움 (df[[...]]는 복사본을 하나 더 만듦)
         z[:, j] = df[c].to_numpy()
     codes = [pd.factorize(df[f])[0] for f in fes]
@@ -479,9 +488,13 @@ def hdfe(df, y, xs, fes, cl):
         else:
             print(f"hdfe: {([y] + xs)[j]} 고정효과 제거가 수렴하지 않음", flush=True)
         z[:, j] = tx
-    r, piv = linalg.qr(z[:, 1:], mode="r", pivoting=True)
+    k = len(xs)  # 50만 행씩 QR한 R을 쌓아 다시 QR: 전체를 한 번에 QR한 것과 같은 R을, 계약 천만 건의 복사본 없이
+    R = np.vstack([linalg.qr(z[i:i + 500_000, 1:], mode="r")[0][:k] for i in range(0, len(z), 500_000)])
+    r, piv = linalg.qr(R, mode="r", pivoting=True)
     keep = sorted(piv[:int((np.abs(np.diag(r)) > 1e-8 * abs(r[0, 0])).sum())])
-    return cluster_ols(z[:, 0], z[:, [i + 1 for i in keep]], [xs[i] for i in keep], df[cl], df.index)
+    for j, i in enumerate(keep):  # 남길 열을 앞으로 당겨 복사본 없이 넘김
+        z[:, j + 1] = z[:, i + 1]
+    return cluster_ols(z[:, 0], z[:, 1:len(keep) + 1], [xs[i] for i in keep], df[cl], df.index)
 
 
 def cluster_ols(yv, X, names, groups, index):
