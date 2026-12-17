@@ -525,11 +525,12 @@
     </div>
     <div class="card"><button class="btn csv" data-csv="lf-het" data-name="민박_지가_강건성">CSV</button><h3 style="margin-bottom:10px">강건성과 이질성 (동 단위 연속 처리 이중차분)</h3><div class="tablewrap"><table id="lf-het"></table></div>
       <p class="note" id="lf-note"></p></div>
-    <div class="card"><h3 style="margin-bottom:4px">임대료는 올랐나: 서울 단독다가구·연립다세대 전월세 (외도민 증가 계수, 2021년 = 0)</h3><p class="sub" id="lf-rent-sub" style="margin-bottom:8px"></p>
-      <div class="chartwrap"><svg id="lf-rent-es" viewBox="0 0 900 240" role="img" aria-label="연도별 외도민 증가 계수와 95% 신뢰구간 (서울 저층 주거 ㎡당 임대료)"></svg><div class="tip" id="lf-rent-tip" hidden></div></div></div>
+    <div class="card"><div class="tlrow" style="margin-bottom:8px"><div class="seg" id="lf-rent-reg" role="group" aria-label="도시"></div></div>
+      <h3 style="margin-bottom:4px" id="lf-rent-title"></h3><p class="sub" id="lf-rent-sub" style="margin-bottom:8px"></p>
+      <div class="chartwrap"><svg id="lf-rent-es" viewBox="0 0 900 240" role="img" aria-label="연도별 외도민 증가 계수와 95% 신뢰구간 (저층 주거 ㎡당 임대료)"></svg><div class="tip" id="lf-rent-tip" hidden></div></div></div>
     <div class="two">
-      <div class="card"><button class="btn csv" data-csv="lf-rent" data-name="외도민_임대료">CSV</button><h3 style="margin-bottom:10px">외도민 증가와 ㎡당 임대료 (서울 헤도닉 이중차분)</h3><div class="tablewrap"><table id="lf-rent"></table></div><p class="note" id="lf-rent-note"></p></div>
-      <div class="card"><button class="btn csv" data-csv="lf-rent-top" data-name="외도민_상위동_임대료">CSV</button><h3 style="margin-bottom:10px">외도민 순증 상위 10개 동의 저층 임대료</h3><div class="tablewrap"><table id="lf-rent-top"></table></div><p class="note" id="lf-rent-top-note"></p></div>
+      <div class="card"><button class="btn csv" data-csv="lf-rent" data-name="외도민_임대료">CSV</button><h3 style="margin-bottom:10px" id="lf-rent-h"></h3><div class="tablewrap"><table id="lf-rent"></table></div><p class="note" id="lf-rent-note"></p></div>
+      <div class="card"><button class="btn csv" data-csv="lf-rent-top" data-name="외도민_상위동_임대료">CSV</button><h3 style="margin-bottom:10px">외도민 순증 상위 동의 저층 임대료 (서울 10·부산 5·대전 5곳)</h3><div class="tablewrap"><table id="lf-rent-top"></table></div><p class="note" id="lf-rent-top-note"></p></div>
     </div>
     <div class="card"><button class="btn csv" data-csv="lf-bldg" data-name="외도민_건물용도">CSV</button><h3 style="margin-bottom:10px">외국인관광 도시민박은 어떤 건물에 있나 (인허가 건물용도, 미상 제외)</h3><div class="tablewrap"><table id="lf-bldg"></table></div>
       <p class="note" id="lf-bldg-note"></p></div>

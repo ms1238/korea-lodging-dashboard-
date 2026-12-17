@@ -43,7 +43,7 @@
 - `site/data/download/panel_sgg.csv` — 시군구 × 연도 패널(2010년~지난해). 종합 탭의 '전체 시군구 CSV'는 현재 지표를 시군구별로 내려받습니다.
 - 데이터·방법 탭의 공식 통계 대조는 문화체육관광부 「전국 관광숙박시설 현황」(공공데이터포털 3075666)을 씁니다. 공공데이터포털에서 이 데이터의 **활용신청**을 해야 `DATA_GO_KR_KEY`로 받아집니다(신청 전에는 건너뜀).
 - `site/hotel_ops.csv` — 「호텔업 운영현황」 2021~2024년(연도 × 시도 × 시군구 × 등급: 객실 이용률·평균 요금·객실당 수입·외국인 숙박객 비율, `등록` 행은 그해 말 등록 호텔업 업체·객실 수). 수급 균형 탭의 '호텔 객실은 얼마나 찼나'가 읽습니다. API가 없어 해마다 원자료 엑셀을 받아 손으로 갱신합니다.
-- `site/minbak_land.json` — 정책 맥락 › '민박과 지가' 탭(엔데믹 이후 민박 증가와 지가변동률: 6쌍 이중차분, 전국 동 단위 이벤트 스터디·시차, 방문자 매개, 외도민 건물용도, 서울 단독다가구·연립다세대 임대료). `scripts/minbak_land.py`를 손으로 돌려 만듭니다(배포된 인허가·방문자 자료 + 한국부동산원 R-ONE (연) 지역별 지가변동률 + 서울 열린데이터광장 전월세 실거래; pandas·scipy·statsmodels 필요). 매일 수집에는 들어가지 않습니다.
+- `site/minbak_land.json` — 정책 맥락 › '민박과 지가' 탭(엔데믹 이후 민박 증가와 지가변동률: 6쌍 이중차분, 전국 동 단위 이벤트 스터디·시차, 방문자 매개, 외도민 건물용도, 서울·부산·대전 단독다가구·연립다세대 임대료). `scripts/minbak_land.py`를 손으로 돌려 만듭니다(배포된 인허가·방문자 자료 + 한국부동산원 R-ONE (연) 지역별 지가변동률 + 서울 열린데이터광장 전월세 실거래 + 국토교통부 전월세 실거래 API(부산·대전, `DATA_GO_KR_KEY`에 연립다세대·단독다가구·아파트 전월세 활용신청 필요); pandas·scipy·statsmodels 필요). 매일 수집에는 들어가지 않습니다.
 - `CITATION.cff` — GitHub의 'Cite this repository'. 월별 스냅샷에 DOI를 붙이려면(선택) zenodo.org 개인 토큰(deposit:write, deposit:actions)을 secret `ZENODO_TOKEN`으로 넣습니다. 첫 달에 새 레코드가 만들어지고 로그에 나온 레코드 번호를 variable `ZENODO_DEPOSITION`에 넣으면 다음 달부터 같은 DOI의 새 버전이 됩니다. 라이선스는 variable `ZENODO_LICENSE`(예: `cc-by-4.0`), 저자명은 `ZENODO_CREATOR`. `ZENODO_API=https://sandbox.zenodo.org/api`로 먼저 시험할 수 있습니다(`scripts/zenodo.py`).
 
 ## 앱(PWA) '숙박관광 대시보드'
