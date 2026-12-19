@@ -18,9 +18,9 @@ Inputs
 - 서울시 부동산 전월세가 정보 (서울 열린데이터광장 OA-21276, one zip per year, no key; kept in raw/seoul_rent_<year>.zip) for
   the rent of 단독다가구·연립다세대 (아파트·오피스텔 as checks) per 법정동.
 - 국토교통부 연립다세대·단독다가구·아파트 전월세 실거래 API (data.go.kr RTMSDataSvcRHRent/SHRent/AptRent; DATA_GO_KR_KEY must be
-  registered for all three) for the same rent outside Seoul: 부산·대전 every month, the other 시군구 with 민박 (RTMS_MORE) the
-  months 3·6·9·12 (아파트 only where there is 외도민). About 23,000 calls (under the 10,000 a day of each API), two hours the
-  first time, kept in raw/rtms_rent/. Without the key the rent is Seoul only.
+  registered for all three) for the same rent outside Seoul, every month: 부산·대전 and the other 시군구 with 민박 (RTMS_MORE;
+  아파트 there only where there is 외도민). About 60,000 calls the first time, over the 10,000 a day of each API, so it takes
+  about three days: a run stopped by the limit goes on from raw/rtms_rent/ the next day. Without the key the rent is Seoul only.
 
 R-ONE gives many 읍면동 the same series (dongs with few sample parcels are priced as one group), so the panel treats each
 group of dongs with an identical 2018~2025 series in one 시군구 as one unit, and a control may not share the treated dong's series.
@@ -97,7 +97,6 @@ RTMS_MORE = {
              "48840": "남해군", "48850": "하동군", "48860": "산청군", "48870": "함양군", "48880": "거창군", "48890": "합천군"},
     "제주특별자치도": {"50110": "제주시", "50130": "서귀포시"},
 }
-RTMS_SAMPLE_MONTHS = (3, 6, 9, 12)
 MINBAK = {"외국인관광 도시민박업": "외도민", "농어촌민박업": "농어촌"}
 METRO = ["서울특별시", "부산광역시", "대전광역시"]
 SIDO = {"서울": "서울특별시", "부산": "부산광역시", "대구": "대구광역시", "인천": "인천광역시", "광주": "전남광주통합특별시", "전남": "전남광주통합특별시",
@@ -223,25 +222,25 @@ def rtms_month(key, kind, lawd, ym):
 
 def rtms_rent(apt_sgg):
     """전월세 계약 (2018~2025년 계약월) outside Seoul from the 국토교통부 API, in the columns of seoul_rent() plus 시도; None without
-    DATA_GO_KR_KEY. 부산·대전 every month, the 시군구 of RTMS_MORE the months of RTMS_SAMPLE_MONTHS, and 아파트 there only for the
-    (시도, 시군구) in apt_sgg. Each 유형·시군구 코드 is kept in raw/rtms_rent/<유형>_<코드>.json, so a run stopped by the daily limit
+    DATA_GO_KR_KEY. Every month of 부산·대전 and the 시군구 of RTMS_MORE, and 아파트 in RTMS_MORE only for the (시도, 시군구) in
+    apt_sgg. Each 유형·시군구 코드 is kept in raw/rtms_rent/<유형>_<코드>.json, so a run stopped by the daily limit
     goes on from there the next day (the rest of that 유형 is skipped for this run). 읍·면 contracts name 읍면 and 리; the 읍면 is kept."""
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
         print("DATA_GO_KR_KEY가 없어 서울 밖 임대료는 건너뜀", flush=True)
         return None
     os.makedirs(os.path.join(ROOT, "raw", "rtms_rent"), exist_ok=True)
-    plan = [(sido, sggs, range(1, 13)) for sido, sggs in RTMS_SGG.items()] + [(sido, sggs, RTMS_SAMPLE_MONTHS) for sido, sggs in RTMS_MORE.items()]
-    rows, spent = [], set()
+    plan = [*RTMS_SGG.items(), *RTMS_MORE.items()]
+    parts, spent = [], set()
     with ThreadPoolExecutor(4) as p:
-        for sido, sggs, mons in plan:
+        for sido, sggs in plan:
             for lawd, gu in sggs.items():
                 for kind, label in RTMS_KIND.items():
                     if kind == "Apt" and sido in RTMS_MORE and (sido, gu) not in apt_sgg:
                         continue
                     path = os.path.join(ROOT, "raw", "rtms_rent", f"{kind}_{lawd}.json")
                     have = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-                    todo = [f"{y}{m:02d}" for y in YEARS for m in mons if f"{y}{m:02d}" not in have]
+                    todo = [f"{y}{m:02d}" for y in YEARS for m in range(1, 13) if f"{y}{m:02d}" not in have]
                     if todo and kind not in spent:
                         try:
                             have.update(zip(todo, p.map(lambda ym: rtms_month(key, kind, lawd, ym), todo)))
@@ -250,15 +249,16 @@ def rtms_rent(apt_sgg):
                             print(f"{e}: {label}의 남은 시군구는 내일 다시 돌리면 이어서 받음", flush=True)
                         json.dump(have, open(path, "w", encoding="utf-8"), ensure_ascii=False)
                         print(f"전월세 {label} {sido} {gu} ({lawd}): {sum(map(len, have.values())):,}건", flush=True)
-                    for ym, items in have.items():
-                        for it in items:
-                            rows.append([sido, gu, it.get("umdNm", "").split(" ")[0], it.get("floor"), int(ym[:4]), it.get("monthlyRent"), it.get("deposit"),
-                                         it.get("excluUseAr") or it.get("totalFloorAr"), it.get("buildYear"), label])
+                    f = pd.DataFrame([[it.get("umdNm", "").split(" ")[0], it.get("floor"), int(ym[:4]), it.get("monthlyRent"), it.get("deposit"),
+                                       it.get("excluUseAr") or it.get("totalFloorAr"), it.get("buildYear")] for ym, items in have.items() for it in items],
+                                     columns=["법정동명", "floor", "y", "rent", "dep", "area", "built"])
+                    if len(f):  # 파일마다 숫자로 바꿔 둠 (계약 천만 건을 문자열로 다 쥐고 있으면 메모리가 모자람)
+                        for c in ("floor", "rent", "dep", "area", "built"):
+                            f[c] = pd.to_numeric(f[c].astype(str).str.replace(",", "").str.strip(), errors="coerce")
+                        parts.append(f.assign(시도=sido, 자치구명=gu, 법정동명=f.법정동명.astype("category"), 건물용도=label))
     if spent:
         print(f"호출 한도로 일부 빠짐: {', '.join(RTMS_KIND[k] for k in spent)}", flush=True)
-    d = pd.DataFrame(rows, columns=["시도", "자치구명", "법정동명", "floor", "y", "rent", "dep", "area", "built", "건물용도"])
-    for c in ("floor", "rent", "dep", "area", "built"):
-        d[c] = pd.to_numeric(d[c].astype(str).str.replace(",", "").str.strip(), errors="coerce")
+    d = pd.concat(parts, ignore_index=True)
     d["전월세구분"] = np.where(d.rent > 0, "월세", "전세")
     return d[d.법정동명 != ""]
 
@@ -271,7 +271,8 @@ def rent(st):
     piv = lambda v: st.pivot_table(index=["시도", "시군구", "읍면동"], columns="연도", values=v, fill_value=0)
     s = piv("외도민")
     X = pd.DataFrame({k: np.log1p(t[2025]) - np.log1p(t[2021]) for k, t in (("X", s), ("XN", piv("농어촌")))})
-    d = pd.concat([seoul_rent().assign(시도="서울특별시"), rtms_rent(set(st.loc[st.외도민 > 0, ["시도", "시군구"]].itertuples(index=False, name=None)))], ignore_index=True)
+    cols = ["시도", "자치구명", "법정동명", "floor", "y", "rent", "dep", "area", "built", "건물용도", "전월세구분"]  # 서울 원자료의 문자열 열은 버림
+    d = pd.concat([seoul_rent().assign(시도="서울특별시")[cols], rtms_rent(set(st.loc[st.외도민 > 0, ["시도", "시군구"]].itertuples(index=False, name=None)))], ignore_index=True)
     d = d[d.area.between(10, 200) & (d.dep >= 0) & (d.rent >= 0)].copy()
     d["cm"] = d.rent + d.dep * RENT_RATE / 12
     d = d[d.cm > 0]
@@ -281,12 +282,12 @@ def rent(st):
     age = (d.y - d.built).where(d.built.between(1900, 2026))
     band = lambda v, bins: pd.cut(v, bins).cat.add_categories("미상").fillna("미상")  # 건축년도·층이 빈 계약도 한 구간 (단독다가구는 층이 모두 빔)
     dm = pd.get_dummies(pd.DataFrame({"a": band(age, [-5, 4, 9, 19, 29, 200]), "f": band(d.floor, [-10, 0, 1, 3, 6, 1000])})).astype(np.float32)  # 0/1이라 float32로 충분 (계약 수백만 건의 메모리)
-    d = pd.concat([d, dm], axis=1)
     d["lna"] = np.log(d.area)
+    d = pd.concat([d.drop(columns=["floor", "rent", "dep", "area", "built", "cm"]), dm], axis=1)  # 통제 변수를 만든 뒤 원자료 숫자 열은 버림
     ctrl = ["lna"] + list(dm.columns)  # 겹치는 구간 더미는 hdfe가 뺌
-    d["dong"] = pd.factorize(d.시도 + d.자치구명 + " " + d.법정동명)[0]
-    d["fe1"] = pd.factorize(d.시도 + d.자치구명 + " " + d.법정동명 + d.건물용도)[0]
-    d["fe2"] = pd.factorize(d.시도 + d.자치구명 + d.y.astype(str) + d.건물용도 + d.전월세구분)[0]
+    d["dong"] = d.groupby(["시도", "자치구명", "법정동명"], sort=False).ngroup()  # 문자열을 이어 붙이지 않고 묶음 번호 (계약 천만 건)
+    d["fe1"] = d.groupby(["dong", "건물용도"], sort=False).ngroup()
+    d["fe2"] = d.groupby(["시도", "자치구명", "y", "건물용도", "전월세구분"], sort=False).ngroup()
     d["ep"], d["epN"] = d.X * (d.y >= 2022), d.XN * (d.y >= 2022)
     for c in ("법정동명", "건물용도", "전월세구분"):  # 시도·자치구명은 아래에서 문자열로 이어 붙여 그대로 둠
         d[c] = d[c].astype("category")
@@ -298,6 +299,24 @@ def rent(st):
     LOW = "저층 주거(단독다가구+연립다세대)"
 
     def did(d):
+        # 삼중차분: 같은 동·같은 해 안에서 저층 주거와 아파트를 비교 (동×연도 고정효과가 동네 전체의 수요 변화를 흡수).
+        # 가장 큰 표본이라 저층 표본(low)을 만들기 전에 하고, 쓰는 열만 가져와 제자리에서 열을 더함 (전국은 계약 천만 건이 넘음)
+        both = d.loc[d.건물용도.isin(["단독다가구", "연립다세대", "아파트"]), ["ly", "y", "X", "ep", "dong", "fe1", "fe2", "건물용도"] + ctrl]
+        both = both[both.groupby("dong").건물용도.transform(lambda v: (v == "아파트").any() and (v != "아파트").any())]
+        both["lo"] = (both.건물용도 != "아파트").astype(np.float32)
+        both["fe3"] = pd.factorize(both.dong * 10000 + both.y)[0]  # 동×연도
+        both["ddd"] = both.ep * both.lo
+        for c in ctrl:
+            both[f"c{c}"] = both[c] * both.lo
+        for y in YEARS:
+            if y != 2021:
+                both[f"d{y}"] = both.X * (both.y == y) * both.lo
+        cl = ctrl + [f"c{c}" for c in ctrl]
+        ddd = row(both, hdfe(both, "ly", ["ddd"] + cl, ["fe1", "fe2", "fe3"], "dong"), "ddd")
+        m_d = hdfe(both, "ly", [f"d{y}" for y in YEARS if y != 2021] + cl, ["fe1", "fe2", "fe3"], "dong")
+        ddd_es = {str(y): ([0, 0] if y == 2021 else pc(m_d, f"d{y}")[:2]) for y in YEARS}
+        del both
+
         low = es_cols(d[d.건물용도.isin(["단독다가구", "연립다세대"])])
         specs = {LOW: row(low, fit(low, ["ep"]))}
         for lab, sub in (("단독다가구", d[d.건물용도 == "단독다가구"]), ("연립다세대", d[d.건물용도 == "연립다세대"]),
@@ -352,15 +371,6 @@ def rent(st):
         mm = sm.OLS(gap.gap, gap[["X"]]).fit(cov_type="HC1")
         sel["사전 수준·추세 매칭 이중차분 (외도민 없는 동 3곳씩)"] = pc(mm, "X") + [None, int(len(gap))]
 
-        # 삼중차분: 같은 동·같은 해 안에서 저층 주거와 아파트를 비교 (동×연도 고정효과가 동네 전체의 수요 변화를 흡수)
-        both = d[d.건물용도.isin(["단독다가구", "연립다세대", "아파트"])]
-        both = both[both.groupby("dong").건물용도.transform(lambda v: (v == "아파트").any() and (v != "아파트").any())]
-        both = both.assign(lo=(both.건물용도 != "아파트").astype(np.float32), fe3=pd.factorize(both.dong.astype(str) + "_" + both.y.astype(str))[0])
-        both = both.assign(ddd=both.ep * both.lo, **{f"c{c}": both[c] * both.lo for c in ctrl}, **{f"d{y}": both.X * (both.y == y) * both.lo for y in YEARS if y != 2021})
-        cl = ctrl + [f"c{c}" for c in ctrl]
-        ddd = row(both, hdfe(both, "ly", ["ddd"] + cl, ["fe1", "fe2", "fe3"], "dong"), "ddd")
-        m_d = hdfe(both, "ly", [f"d{y}" for y in YEARS if y != 2021] + cl, ["fe1", "fe2", "fe3"], "dong")
-        ddd_es = {str(y): ([0, 0] if y == 2021 else pc(m_d, f"d{y}")[:2]) for y in YEARS}
         return {"specs": specs, "es": es, "sel": sel, "ddd": ddd, "ddd_es": ddd_es}, low
 
     short = {v: k for k, v in SIDO.items()} | {"전남광주통합특별시": "전남광주"}
@@ -379,6 +389,7 @@ def rent(st):
             top.append([short[sd], g, e, int(r[2021]), int(r[2025]), round(float((post - pre) * 100), 1) if len(x) else None, int(len(x))])
     if len(regions) > 1:
         print("임대료 전국", flush=True)
+        del low  # 그 외 지역의 저층 표본은 더 쓰지 않음
         d = d[d.건물용도 != "오피스텔"]  # 오피스텔은 서울만 받음 (자리를 바꿔 끼워 복사본을 하나 덜 둠)
         regions["전국"] = did(d)[0]
     # 시도별: 저층 주거에 외도민·농어촌민박 증가를 함께 (증가한 동이 10곳 미만인 업종은 빼고)
@@ -388,7 +399,7 @@ def rent(st):
         m = fit(part, xs) if xs else None
         by_sido.append([short[sido], int(len(part)), int(part.dong.nunique()), int(part.loc[part.X > 0, "dong"].nunique()), int(part.loc[part.XN > 0, "dong"].nunique()),
                         pc(m, "ep") if "ep" in xs else None, pc(m, "epN") if "epN" in xs else None])
-    return {"rate": RENT_RATE * 100, "months": list(RTMS_SAMPLE_MONTHS), "regions": regions, "top": top, "by_sido": sorted(by_sido, key=lambda r: -r[1])}
+    return {"rate": RENT_RATE * 100, "regions": regions, "top": top, "by_sido": sorted(by_sido, key=lambda r: -r[1])}
 
 
 def visitors():
@@ -454,7 +465,9 @@ def land():
 def hdfe(df, y, xs, fes, cl):
     """OLS of y on xs after absorbing the fixed effects `fes` (alternating projections); SE clustered by `cl`.
     Controls that the fixed effects and the other columns already span are left out (pivoted QR), which keeps the fit."""
-    z = df[[y] + xs].to_numpy(dtype=float, copy=True)
+    z = np.empty((len(df), 1 + len(xs)), order="F")  # 열 단위로 다루므로 열 우선
+    for j, c in enumerate([y] + xs):  # 열마다 채움 (df[[...]]는 복사본을 하나 더 만듦)
+        z[:, j] = df[c].to_numpy()
     codes = [pd.factorize(df[f])[0] for f in fes]
     sizes = [np.bincount(c) for c in codes]
 
@@ -475,9 +488,13 @@ def hdfe(df, y, xs, fes, cl):
         else:
             print(f"hdfe: {([y] + xs)[j]} 고정효과 제거가 수렴하지 않음", flush=True)
         z[:, j] = tx
-    r, piv = linalg.qr(z[:, 1:], mode="r", pivoting=True)
+    k = len(xs)  # 50만 행씩 QR한 R을 쌓아 다시 QR: 전체를 한 번에 QR한 것과 같은 R을, 계약 천만 건의 복사본 없이
+    R = np.vstack([linalg.qr(z[i:i + 500_000, 1:], mode="r")[0][:k] for i in range(0, len(z), 500_000)])
+    r, piv = linalg.qr(R, mode="r", pivoting=True)
     keep = sorted(piv[:int((np.abs(np.diag(r)) > 1e-8 * abs(r[0, 0])).sum())])
-    return cluster_ols(z[:, 0], z[:, [i + 1 for i in keep]], [xs[i] for i in keep], df[cl], df.index)
+    for j, i in enumerate(keep):  # 남길 열을 앞으로 당겨 복사본 없이 넘김
+        z[:, j + 1] = z[:, i + 1]
+    return cluster_ols(z[:, 0], z[:, 1:len(keep) + 1], [xs[i] for i in keep], df[cl], df.index)
 
 
 def cluster_ols(yv, X, names, groups, index):
