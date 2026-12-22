@@ -22,7 +22,7 @@
   // 자료 파일을 못 받으면(네트워크·서버 오류, 깨진 파일) 상단에 알림. 404는 '아직 만들어지지 않은 자료'라 알리지 않음
   const FILE_LABEL = { meta: '기본 정보', cube: '숙박 집계', close: '숙박 집계', cubeq: '분기 집계', closeq: '분기 집계', minbak: '도시민박', visits: '방문자 연인원',
     arrivals: '외래객 입국', bus: '버스터미널', pts: '시설 목록', tour: '관광지', park_areas: '국립공원 경계', subway: '철도 노선', admin: '행정경계',
-    food: '맛집', survival: '생존 분석', stations: '역세권', festivals: '축제', park_lodging: '국립공원 숙소', kto_index: '관광수요지수', icn: '인천공항', kac: '공항 여객', trrsrt: '법정 관광지' };
+    food: '맛집', survival: '생존 분석', stations: '역세권', festivals: '축제', park_lodging: '국립공원 숙소', kto_index: '관광수요지수', icn: '인천공항', kac: '공항 여객', trrsrt: '법정 관광지', kto_reports_2026: '한국관광공사 보고서 참고값' };
   const loadFail = new Set();
   const failed = u => {
     const k = u.replace(/^data\//, '').split(/[/.]/)[0];
@@ -4067,6 +4067,46 @@
   };
   const c = meta.coords, d = meta.dedupe;
   $('foot').textContent = `숙박업과 관광숙박업에 함께 등록된 시설 ${fmt(d.removed)}건은 관광숙박업으로만 셌습니다. 좌표가 없는 야영장 ${fmt(c.dropped_campgrounds)}곳은 제외했고, 좌표가 없는 그 밖의 시설 ${fmt(c.no_coords)}곳은 통계에는 넣고 지도에서는 뺐습니다. 읍·면·동과 리는 주소의 법정동 기준입니다. 출처: 행정안전부 지방행정인허가 API, 한국관광공사 TourAPI·데이터랩(공공데이터포털), 지형 AWS Terrain Tiles, 행정구역 경계 통계청 SGIS(공공누리 제1유형)·vuski/admdongkor(CC BY 4.0).`;
+  /* ---------- 한국관광공사 한국관광 데이터랩 2026 보고서 참고값(kto_reports_2026.json) ---------- */
+  getJSON('kto_reports_2026.json', null).then(k => {
+    if (!k) return;
+    const k12 = k.trend_trip_12, k13 = k.trend_trip_13;
+    if (k12) {
+      const nf = (v, d = 1) => v == null ? '-' : (+v).toFixed(d);
+      const head = ['시도', '수요 비중(%)', '객실 공급 비중(%)', '상대지수(수요÷공급)', '월별 수요 변동계수'];
+      const rows = k12.rows.map(r => [r.sd, nf(r.demand), nf(r.supply), nf(r.index, 2), nf(r.cv)]);
+      $('k12-table').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + rows.map(r =>
+        `<tr><td style="font-weight:700">${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('') + '</tbody>';
+      csvSet('k12', head, rows);
+      $('k12-note').innerHTML = `출처: 한국관광공사 <a href="${esc(k12.url)}" target="_blank" rel="noopener">${esc(k12.title)}</a>(2026-08-31). ${esc(k12.period)} `
+        + `상대지수는 수요 비중을 객실 공급 비중으로 나눈 값이며 1을 넘으면 수요 비중이 객실 비중보다 크다는 뜻입니다. ${k12.summary.map(esc).join(' ')} `
+        + '세종은 수요 비중이 1% 미만으로 분모가 작아 상대지수가 크게 나타나 해석에 주의해야 합니다. 통신 기반 숙박 수요에는 가족과 친지 방문 같은 비상업적 체류가 포함될 수 있고 월 단위 집계라 주중과 주말 차이, 명절과 연휴의 단기 집중은 충분히 반영하지 못합니다.';
+      $('k12-sec').hidden = false;
+    }
+    if (k13) {
+      const head = ['유형', '방문자 비중(%)', '최근 3년 방문자 증가율(%)', '방문당 결제액(만 원)', '평균 체류(일)', '재방문 비중(%)', '비수도권 소비 비중(%)'];
+      const rows = k13.types.map(t => [t.name, t.share, t.growth, t.spend, t.stay, t.repeat, t.noncap]);
+      $('k13-table').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + rows.map(r =>
+        `<tr><td style="font-weight:700">${esc(r[0])}</td>` + r.slice(1).map(v => `<td>${fmt(v)}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      csvSet('k13', head, rows);
+      const lh = ['방문회차', '전체 럭셔리관광객 방문당 숙박 소비(만 원)', '일본 럭셔리관광객 방문당 숙박 소비(만 원)'];
+      const lr = k13.luxury_lodging.map(x => [x.visit, x.all, x.japan]);
+      $('k13-lux').innerHTML = `<thead><tr>${lh.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + lr.map(r =>
+        `<tr><td style="font-weight:700">${esc(r[0])}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('') + '</tbody>';
+      csvSet('k13-lux', lh, lr);
+      $('k13-note').innerHTML = `출처: 한국관광공사 <a href="${esc(k13.url)}" target="_blank" rel="noopener">${esc(k13.title)}</a>(2026-11-30). ${esc(k13.period)} `
+        + k13.notes.map(esc).join(' ') + ' 유형 정의: ' + k13.types.map(t => `${esc(t.name)}(${esc(t.basis)})`).join(', ') + '.';
+      $('k13-sec').hidden = false;
+    }
+    if (k.reports && k.reports.length) {
+      const head = ['발간일', '보고서(제목을 누르면 원문)', '링크', '핵심 내용'];
+      const rows = k.reports.map(r => [r.date, r.title, r.url, r.point]);
+      $('kto-ref').innerHTML = `<thead><tr>${['발간일', '보고서(제목을 누르면 원문)', '핵심 내용'].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + k.reports.map(r =>
+        `<tr><td style="white-space:nowrap">${esc(r.date)}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></td><td>${esc(r.point)}</td></tr>`).join('') + '</tbody>';
+      csvSet('kto-ref', head, rows);
+      $('kto-ref-note').textContent = `한국관광 데이터랩 게시물 기준이며, 이 목록은 2026년에 보낸 데이터랩 뉴스레터 ${k.updated} 기준으로 정리했습니다. ${k.about}`;
+    }
+  });
   renderArrivals();
   update(false);
   await restore();

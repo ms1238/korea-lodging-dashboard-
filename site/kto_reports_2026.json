@@ -1,0 +1,84 @@
+{
+  "updated": "2026-12-22",
+  "about": "한국관광공사 한국관광 데이터랩이 2026년에 공개한 보고서 가운데 숙박 수요와 공급을 해석하는 데 참고할 만한 공표값입니다. 원문 게시물 제목과 링크를 함께 둡니다.",
+  "trend_trip_12": {
+    "title": "[트렌드 트립 #12] 여행객은 '1박의 이유'를 예약한다 : 요즘 숙박 여행 트렌드",
+    "published": "2026-08-31",
+    "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311191&pageIndex=1&tgtTypeCd=&searchKey=&searchKey1=&searchKey2=&searchKey3=&tabFlag=N&subFlag=N&cateCont=tlt03",
+    "period": "수요 비중은 한국관광 데이터랩 이동통신 숙박 박수별 순방문자수(2025.6~2026.5), 객실 공급 비중은 행정안전부 지방행정 인허가 정보의 숙박업과 관광숙박업 인허가 숙박시설 현황(2026.7) 기준입니다.",
+    "rows": [
+      {"sd": "전국", "demand": 100.0, "supply": 100.0, "index": 1.00, "cv": 11.5},
+      {"sd": "서울", "demand": 17.1, "supply": 12.6, "index": 1.36, "cv": 7.6},
+      {"sd": "경기", "demand": 18.7, "supply": 14.8, "index": 1.27, "cv": 9.3},
+      {"sd": "강원", "demand": 6.3, "supply": 10.9, "index": 0.58, "cv": 25.9},
+      {"sd": "부산", "demand": 6.4, "supply": 7.6, "index": 0.84, "cv": 11.9},
+      {"sd": "경북", "demand": 6.1, "supply": 6.5, "index": 0.94, "cv": 19.2},
+      {"sd": "인천", "demand": 6.0, "supply": 5.5, "index": 1.09, "cv": 8.5},
+      {"sd": "경남", "demand": 5.9, "supply": 7.4, "index": 0.80, "cv": 17.7},
+      {"sd": "충남", "demand": 5.5, "supply": 5.8, "index": 0.95, "cv": 14.2},
+      {"sd": "전남", "demand": 4.9, "supply": 5.9, "index": 0.83, "cv": 21.7},
+      {"sd": "제주", "demand": 4.8, "supply": 7.1, "index": 0.67, "cv": 10.6},
+      {"sd": "전북", "demand": 3.7, "supply": 4.0, "index": 0.94, "cv": 19.4},
+      {"sd": "충북", "demand": 3.7, "supply": 3.5, "index": 1.06, "cv": 14.1},
+      {"sd": "대구", "demand": 3.4, "supply": 2.3, "index": 1.50, "cv": 14.6},
+      {"sd": "대전", "demand": 2.6, "supply": 2.1, "index": 1.26, "cv": 12.0},
+      {"sd": "광주", "demand": 2.3, "supply": 2.0, "index": 1.14, "cv": 14.2},
+      {"sd": "울산", "demand": 1.8, "supply": 1.9, "index": 0.95, "cv": 12.7},
+      {"sd": "세종", "demand": 0.7, "supply": 0.2, "index": 3.21, "cv": 12.3, "note": "수요 비중 1% 미만으로 분모가 작아 상대지수가 크게 나타남"}
+    ],
+    "summary": [
+      "최근 3개년 총 숙박 박수는 5.1% 늘었고 내국인 +1.9%, 외국인 +29.0%였다. 최근 1년 기준 내국인 85.4%, 외국인 14.6%다.",
+      "외국인 숙박 비중은 인천 27.3%, 서울 26.3%, 제주 25.9%, 부산 20.7%로 전국 평균보다 높다.",
+      "K-POP 공연 주간 숙박 예약은 비공연 주간보다 16.4% 많았고 최대 +619.2%(외국인)였다. 프로야구 경기일은 +14.5%, 비수도권 +20.5%로 수도권(+4.9%)의 4.2배였다.",
+      "상대지수는 수요 비중 ÷ 객실 공급 비중이며, 객실 가동률과 객실당 수용 인원을 반영하지 않아 실질적인 객실 부족이나 여유를 뜻하지 않습니다.",
+      "월별 숙박 수요 변동계수는 월별 숙박 수요 표준편차 ÷ 평균 × 100입니다. 값이 클수록 월별 편중이 큽니다."
+    ]
+  },
+  "trend_trip_13": {
+    "title": "[트렌드 트립 #13] 같은 한국, 다른 여행 : 관광객 유형별 소비여정과 재방문 변화",
+    "published": "2026-11-30",
+    "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311616&pageIndex=1&tgtTypeCd=&searchKey=&searchKey1=&searchKey2=&searchKey3=&tabFlag=N&subFlag=N&cateCont=tlt03",
+    "period": "2022년 7월~2026년 6월 방한외국인 카드 결제 원천데이터. 증감률은 최근 3년(2023.7~2024.6 대비 2025.7~2026.6) 기준.",
+    "types": [
+      {"name": "한류관광객", "share": 0.5, "growth": 69.8, "spend": 100.3, "stay": 8.8, "repeat": 57.8, "noncap": 5.7, "basis": "주요 K-pop 공연일에 공연장 소재 행정동에서 소비"},
+      {"name": "의료관광객", "share": 7.1, "growth": 107.1, "spend": 271.4, "stay": 7.6, "repeat": 53.3, "noncap": 8.9, "basis": "의료 업종(약국 제외)에서 소비"},
+      {"name": "럭셔리관광객", "share": 0.9, "growth": 66.6, "spend": 1470.9, "stay": 11.2, "repeat": 52.0, "noncap": 9.5, "basis": "항공료 제외 5천 달러 이상 소비 + 5성급 호텔·식사 상위 5%·쇼핑 상위 5% 중 하나"},
+      {"name": "일반 방한관광객", "share": 91.9, "growth": 65.1, "spend": 49.4, "stay": 4.1, "repeat": 38.2, "noncap": 21.4, "basis": "위 세 유형에 해당하지 않음"}
+    ],
+    "luxury_lodging": [
+      {"visit": "1회", "all": 199, "japan": 504},
+      {"visit": "2~4회", "all": 267, "japan": 728},
+      {"visit": "5~9회", "all": 390, "japan": 1075},
+      {"visit": "10회 이상", "all": 565, "japan": 1540}
+    ],
+    "notes": [
+      "방문자 비중은 유형이 중복될 수 있어 합계가 100%가 아닙니다.",
+      "방문당 결제액은 국내 현장 카드소비 기준으로 온라인 선결제와 카드 외 소비는 빠져 있습니다.",
+      "럭셔리관광객은 방한객의 0.9%지만 결제액의 17.7%를 차지하고, 쇼핑과 숙박이 결제액의 57.1%입니다. 평균 체류는 첫 방문 9.4일에서 10회 이상 14.8일로 길어집니다.",
+      "일본 럭셔리관광객의 체류는 4~5일로 큰 차이가 없지만 방문당 숙박 소비는 1회 504만 원에서 10회 이상 1,540만 원으로 늘어납니다."
+    ]
+  },
+  "reports": [
+    {"date": "2026-05-20", "title": "[창간호] 「요즘, 한국관광」 Vol.1 (크루즈 관광시장)", "point": "1분기 방한 474만 명(+22.6%), 지방공항 입국 +48.8%. 방한 외국인 소비 중 숙박 20.4%, 콘도 소비 +76.5%, 내국인 기타숙박 소비 +32.0%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310718"},
+    {"date": "2026-08-28", "title": "「요즘, 한국관광」 Vol.2 (지방공항 연계 지역관광)", "point": "2026년 상반기 항공 입국자 중 지방공항 비중 20.7%로 역대 최대. 지방공항 입국 +42.1%, 비수도권 소비 +56.9%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311166"},
+    {"date": "2026-11-27", "title": "「요즘, 한국관광」 Vol.3 (K-의료관광)", "point": "1~10월 방한 1,927만 명(+21.8%), 지방공항 입국 363.9만 명(+37.0%), 외국인 관광소비 18조 259억 원(+47.2%), 비수도권 소비 +56.3%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311600"},
+    {"date": "2026-08-31", "title": "[트렌드 트립 #12] 여행객은 '1박의 이유'를 예약한다", "point": "총 숙박 수요의 85.4%는 내국인. 최근 3년 외국인 숙박 +29.0%, 내국인 +1.9%. 시도별 수요와 객실 공급 비교 표 수록.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311191"},
+    {"date": "2026-11-30", "title": "[트렌드 트립 #13] 같은 한국, 다른 여행", "point": "럭셔리관광객 0.9%가 결제액 17.7%. 방문당 숙박 소비 199만 원(1회)에서 565만 원(10회 이상)으로 증가.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311616"},
+    {"date": "2026-11-26", "title": "2027 관광 트렌드 전망 및 분석 (2027 관광 트렌드)", "point": "키워드 FRAMING(내가 만들어가는 여행의 프레임)과 7개 세부 키워드. AI 여행계획 42.8%, 휴식과 회복 64.0%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311590"},
+    {"date": "2026-12-03", "title": "데이터앤투어리즘 Vol.49: K-의료관광 소셜 트렌드 분석", "point": "한국 여행 담론 100건 중 약 8건(7.65%)에서 의료관광 언급. 2026년 1~9월 비중 7.77%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311656"},
+    {"date": "2026-07-16", "title": "데이터앤투어리즘 Vol.46: 로컬의 감각이 머무는 소도시", "point": "외국인 소도시 방문객 2023년 466만 명에서 2026년 907만 명. 지방소도시 평균 숙박일수 2.60일.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310973"},
+    {"date": "2026-07-10", "title": "데이터앤투어리즘 Vol.45: 내국인 세대별 여행 특성", "point": "10대부터 70대까지 세대별 여행 유형과 정보탐색 채널, 대표 관광지, 소비 업종 분석.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310962"},
+    {"date": "2026-07-09", "title": "관광데이터분석 Vol.9: 한국 여행 비용이 20% 이상 오른다면", "point": "26개국 잠재 관광객의 42.8%는 계획 축소형, 35.8%는 계획 유지. 10명 중 약 8명이 여행을 유지하거나 조정.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1127&bcIdx=310957"},
+    {"date": "2026-05-26", "title": "관광데이터분석 Vol.8: 주요 방한국별 잠재 성장 테마 및 육성 타겟 분석", "point": "중국 의료관광과 N차 방문, 일본 음식관광, 대만 쇼핑관광, 미국 환승관광, 홍콩 한류관광.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1127&bcIdx=310747"},
+    {"date": "2026-04-21", "title": "2025년 잠재 방한여행객 조사", "point": "26개국 3.2만 명 대상. 세부 지역별 표본 설계를 새로 적용. 종합 분석편과 거주국별 분석편으로 분권.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1127&bcIdx=310609"},
+    {"date": "2026-04-06", "title": "2024 국제회의 현황조사 / 2024 인센티브여행 현황조사", "point": "국가승인통계. 2024년 대한민국 국제회의 개최 건수 세계 6위, 서울 아시아 1위와 세계 3위(UIA).", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310561"},
+    {"date": "2026-03-12", "title": "지속가능한 관광지 혼잡도 운영 관리 매뉴얼", "point": "기획과 설계, 운영과 대응, 평가와 환류 3단계 혼잡도 운영관리체계.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310400"},
+    {"date": "2026-03-23", "title": "2025 크루즈 기항지 수용태세 모니터링·컨설팅 및 외래 크루즈 관광객 실태조사", "point": "방한 크루즈 기항의 96.2%가 당일 입출항. 1박 이상은 인천 29건, 서귀포 7건, 부산 7건, 제주 2건.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310463"},
+    {"date": "2026-03-23", "title": "전통시장(K-관광마켓 10선) 관광 활성화를 위한 전략수립 연구", "point": "지역 전통시장 관광현황과 트렌드, K-관광마켓 10선 공모사업계획 수립.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=310464"},
+    {"date": "2026-08-28", "title": "[미국] 경험형 숙박시장 부상과 지역관광 활성화 전략 (뉴욕지사)", "point": "국립공원 인근 숙소 검색량 35% 증가. 숙소와 지역체험을 함께 고르는 경험형 숙박 확대.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1602&cbIdx2=1132&bcIdx=311175"},
+    {"date": "2026-08-28", "title": "(일본) 오시카츠(推し活)와 관광 활성화 사례 조사 (도쿄지사)", "point": "일본 생산가능인구의 약 4분의 1이 오시카츠. 성지순례 경험 약 50%, 원정 경험 약 60%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1602&cbIdx2=1132&bcIdx=311161"},
+    {"date": "2026-09-30", "title": "중국 슬로우 트립 확산 동향 및 방한관광 활성화 시사점 (베이징지사)", "point": "체험형 슬로우 트립 선호 55.3% vs 특전사식 여행 24.2%. 2026년 여름 15박 이상 장기 숙박 예약 +60.7%.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1602&cbIdx2=1132&bcIdx=311338"},
+    {"date": "2026-09-29", "title": "일본 '짐 없는 관광' 수하물 이동 혁신 방안 (도쿄지사)", "point": "외래객 64.6%가 공항과 숙소 간 짐 배송 서비스를 이용하고 싶어 함. 교토 관광 가능 시간 약 1시간 40분 증가.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1602&cbIdx2=1132&bcIdx=311324"},
+    {"date": "2026-12-10", "title": "2026 관광 분야 데이터 활용 우수사례집", "point": "2026 한국관광 데이터랩 활용 경진대회 수상작과 관광기업 데이터와 AI 활용 지원사업 우수사례.", "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1129&bcIdx=311680"}
+  ]
+}

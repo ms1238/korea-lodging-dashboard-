@@ -240,6 +240,13 @@
       <p class="note">객실이 모자란지는 숙소 수가 아니라 객실 이용률과 요금에서 드러납니다. 이용률이 높고 요금이 함께 오르면 공급이 수요를 못 따라간다는 신호이고, 이용률이 낮으면 방문자가 많아도 객실은 남는 곳입니다. 자료는 한국호텔업협회 「호텔업 운영현황」(2021~2024년)으로, 조사에 응답한 호텔업(관광호텔·호스텔·가족호텔 등)만 들어 있고 모텔·여관(일반숙박업), 생활숙박시설, 민박, 펜션은 없습니다. 연간 값이라 성수기 매진은 보이지 않습니다. 객실 이용률 = 판매 객실 ÷ 판매 가능 객실, 평균 요금 = 객실 매출 ÷ 판매 객실, 객실당 수입 = 객실 매출 ÷ 판매 가능 객실. 응답 호텔이 3곳 미만인 칸은 지역 통계가 아니라 개별 업체 값이어서 흐리게 * 표시했습니다. 응답률은 그해 12월 31일 등록 호텔업 객실 대비 응답 객실입니다. 해마다 응답 호텔이 달라 연도 간 차이에는 표본 변화가 섞여 있습니다. 2023년 서울 전체의 요금·객실당 수입은 원자료가 0이어서 객실 매출로 다시 계산했습니다. 시군구 이름은 원자료 표기 그대로입니다. <a href="hotel_ops.csv">전체 자료(CSV)</a></p></div>
   </section>
 
+  <section data-tab="balance" id="k12-sec" hidden>
+    <div class="sechead"><h2>한국관광공사 「트렌드 트립 12호」: 시도별 숙박 수요와 객실 공급 (2026.8)</h2><p class="sub">한국관광공사가 공표한 시도별 수요와 객실 공급 비중을 그대로 옮긴 참고 표입니다. 이 대시보드의 인허가 집계와 기준 시점이 달라 숫자가 같지는 않습니다.</p></div>
+    <div class="card"><button class="btn csv" data-csv="k12" data-name="트렌드트립12_시도별_수요공급">CSV</button><h3 style="margin-bottom:10px">시도별 수요 비중, 객실 공급 비중, 상대지수, 월별 변동계수</h3>
+      <div class="tablewrap" style="max-height:560px;overflow:auto"><table id="k12-table"></table></div>
+      <p class="note" id="k12-note"></p></div>
+  </section>
+
   <section data-tab="trend" id="recent-sec">
     <div class="sechead"><h2>최근 인허가·폐업</h2><p class="sub" id="recent-sub"></p></div>
     <div class="card"><button class="btn csv" data-csv="recent-table" data-name="최근_인허가_폐업">CSV</button>
@@ -485,6 +492,14 @@
       <p class="note">출처: 한국공항공사 공항별 여객실적(공공데이터포털, 연 단위). 성인·유아, 정기·부정기를 합친 도착+출발 여객입니다. 지도에서 공항을 누르면 같은 값이 나옵니다.</p></div>
   </section>
 
+  <section data-tab="demand" id="k13-sec" hidden>
+    <div class="sechead"><h2>방한 외국인 유형별 소비와 숙박 (트렌드 트립 13호, 2026.11)</h2><p class="sub">한국관광공사가 방한외국인 카드 결제 데이터로 나눈 네 유형의 소비 특성입니다. 숙박 대시보드의 외국인 수요 해석을 돕는 참고값입니다.</p></div>
+    <div class="card"><button class="btn csv" data-csv="k13" data-name="트렌드트립13_유형별_소비">CSV</button><h3 style="margin-bottom:10px">유형별 방문자, 결제액, 체류, 재방문, 비수도권 비중</h3>
+      <div class="tablewrap"><table id="k13-table"></table></div>
+      <h4 style="margin:14px 0 6px">럭셔리관광객 방문회차별 방문당 숙박 소비 (만 원)</h4><div class="tablewrap"><table id="k13-lux"></table></div>
+      <p class="note" id="k13-note"></p></div>
+  </section>
+
   <section data-tab="trend">
     <div class="sechead"><h2>뜨는 지역 · 지는 지역</h2><p class="sub" id="tr-sub"></p></div>
     <div class="kpis" id="tr-kpis"></div>
@@ -573,6 +588,10 @@
       <button class="btn more" id="regen-more" type="button" hidden></button>
       <p class="note">영업 중인 여관업·여인숙업만(업종 선택과 무관). 점수(0~100) = 업력 35점(인허가 20년 0점 → 50년 이상 만점) + 입지 30점(VWorld 용도지역: 상업지역 만점, 준주거·준공업 절반, 그 밖이나 미확인 0점) + 관광 소비 수요 20점(시군구 외지인 소비액 지수 최근 12개월 평균의 전국 시군구 백분위, 데이터랩 카드 결제 기반) + 규모 15점(객실 40실 이상 만점, * = 객실 수가 비어 업종 중앙값으로 추정). 가중치는 이 대시보드가 정한 값이며, 리모델링·용도 전환 대상 검토의 출발점일 뿐 사업성이나 건물 상태를 판정하지 않습니다. 업력은 인허가 기준이라 건물 연식과 다르고, 용도지역·공시지가는 VWorld를 PC에서 받아 둔 값이라 최신이 아닐 수 있습니다. 행을 누르면 지도에서 위치를 보여 줍니다.</p></div>
     <details class="card"><summary><h3>정책 검토 신호의 조건</h3></summary><div class="tablewrap" style="margin-top:10px"><table id="pol-rules"></table></div></details>
+    <div class="card" id="kto-ref-card"><button class="btn csv" data-csv="kto-ref" data-name="한국관광공사_데이터랩_2026_보고서_목록">CSV</button><h3 style="margin-bottom:4px">한국관광공사 데이터랩 2026 보고서 참고 목록</h3>
+      <p class="sub" style="margin-bottom:10px">한국관광 데이터랩이 2026년에 공개한 보고서 가운데 숙박 수요와 공급을 해석하는 데 참고할 만한 것들입니다. 제목을 누르면 원문 게시물로 갑니다.</p>
+      <div class="tablewrap" style="max-height:460px;overflow:auto"><table id="kto-ref"></table></div>
+      <p class="note" id="kto-ref-note"></p></div>
   </section>
 
   <section data-tab="method" id="method-sec">
