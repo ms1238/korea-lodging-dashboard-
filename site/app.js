@@ -488,7 +488,8 @@
       const pop = (ll, html) => new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(ll).setHTML(html).addTo(map);
       map.on('click', 'airports', e => { if (radiusOn) return;
         const p = e.features[0].properties, nm = p['name:ko'] || p.name, k = kacOf(nm), n = k ? kac.years.length - 1 : 0;
-        pop(e.lngLat, `<b>${esc(nm)}</b>${p.iata ? ` (${esc(p.iata)})` : ''}<br>${k ? `${kac.years[n]}년 여객 ${fmt(k.dom[n] + k.intl[n])}명 (국내선 ${fmt(k.dom[n])} · 국제선 ${fmt(k.intl[n])})<br>` : ''}<small>출처: OpenStreetMap${k ? ', 한국공항공사' : ''}</small>`);
+        pop(e.lngLat, `<b>${esc(nm)}</b>${p.iata ? ` (${esc(p.iata)})` : ''}<br>${k ? (k.dom[n] == null || k.intl[n] == null ? `${kac.years[n]}년 여객: 원자료에 ${k.dom[n] == null ? '국내선' : '국제선'} 값이 빠져 있음<br>`
+          : `${kac.years[n]}년 여객 ${fmt(k.dom[n] + k.intl[n])}명 (국내선 ${fmt(k.dom[n])} · 국제선 ${fmt(k.intl[n])})<br>`) : ''}<small>출처: OpenStreetMap${k ? ', 한국공항공사' : ''}</small>`);
       });
       for (const l of ['subway', 'ktx']) map.on('click', l, e => { if (radiusOn) return; const p = e.features[0].properties; pop(e.lngLat, `<b>${esc(p.n)}</b><br><small>출처: OpenStreetMap</small>`); });
       map.on('click', 'park-fill', e => { if (radiusOn) return;
@@ -1850,6 +1851,9 @@
      카드 틀은 index.html의 [data-agecard] 자리에 만들어 넣음 ---------- */
   const AGE_BANDS = [[0, 10, '10년 미만', '#a1d99b'], [10, 20, '10~19년', '#fdd49e'], [20, 30, '20~29년', '#fc8d59'], [30, 1e9, '30년 이상', '#d7301f']];
   const ageCards = {};  // 카드 id → { km: 고른 반경(또는 지역 카드의 보기), tok, redo: 버튼을 눌렀을 때 다시 그리기 }
+  // 안 보이는 탭의 반경 카드·축제 진단은 시도별 숙소 점·관광지 자료(수 MB)를 받으므로 그 탭을 열 때 그림(setTab이 실행)
+  const deferred = new Map();
+  const deferIfHidden = (id, fn) => { if (!$(id).closest('.tab-off')) { deferred.delete(id); return false; } deferred.set(id, fn); return true; };
   document.querySelectorAll('[data-agecard]').forEach(el => {
     const p = el.dataset.agecard, reg = el.dataset.kind === 'region';
     el.innerHTML = `<button class="btn csv" data-csv="${p}-age" data-name="${esc(el.dataset.name)}">CSV</button><h3 style="margin-bottom:10px" id="${p}-age-title">업종별 객실과 노후도</h3>
@@ -1909,6 +1913,7 @@
     const c = ageCards[p];
     if (!pt) { ageClear(p); return; }
     c.redo = () => renderAge(p, pt, name, R);
+    if (deferIfHidden(`${p}-age`, c.redo)) { c.tok++; return; }
     if (c.km == null || !R.includes(+c.km)) c.km = R.includes(3) ? 3 : R.at(-1);
     const km = +c.km;
     $(`${p}-age-r`).innerHTML = R.map(r => `<button data-km="${r}" aria-pressed="${r === km}">반경 ${kmLabel(r)}</button>`).join('');
@@ -2337,6 +2342,7 @@
   async function renderFestDiag(f) {
     const box = $('fdiag-body'), tok = ++diagTok;
     if (!f) { box.innerHTML = ''; csvSet('fdiag', [], []); return; }
+    if (deferIfHidden('fdiag-body', () => renderFestDiag(f))) { ++diagTok; return; }
     const rk = festRiskAll().get(FEST.f.indexOf(f)), RR = FEST.rr || [], k10 = RR.indexOf(10);
     // 노후: 시군구 객실 가운데 인허가 20년 이상 숙소의 몫(전국 시군구 백분위, 객실 100실 이상)
     diagOld ||= S.flatMap(sd => (sd.rage || []).filter(r => r && r[0] >= 100).map(r => r[1] / r[0]));
@@ -3015,14 +3021,17 @@
   function renderKac() {
     $('kac-sec').hidden = !kac || !kac.airports.length;
     if (!kac || !kac.airports.length) return;
-    const Y = kac.years, n = Y.length, tot = a => a.dom[n - 1] + a.intl[n - 1], prev = a => n > 1 ? a.dom[n - 2] + a.intl[n - 2] : 0;
-    const man = v => v >= 1e4 ? fmt(Math.round(v / 1e4)) + '만' : fmt(v), yoy = (a, b) => b ? (a >= b ? '+' : '') + ((a / b - 1) * 100).toFixed(1) + '%' : '-';
-    const all = kac.airports.reduce((p, a) => p + tot(a), 0);
+    // 공개 표마다 담긴 기간이 달라(연중 공개분은 그해 일부) 연도끼리 비교하지 않고 최신 해만 보여줌. null = 원자료 누락
+    const Y = kac.years, n = Y.length, src = kac.src || [], tot = a => a.dom[n - 1] == null || a.intl[n - 1] == null ? null : a.dom[n - 1] + a.intl[n - 1];
+    const man = v => v >= 1e4 ? fmt(Math.round(v / 1e4)) + '만' : fmt(v);
+    const ok = kac.airports.filter(a => tot(a)), gap = kac.airports.filter(a => tot(a) == null).map(a => `${a.name} ${a.dom[n - 1] == null ? '국내선' : '국제선'}`);
+    const all = ok.reduce((p, a) => p + tot(a), 0);
     $('kac-title').textContent = `공항별 여객 · ${Y[n - 1]}년 (도착+출발)`;
-    $('kac-list').innerHTML = rowsHTML(kac.airports.filter(a => tot(a)).map(a => ({ name: a.name, value: tot(a), label: man(tot(a)),
-      extra: `국내 ${man(a.dom[n - 1])} · 국제 ${man(a.intl[n - 1])} · ${n > 1 ? `${Y[n - 2]}년 대비 ${yoy(tot(a), prev(a))}` : ''}` })), {});
-    $('kac-sub').textContent = `${Y[n - 1]}년 전국 공항 여객 ${man(all)}명. 지방공항 수요는 그 지역 숙소 수요와 함께 보세요.`;
-    csvSet('kac-list', ['공항', ...Y.flatMap(y => [`${y} 국내선`, `${y} 국제선`])], kac.airports.map(a => [a.name, ...Y.flatMap((_, i) => [a.dom[i], a.intl[i]])]));
+    $('kac-list').innerHTML = rowsHTML(ok.map(a => ({ name: a.name, value: tot(a), label: man(tot(a)), extra: `국내 ${man(a.dom[n - 1])} · 국제 ${man(a.intl[n - 1])}` })), {});
+    $('kac-sub').textContent = `${Y[n - 1]}년 공항 여객 ${man(all)}명${src[n - 1] ? ` (${src[n - 1]} 공개분)` : ''}.`
+      + (gap.length ? ` 원자료에 ${Y[n - 1]}년 값이 빠진 공항(${gap.join(', ')})은 목록과 합계에서 뺐습니다.` : '') + ' 지방공항 수요는 그 지역 숙소 수요와 함께 보세요.';
+    csvSet('kac-list', ['공항', ...Y.flatMap((y, i) => [`${y} 국내선`, `${y} 국제선`].map(h => src[i] ? `${h} (${src[i]} 공개분)` : h))],
+      kac.airports.map(a => [a.name, ...Y.flatMap((_, i) => [a.dom[i] ?? '', a.intl[i] ?? ''])]));
   }
   const kacOf = name => kac && name ? kac.airports.find(a => name.startsWith(a.name)) : null;
   getJSON('data/kac.json', null).then(d => { kac = d; renderKac(); });
@@ -3965,13 +3974,32 @@
     ['res', [['tourist', '관광지·단지'], ['park', '국립공원'], ['festival', '축제'], ['food', '미식']]],
     ['policy', [['policy', '규제·지정과 검토 신호'], ['effect', '사업 전후 비교'], ['minbak', '도시민박'], ['landfx', '민박과 지가']]], ['method', [['method', '데이터·방법']]]];
   const TABS = GROUPS.flatMap(g => g[1].map(x => x[0])), groupOf = t => GROUPS.find(g => g[1].some(x => x[0] === t));
+  // 섹션이 4개 이상인 탭(방문자·수요, 현황, 동향, 수요 대비 숙소)은 첫 섹션만 펼치고 나머지는 제목·설명만 보임(secfold). 제목 줄을 누르면 펼침/접힘
+  function setFold(s, on) {
+    s.classList.toggle('secfold', on);
+    const b = s.querySelector('.foldbtn'); b.setAttribute('aria-expanded', String(!on)); b.textContent = on ? '펼치기 ▾' : '접기 ▴';
+  }
+  for (const t of TABS) {
+    const ss = [...document.querySelectorAll(`section[data-tab="${t}"]`)].filter(s => s.querySelector(':scope > .sechead > h2'));
+    if (ss.length < 4) continue;
+    ss.forEach((s, i) => {
+      const h = s.querySelector(':scope > .sechead > h2'), row = document.createElement('div');
+      row.className = 'foldrow'; h.before(row); row.append(h);
+      row.insertAdjacentHTML('beforeend', '<button type="button" class="btn foldbtn"></button>');
+      s.classList.add('secfoldable'); setFold(s, i > 0);
+    });
+  }
+  document.addEventListener('click', e => { const r = e.target.closest('.secfoldable .foldrow'); if (r) { const s = r.closest('section'); setFold(s, !s.classList.contains('secfold')); } });
   const lastSub = {};
   let tab = TABS.includes(initHash.get('tab')) ? initHash.get('tab') : 'summary';
+  // 자료가 들어오기 전에 다른 탭을 가려 둠: 주소의 지역을 복원하느라 setTab이 늦어져도 다른 탭의 무거운 그림은 미뤄짐
+  document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tab-off', el.dataset.tab !== tab));
   function setTab(t) {
     tab = t;
     const g = groupOf(t);
     lastSub[g[0]] = t;
     document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tab-off', el.dataset.tab !== t));
+    for (const [id, fn] of [...deferred]) if (!$(id).closest('.tab-off')) { deferred.delete(id); fn(); }
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === g[0])));
     const sel = $('tabs').querySelector(`[data-g="${g[0]}"]`), bar = $('tabs');  // 좁은 화면에서 고른 묶음이 가려져 있으면 보이게
     if (sel.offsetLeft < bar.scrollLeft || sel.offsetLeft + sel.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = sel.offsetLeft - 24;

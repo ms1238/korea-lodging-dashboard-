@@ -1212,25 +1212,46 @@ def add_korail(out, lines, sidos):
     return kym
 
 
+KAC_IATA = {"CJJ": "청주", "CJU": "제주", "GMP": "김포", "HIN": "사천", "KUV": "군산", "KWJ": "광주", "MWX": "무안", "PUS": "김해",
+            "RSU": "여수", "TAE": "대구", "USN": "울산", "WJU": "원주", "YNY": "양양", "KPO": "포항경주"}
+
+
+def kac_name(s):
+    """One name per airport across the tables: 'CJU' (2015), '제주 JEJU' (2019~2023), '제주_JEJU', '김포 _GIMPO' (2024~)."""
+    s = s.strip()
+    ko = re.sub(r"\s", "", re.match(r"[가-힣\s]*", s).group())
+    return {"포항": "포항경주"}.get(ko, ko) or KAC_IATA.get(s, s)
+
+
 def write_kac():
     """한국공항공사 공항별 여객 per year (one odcloud table per publication; the newest table wins for a year).
-    Passengers = adults + infants, arriving + departing, scheduled + unscheduled."""
+    Passengers = adults + infants, arriving + departing, scheduled + unscheduled.
+    The tables cover different stretches of their year (a September table holds about eight months), so years are not
+    comparable with each other; src names the table each year came from. A route that a newer table of the same year
+    puts below an older one (the counts only grow within a year) is a gap in the source and becomes null."""
     path = os.path.join(RAW, "kac_years.json")
     if not os.path.exists(path):
         return
-    per = {}
+    per, src, seen = {}, {}, {}
     for t in sorted(json.load(open(path, encoding="utf-8")), key=lambda t: (re.findall(r"\d{8}", t["title"]) or ["0"])[0]):
         by = defaultdict(lambda: [0, 0])
         for r in t["rows"]:
             n = sum(int(r.get(k) or 0) for k in ("여객성인도착", "여객성인출발", "여객유아도착", "여객유아출발"))
-            by[(int(r["연도"]), r["공항"])][1 if r["노선"] == "국제선" else 0] += n
+            by[(int(r["연도"]), kac_name(r["공항"]))][1 if r["노선"] in ("국제선", "국제", "I") else 0] += n
         for (y, a), v in by.items():
-            per.setdefault(y, {})[a] = v
+            old = seen.get((y, a), [0, 0])
+            per.setdefault(y, {})[a] = [None if x < o else x for x, o in zip(v, old)]
+            seen[(y, a)] = [max(x, o) for x, o in zip(v, old)]
+            d = (re.findall(r"\d{8}", t["title"]) or [""])[0]
+            src[y] = f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else t["title"]
     years = sorted(per)[-6:]
-    names = sorted({a for y in years for a in per[y]}, key=lambda a: -sum(per[years[-1]].get(a, [0, 0])))
-    out = {"years": years, "airports": [{"name": a.split("_")[0], "dom": [per[y].get(a, [0, 0])[0] for y in years],
-                                         "intl": [per[y].get(a, [0, 0])[1] for y in years]} for a in names]}
-    print(f"kac: years {years}, {len(names)} airports", flush=True)
+    last = per[years[-1]]
+    names = sorted({a for y in years for a in per[y]}, key=lambda a: -sum(x or 0 for x in last.get(a, [0, 0])))
+    out = {"years": years, "src": [src[y] for y in years],
+           "airports": [{"name": a, "dom": [per[y].get(a, [0, 0])[0] for y in years],
+                         "intl": [per[y].get(a, [0, 0])[1] for y in years]} for a in names]}
+    gaps = [f"{y} {a} {'국제선' if i else '국내선'}" for y in years for a, v in per[y].items() for i, x in enumerate(v) if x is None]
+    print(f"kac: years {years}, {len(names)} airports, tables {out['src']}, gaps {gaps}", flush=True)
     with open(os.path.join(OUT, "kac.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
