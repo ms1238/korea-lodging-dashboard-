@@ -1,0 +1,725 @@
+key,ym,name,days,night,food,nature,cult,r10,lowroom
+8:6,202611,2026 영호남 전통시장 박람회,3,0.0,False,False,True,54916,False
+1:7,202611,김포 해병대 문화축제 in 대명항,1,0.0,False,False,False,3062,True
+1:14,202611,안산사이언스밸리(ASV) 과학축제,2,0.0,False,False,False,7205,True
+7:9,202611,2026 은행나무길 거리예술제 〈아트 스트리트：Art Street〉,2,0.0,False,False,True,6446,True
+3:16,202611,죽변항 수산물축제,3,0.0,False,False,False,1321,True
+6:9,202610,동명커피산책,2,1.0,True,False,False,14040,False
+0:23,202611,2026 경북사과홍보행사,3,0.0,True,False,False,98850,False
+0:14,202611,2026 대한민국 우리술 대축제,3,1.0,False,False,False,33292,False
+6:11,202611,무안 YD 페스티벌,3,,False,False,False,9507,False
+9:6,202611,순창 KOREA 떡볶이 페스타,2,0.0,True,False,False,648,True
+0:23,202611,2026 대한민국 관광기념품 박람회,3,0.0,False,False,False,93064,False
+9:11,202611,담그랑께 나누랑께,1,0.0,False,False,False,11938,False
+14:3,202611,울산문화박람회,4,0.0,False,False,False,2341,True
+4:1,202601,감악산 해맞이 행사,1,0.0,False,False,False,50,True
+2:11,202601,철원 한탄강 얼음트레킹 축제,9,0.0,False,True,False,1521,True
+4:15,202601,함안곶감축제,3,0.0,True,False,False,790,True
+11:1,202601,단양 겨울놀이 축제,4,0.0,False,False,False,2375,True
+6:11,202601,무안겨울숭어축제,2,0.0,False,False,False,202,True
+11:3,202601,영동곶감축제,3,0.0,True,False,False,506,True
+2:14,202602,대관령눈꽃축제,10,0.0,False,True,False,6117,True
+3:16,202602,울진대게와 붉은대게 축제,4,1.0,True,False,False,1003,True
+0:13,202602,"1919 서대문, 그날의 함성",2,0.0,False,False,False,84440,False
+6:7,202603,고싸움놀이축제,3,1.0,False,False,False,7821,True
+2:6,202602,양양 낙산해변 달빛 모닥불축제,2,1.0,False,True,True,15705,False
+2:10,202603,정선메밀전병축제,3,1.0,False,True,False,558,True
+9:7,202603,완주삼례딸기대축제,3,1.0,True,False,False,3587,True
+5:1,202603,제주들불축제,6,1.0,False,False,False,4910,True
+6:5,202603,구례산수유꽃축제,9,0.0,False,True,False,1593,True
+4:13,202603,클리퍼 레이스 기항지 행사 포트위크(PORT WEEK),7,1.0,False,False,False,5889,True
+3:17,202603,산수유마을꽃맞이행사,9,0.0,False,True,False,172,True
+7:3,202603,논산딸기축제,4,1.0,True,False,False,1936,True
+3:2,202603,고령 대가야축제,3,1.0,False,False,False,286,True
+1:26,202603,DMZ세계문학페스타,3,0.0,False,False,False,6420,True
+8:8,202603,사상 가로공원 벚꽃야장(野/夜) 페스티벌,3,1.0,False,True,False,34558,False
+4:12,202603,진해군항제,10,1.0,False,False,False,11392,False
+6:5,202603,구례300리 벚꽃축제,3,1.0,False,True,False,1007,True
+10:7,202603,새봄맞이 연수한마음 축제,2,1.0,False,False,False,25633,False
+10:10,202603,2026 인천개항장 페스타 - 1901 라이브로드,2,1.0,False,False,False,19078,False
+1:12,202603,"경기도 문화사계 ""봄"" 경기 상상해 봄 페스타",2,0.0,False,False,False,18641,False
+5:0,202603,서귀포 유채꽃 국제걷기대회,2,0.0,False,True,False,16196,False
+5:1,202604,제20회 한국후계농업경영인 전국대회,3,0.0,False,False,False,5002,True
+3:9,202604,안동벚꽃축제,5,1.0,False,True,False,3452,True
+10:7,202604,2026 해양레저관광 박람회,4,0.0,False,False,False,16967,False
+0:0,202604,2026 서울국제불교박람회,4,0.0,False,False,False,79296,False
+11:4,202604,옥천묘목축제,4,1.0,False,False,False,582,True
+0:17,202604,송파구 호수벚꽃축제,9,1.0,False,True,False,40366,False
+3:1,202604,경주 대릉원돌담길 축제,3,1.0,False,False,False,10641,False
+8:0,202604,강서 낙동강30리 벚꽃축제,3,0.0,False,True,False,24282,False
+9:2,202604,김제 꽃빛드리 축제,3,1.0,False,True,True,975,True
+11:2,202604,보은 벚꽃길 축제,10,1.0,False,True,False,777,True
+8:13,202604,구룡마을 벚꽃축제,1,1.0,False,True,False,30414,False
+0:13,202604,서대문 봄빛축제,3,0.0,False,False,True,80998,False
+1:12,202604,만석거 새빛축제,10,1.0,False,False,True,20162,False
+8:12,202604,연제고분판타지축제,3,1.0,False,False,False,46494,False
+0:20,202604,노들 미리봄 페스티벌,1,0.0,False,False,False,98295,False
+1:5,202604,장자호수 벚꽃마실,10,1.0,False,True,False,21579,False
+0:19,202604,영등포 여의도 봄꽃축제,5,1.0,False,True,False,91082,False
+1:25,202604,이천백사 산수유꽃축제,3,0.0,False,True,False,3018,True
+6:10,202604,유달산 봄축제,2,0.0,False,False,False,10123,False
+5:0,202604,서귀포유채꽃축제,2,1.0,False,True,False,1309,True
+0:10,202604,트로트축제X봄꽃축제,2,1.0,False,True,False,81843,False
+1:24,202604,의정부 호원 벚꽃 페스타,1,0.0,False,True,False,10977,False
+4:8,202604,물금벚꽃축제,2,1.0,False,True,False,3875,True
+5:1,202604,골체오름 벚꽃축제,2,0.0,False,True,False,1916,True
+0:3,202604,강서봄빛페스타,1,1.0,False,False,True,19535,False
+2:6,202604,양양 남대천 벚꽃축제,2,1.0,False,True,False,8718,True
+4:4,202604,꽃피는 남해 남해가봄,2,1.0,False,True,False,718,True
+6:19,202604,영암왕인문화축제,9,1.0,False,False,False,554,True
+2:0,202604,강릉 경포벚꽃축제,8,0.0,False,True,False,11677,False
+4:11,202604,창녕낙동강유채축제,4,1.0,False,True,False,609,True
+8:0,202604,제22회 부산도시농업박람회,4,0.0,False,False,False,24301,False
+0:2,202604,4·19혁명국민문화제,10,1.0,False,False,True,55121,False
+1:19,202604,여주흥천남한강 벚꽃축제,3,1.0,False,True,False,1180,True
+0:14,202604,2026 도서관의 날 · 도서관주간,1,0.0,False,False,False,93824,False
+6:23,202604,보배섬 유채꽃 축제,3,0.0,False,True,False,92,True
+4:7,202604,산청농특산물대제전,3,0.0,False,False,False,648,True
+4:10,202604,진주딸기축제,3,,True,False,False,347,True
+1:0,202604,에덴벚꽃길 벚꽃축제,9,1.0,False,True,False,4887,True
+8:15,202604,2026 대한민국 과학축제 with 부산과학축전,2,0.0,False,False,False,41128,False
+7:2,202604,금산 보곡산골 산벚꽃 축제,9,0.0,False,True,False,345,True
+1:7,202604,김포 벚꽃축제,2,1.0,False,True,False,5632,True
+10:10,202604,자유공원 벚꽃축제,1,1.0,False,True,False,21286,False
+2:4,202604,영랑호 벚꽃축제,2,1.0,False,True,False,22736,False
+0:8,202604,서울 불암산 철쭉제,11,0.0,False,True,False,17940,False
+13:3,202604,대전사이언스페스티벌,3,0.0,False,False,False,18955,False
+1:17,202604,양주 회암사지 왕실축제,3,1.0,False,False,False,3040,True
+6:0,202604,강진 전라병영성축제,3,0.0,False,False,False,582,True
+6:26,202604,화순 봄꽃 축제,10,1.0,False,True,False,1263,True
+8:6,202604,제6회 부산 봄꽃 전시회,3,0.0,False,True,False,54810,False
+6:23,202604,진도신비의바닷길축제,4,1.0,False,False,False,583,True
+12:3,202604,비슬산 참꽃문화제,2,0.0,False,True,True,1195,True
+0:22,202604,정순왕후 문화제,1,0.0,False,False,True,88837,False
+10:2,202604,인천어린이과학관 놀다보니 과학!,1,0.0,False,False,False,18106,False
+0:10,202604,선농대제,1,0.0,False,False,False,89435,False
+0:0,202604,2026 책 읽는 대한민국 캠페인 선포식,1,0.0,False,False,False,79295,False
+6:9,202604,광주 국가유산야행,2,1.0,False,False,False,14042,False
+4:5,202604,밀양 국가유산야행,3,1.0,False,False,False,1476,True
+2:7,202604,단종문화제,3,1.0,False,False,True,1285,True
+8:2,202604,기장멸치축제,3,,True,False,False,15869,False
+1:1,202604,2026 대한민국 과학축제 in 경기,3,0.0,False,False,False,6623,True
+2:13,202604,태백 천상의 산나물 축제,3,1.0,False,False,False,1617,True
+5:1,202604,우도 소라축제,2,1.0,False,False,False,4458,True
+4:10,202604,2026 아시아 이스포츠 대회,3,0.0,False,False,False,5223,True
+6:24,202604,함평나비대축제,12,1.0,False,True,False,740,True
+1:25,202604,이천도자기축제,12,0.0,False,False,False,4271,True
+1:4,202604,광주왕실도자페스티벌,12,0.0,False,False,False,1774,True
+11:9,202604,청남대 봄꽃축제 영춘제,13,0.0,False,True,False,1569,True
+7:10,202604,윤봉길 평화축제,2,0.0,False,False,False,2623,True
+0:22,202604,종묘 묘현례,3,0.0,False,False,False,94850,False
+0:23,202604,2026 스프링워크서울,1,0.0,False,False,False,99821,False
+1:0,202604,두릅 산나물 축제,2,0.0,False,False,False,1628,True
+0:3,202604,강서어린이 동화축제,1,0.0,False,False,False,19782,False
+0:23,202604,이순신 축제,1,1.0,False,False,False,97388,False
+3:14,202604,회룡포 봄나들이 축제,11,0.0,False,False,False,145,True
+7:9,202604,아산 성웅 이순신축제,6,1.0,False,False,False,5044,True
+9:3,202605,춘향제,7,1.0,False,False,False,1683,True
+2:15,202605,홍천 산나물축제,3,0.0,False,False,False,1283,True
+4:15,202605,함안세계수박축제,3,0.0,True,False,False,804,True
+3:9,202605,차전장군 노국공주축제,5,1.0,False,False,False,3449,True
+9:9,202605,임실N펫스타,3,1.0,False,False,False,106,True
+4:15,202605,함안군민의 날,3,0.0,False,False,False,804,True
+9:2,202605,진봉새만금보리밭축제,3,0.0,False,False,False,89,True
+9:0,202605,하전바지락 오감체험 페스티벌,3,0.0,False,False,True,961,True
+3:9,202605,동아시아문화도시 안동,5,1.0,False,False,False,3452,True
+1:2,202605,과천재즈피크닉,2,1.0,False,False,True,18976,False
+3:5,202605,문경찻사발축제,10,0.0,False,False,False,1358,True
+6:8,202605,담양 대나무축제,5,1.0,False,False,False,1207,True
+14:3,202605,울산옹기축제,3,1.0,False,False,False,1547,True
+4:14,202605,하동야생차문화축제,5,0.0,False,False,False,1751,True
+1:14,202605,안산국제거리극축제,3,1.0,False,False,False,8044,True
+6:12,202605,보성다향대축제,5,0.0,False,False,False,660,True
+6:17,202605,여수거북선축제,3,1.0,False,False,False,12735,False
+6:1,202605,고흥우주항공축제,4,0.0,False,False,False,323,True
+0:23,202605,DDP 어린이 디자인 페스티벌,4,0.0,False,False,False,93064,False
+0:2,202605,강북구 어린이날 대축제,1,0.0,False,False,False,62118,False
+3:12,202605,어린이선비축제,4,0.0,False,False,False,563,True
+0:18,202605,가족 예술축제 [톡톡],2,1.0,False,False,False,40822,False
+4:7,202605,"불로초 원정대, 불로초를 찾아라!",1,0.0,False,False,False,648,True
+7:5,202605,보령 어린이날 기념행사,2,0.0,False,False,False,8068,True
+6:13,202605,어린이 도자축제,4,0.0,False,False,False,17778,False
+1:20,202605,연천구석기축제,4,1.0,False,False,False,1515,True
+2:5,202605,청춘양구 곰취축제,4,1.0,False,False,False,828,True
+0:22,202605,종묘대제,1,0.0,False,False,False,94011,False
+0:22,202605,2026젊은안무자창작공연,8,0.0,False,False,False,88567,False
+0:20,202605,서울서커스페스티벌,2,1.0,False,False,False,98295,False
+0:23,202605,제104회 어린이날 기념행사,1,0.0,False,False,False,99589,False
+1:23,202605,의왕어린이철도축제,1,1.0,False,False,False,19875,False
+2:8,202605,원주 어린이날 큰잔치,1,0.0,False,False,False,4752,True
+10:2,202605,인천어린이과학관 과학으로 자라는 어린이,1,0.0,False,False,False,18106,False
+10:1,202605,2026 생물사랑 어린이 축제,1,0.0,False,False,False,4687,True
+10:8,202605,가족의 달 어린이 축제,1,0.0,False,False,False,5984,True
+1:12,202605,꼬마농부의 컬러 팜 대모험,5,0.0,False,False,False,18436,False
+0:0,202605,어린이날 도서관 큰 잔치,1,0.0,False,False,False,83266,False
+12:8,202605,대구약령시한방문화축제,4,0.0,True,False,False,17957,False
+4:5,202605,밀양아리랑대축제,4,1.0,False,False,False,1493,True
+13:3,202605,유성온천문화축제,3,1.0,False,False,False,18996,False
+2:10,202605,두위봉 철쭉축제&산맥페스티벌,3,1.0,False,True,False,168,True
+0:17,202605,전국빵지자랑,3,0.0,True,False,False,32132,False
+14:2,202605,울산쇠부리축제,3,1.0,False,False,False,3724,True
+1:24,202605,제25회 의정부음악극축제,9,,False,False,True,9970,False
+13:4,202605,세계인 어울림 축제,1,0.0,False,False,False,17776,False
+0:3,202605,겸재문화예술제,1,0.0,False,False,True,31670,False
+0:23,202605,서울세계도시문화축제,2,1.0,False,False,False,93064,False
+1:26,202605,파주슈필 2026,2,0.0,False,False,False,3454,True
+8:7,202605,부산 밀 페스티벌,2,1.0,False,False,False,23679,False
+0:20,202605,제132주년 동학농민혁명 기념식,1,0.0,False,False,False,100426,False
+0:22,202605,2026 귀어귀촌 어촌관광 한마당,3,1.0,False,False,False,93247,False
+0:22,202605,2026 우리 임산물 숲푸드 대축제,2,1.0,True,False,False,92464,False
+0:22,202605,수라간 시식공감,12,1.0,False,False,False,89509,False
+3:8,202605,성주참외&생명문화축제,4,1.0,True,False,False,540,True
+12:2,202605,장미꽃 필(Feel) 무렵,3,1.0,False,True,False,12144,False
+8:13,202605,글로벌 영도커피페스티벌,3,1.0,True,False,False,30414,False
+6:6,202605,천년나주목읍성문화축제,3,1.0,False,False,False,2009,True
+15:0,202605,제629돌 세종대왕 나신 날,2,0.0,False,False,False,1563,True
+8:15,202605,해운대 모래축제,4,1.0,False,False,False,38667,False
+0:22,202605,D.FESTA 거리공연축제,2,1.0,False,False,False,88951,False
+8:14,202605,작당페스타,2,0.0,False,False,False,34921,False
+0:23,202605,중앙아시아 봄맞이축제,2,1.0,False,False,False,98103,False
+15:0,202605,세종낙화축제,1,0.0,False,False,False,1559,True
+2:10,202605,제12회 하늘숲길 걷기축제,1,0.0,False,False,False,7923,True
+7:1,202605,"꽃멍+물멍, 책자리",2,1.0,False,True,False,1927,True
+1:12,202605,수원연극축제,2,1.0,False,False,False,18504,False
+14:0,202605,울산대공원 장미축제,6,1.0,False,True,False,10936,False
+1:19,202605,금사참외축제,3,1.0,True,False,False,892,True
+6:2,202605,곡성세계장미축제,10,1.0,False,True,False,257,True
+1:30,202605,화성 뱃놀이 축제,4,1.0,False,False,False,3990,True
+10:10,202605,제14회 디아스포라영화제,5,1.0,False,False,True,21224,False
+11:0,202605,괴산빨간맛페스티벌,3,1.0,True,False,False,403,True
+0:15,202605,ING 페스티벌,3,1.0,False,False,False,87187,False
+2:0,202605,빵터지는 강릉 빵 페스타,4,1.0,True,False,False,11453,False
+11:1,202605,단양 소백산 철쭉제,3,1.0,False,True,False,2507,True
+3:12,202605,영주 소백산 철쭉제,2,1.0,False,True,False,889,True
+8:6,202605,부산가족축제,1,0.0,False,False,False,54916,False
+0:5,202605,제23회 한강사랑 그림그리기 대회,1,0.0,False,False,False,83100,False
+5:0,202605,2026 하영 빛나는 서귀포,1,,False,False,True,12183,False
+2:12,202605,춘천마임축제,8,,False,False,False,6058,True
+6:17,202605,제22회 대한민국청소년박람회,3,0.0,False,False,False,12717,False
+9:9,202605,임실N장미축제,4,1.0,False,True,False,150,True
+7:9,202605,아산외암마을야행,3,1.0,False,False,False,3705,True
+7:8,202606,장항항 수산물 꼴갑축제,10,1.0,False,False,False,5516,True
+1:14,202605,안산 성호문화제,2,0.0,False,False,True,6479,True
+11:9,202605,청주시 반려동물 문화행사 〈학교종이 댕댕댕〉,1,0.0,False,False,False,4731,True
+9:0,202606,고창갯벌축제,3,0.0,False,True,False,989,True
+0:5,202606,제3회 쉬엄쉬엄 한강 3종 축제,3,1.0,False,False,False,83496,False
+9:8,202606,근대역사문화축전,2,0.0,False,False,True,4171,True
+0:16,202606,성북세계음식축제 누리마실,1,1.0,True,False,False,80284,False
+5:1,202606,제30회 제주국제관광마라톤축제,1,0.0,False,False,False,4487,True
+1:14,202606,반가운축제 (반려견과 가치있게 운동하는 축제),1,0.0,False,False,False,8114,True
+0:23,202606,유기농데이,1,0.0,False,False,False,95395,False
+11:5,202606,음성품바축제,5,1.0,False,False,False,601,True
+11:3,202606,대한민국와인축제,4,1.0,True,False,False,505,True
+4:4,202606,남해 마늘한우축제,4,1.0,True,False,False,1870,True
+12:5,202606,2026 대한민국불교문화엑스포,4,0.0,False,False,False,16323,False
+4:0,202606,거제 옥포대첩 축제,3,1.0,False,False,False,7483,True
+2:1,202606,저도 대문어축제,3,0.0,False,False,False,842,True
+2:4,202606,실향민문화축제,2,1.0,False,False,False,25921,False
+1:26,202606,2026 캠핑요리축제,3,1.0,False,False,False,662,True
+9:1,202606,군산 수제맥주&블루스 페스티벌,3,1.0,True,False,False,5494,True
+2:17,202606,횡성호수길축제,3,1.0,False,False,False,616,True
+0:14,202606,서초 클래식 테마파크,3,1.0,False,False,False,93192,False
+11:9,202606,반딧불이 곤충축제,3,1.0,False,True,False,6035,True
+8:11,202606,광안리어방축제,3,1.0,False,False,False,49552,False
+7:8,202606,한산모시문화제,3,0.0,False,False,True,605,True
+9:2,202606,김제 모악산 뮤직페스티벌,2,0.0,False,False,True,479,True
+0:19,202606,창립 65주년 기념 한국경제인협회와 함께하는 2026 서울시향 강변음악회,1,1.0,False,False,True,92979,False
+11:7,202606,증평장뜰들노래축제,2,0.0,False,False,False,1616,True
+6:9,202606,동구 무등산인문축제 [무등생각],2,1.0,False,False,False,11639,False
+1:18,202606,양평밀축제,2,0.0,False,False,False,1264,True
+2:2,202606,무릉별유천지 라벤더축제,9,1.0,False,True,False,2254,True
+15:0,202606,세종단오제,1,1.0,False,False,False,1559,True
+1:12,202606,경기미 김밥페스타,2,0.0,True,False,False,21222,False
+0:23,202606,2026년 강제동원 희생자를 기리는 유족·시민 어울림행사,1,0.0,False,False,False,95396,False
+3:10,202606,"stay night, 별빛따라 걷는 영덕의 밤",1,1.0,False,False,True,1731,True
+0:12,202606,2026 글로벌 크리에이터 아트페어,1,0.0,False,False,False,88461,False
+6:15,202606,르무통 산책회 in 순천,2,0.0,False,False,False,6498,True
+1:1,202606,고양행주문화제,2,1.0,False,False,True,17384,False
+2:0,202606,강릉단오제,8,1.0,False,False,False,11265,False
+0:14,202606,2026 서울식품유통대전(K푸드쇼),1,0.0,True,False,False,33598,False
+0:23,202606,2026 농촌여행 페스티벌 (제14회 도농교류의 날 기념),1,1.0,False,False,False,98674,False
+8:15,202606,국제해양영화제 (KIOFF),4,1.0,False,False,True,42818,False
+4:10,202606,2026 진주 정원박람회,4,1.0,False,False,False,3311,True
+8:4,202606,부산항축제,2,1.0,False,False,False,40926,False
+1:7,202606,김포아라마린페스티벌,3,1.0,False,False,False,13058,False
+0:14,202606,서울국악축제,1,1.0,False,False,True,100119,False
+14:4,202606,태화강마두희축제,3,1.0,False,False,False,11028,False
+7:6,202606,2026 공예주간,10,,False,False,False,1268,True
+2:12,202606,강원한우데이,3,0.0,True,False,False,6068,True
+2:17,202606,횡성썸머나잇페스타,2,1.0,False,False,False,862,True
+2:12,202606,춘천 미니 술페스타,2,1.0,False,False,False,6072,True
+4:8,202606,양산웅상회야제,2,1.0,False,False,False,1978,True
+0:9,202606,경흥대로 도봉옛길 문화제,1,0.0,False,False,True,11674,False
+8:14,202606,2026 용골 댄스 페스타,1,0.0,False,False,False,35198,False
+0:8,202606,초안산 수국축제,2,1.0,False,True,False,58181,False
+1:1,202606,MyK FESTA(마이케이 페스타),4,1.0,False,False,False,6623,True
+6:11,202606,무안 연꽃축제,3,1.0,False,True,False,524,True
+8:15,202606,2026 부산푸드필름페스타,3,1.0,True,False,False,42819,False
+6:0,202606,강진수국길축제,3,0.0,False,True,False,391,True
+5:1,202606,숲으로 오라,2,0.0,False,False,False,27093,False
+3:0,202606,경산카페축제,5,1.0,False,False,False,5069,True
+12:2,202607,대구치맥페스티벌,5,1.0,True,False,False,17044,False
+2:0,202607,강릉비치비어페스티벌,3,1.0,False,False,False,11624,False
+1:13,202607,2026 WSL 시흥 코리아 오픈 국제 서핑대회,3,1.0,False,False,False,9411,False
+7:6,202607,부여서동연꽃축제,3,1.0,False,True,False,1296,True
+12:1,202607,대구앞산축제,2,1.0,False,False,False,16052,False
+5:1,202607,구팔일 댕댕이 대잔치！,2,0.0,False,False,False,6730,True
+1:18,202607,양평수박축제,2,0.0,True,False,False,1224,True
+4:13,202607,제18회 통영연극예술축제,10,1.0,False,False,False,5881,True
+14:3,202607,울산119안전문화축제,2,0.0,False,False,False,2341,True
+7:2,202607,금산삼계탕축제,3,1.0,False,False,False,462,True
+3:3,202607,대한민국 펫캉스,3,0.0,False,False,False,7277,True
+8:15,202607,2026 부산브랜드페스타,3,0.0,False,False,False,41119,False
+0:4,202607,그루브 인 관악,2,1.0,False,False,False,46829,False
+3:20,202607,칠곡 꿀맥 페스티벌,2,1.0,False,False,False,1213,True
+1:12,202607,2026 경기인형극제 in 수원,7,0.0,False,False,False,18504,False
+0:0,202607,2026 보드게임콘,4,0.0,False,False,False,79296,False
+2:15,202607,홍천 찰옥수수 축제,3,0.0,True,False,False,1283,True
+9:10,202607,장수 쿨밸리 페스티벌,3,1.0,False,False,False,270,True
+9:11,202607,독립출판 북페어 전주책쾌,2,0.0,False,False,False,11986,False
+9:11,202607,인생독서X인생서점 북페어,2,0.0,False,False,False,11986,False
+12:3,202607,청년축제 달성워터스플래시,1,1.0,False,False,False,5436,True
+8:15,202607,세계유산위원회 대한민국관(K-Heritage House),10,0.0,False,False,False,41119,False
+4:5,202607,2026년 제26회 밀양공연예술축제,12,1.0,False,False,False,1533,True
+2:0,202607,명주인형극제,5,0.0,False,False,False,11389,False
+5:0,202607,제8회 농촌융복합산업 제주국제박람회,4,0.0,False,False,False,10328,False
+8:15,202607,제48차 유네스코 세계유산위원회 특별공연 산화비 : HEXAGRAM 22,2,1.0,False,False,False,41119,False
+2:14,202607,2026 평창대관령음악제,11,,False,False,True,6412,True
+2:14,202607,평창더위사냥축제,10,0.0,False,False,False,440,True
+8:14,202607,피란수도부산 국가유산야행,2,1.0,False,False,False,34871,False
+8:15,202607,K-핸드메이드페어 부산 2026,3,0.0,False,False,False,41306,False
+8:15,202607,K-일러스트레이션페어 부산 2026,3,0.0,False,False,False,41275,False
+3:6,202607,봉화은어축제,9,1.0,False,False,False,290,True
+3:9,202607,안동 수(水)페스타,9,1.0,False,False,False,3437,True
+12:4,202607,대구 동구 여름축제 두두썸동,2,1.0,False,False,False,16077,False
+2:15,202607,2026 홍천 e스포츠 페스티벌,2,0.0,False,False,False,1232,True
+4:0,202607,거제여름해양축제,2,1.0,False,False,False,7051,True
+6:22,202607,정남진 장흥 물축제,9,1.0,False,False,False,479,True
+8:9,202607,"해양레저축제, 키마위크(KIMA WEEK)",4,1.0,False,False,False,19423,False
+2:0,202608,경포 썸머 페스티벌,7,1.0,False,False,False,11624,False
+6:17,202607,거문도백도 은빛바다체험행사,2,1.0,False,True,True,227,True
+2:4,202608,속초 썸머페스티벌,3,1.0,False,False,False,25742,False
+3:12,202608,영주 시원나잇페스타,3,1.0,False,False,False,1786,True
+10:7,202608,인천펜타포트 락 페스티벌,3,1.0,False,False,True,17328,False
+7:7,202608,삼길포 우럭축제,2,1.0,False,False,False,1348,True
+0:19,202608,2026 한강나이트워크42K with 토레타!,2,0.0,False,False,False,97364,False
+8:11,202608,2026 나이트레이스 인 부산,1,1.0,False,False,False,49552,False
+8:15,202608,일러스타 페스 12,2,0.0,False,False,False,41119,False
+2:15,202608,홍천강 별빛음악 맥주축제,5,1.0,True,False,True,1283,True
+9:11,202608,전주 가맥축제,3,1.0,False,False,False,12169,False
+8:15,202608,2026 부산국제불교박람회,4,0.0,False,False,False,41128,False
+8:9,202608,부산바다축제,7,1.0,False,True,False,15472,False
+4:5,202608,밀양 수퍼 페스티벌,3,1.0,False,False,False,1493,True
+10:7,202608,송도해변축제,8,1.0,False,True,False,19051,False
+0:19,202608,한강 다리밑 영화관,15,1.0,False,False,False,96776,False
+4:13,202608,통영한산대첩축제,5,1.0,False,False,False,5878,True
+0:22,202608,2026 이럴때이런음악 해설이 있는 청소년음악회,1,1.0,False,False,True,92504,False
+2:17,202608,둔내고랭지토마토축제,3,1.0,True,False,False,1785,True
+2:0,202608,강릉 국가유산야행,3,1.0,False,False,False,11460,False
+8:15,202608,부산인디커넥트페스티벌 2026,3,0.0,False,False,False,41128,False
+8:9,202608,제4회 다대포 선셋 영화 축제,3,1.0,False,False,False,15751,False
+7:14,202608,홍성 국가유산야행,2,1.0,False,False,False,1615,True
+0:15,202608,감탄로드 여행가챠 팝업스토어,3,1.0,False,False,False,86172,False
+4:3,202608,가야테마파크 빛 축제 빛을 향한 항해,10,1.0,False,False,True,5251,True
+3:1,202608,2026 경주 e스포츠 페스티벌,9,1.0,False,False,False,10506,False
+2:11,202608,여기저기 페스티벌 in 철원,3,0.0,False,False,False,507,True
+4:6,202608,사천시 삼천포항 자연산 전어축제,4,1.0,True,False,False,2267,True
+0:3,202608,K-일러스트레이션페어 마곡 2026,4,0.0,False,False,False,31697,False
+8:15,202608,제14회 부산국제코미디페스티벌,10,1.0,False,False,False,41128,False
+3:5,202608,오감만족 문경새재맨발페스티벌,1,0.0,False,False,False,1358,True
+0:23,202608,영양고추 H.O.T 페스티벌,3,0.0,True,False,False,98850,False
+2:8,202608,2026 원주옥상영화제,3,1.0,False,False,True,4603,True
+2:5,202608,국토정중앙 청춘양구 배꼽축제,3,1.0,False,False,False,830,True
+13:3,202608,유성재즈&맥주페스타,3,1.0,True,False,True,18996,False
+1:30,202608,생생우리음악축제,3,1.0,False,False,True,18666,False
+9:0,202608,제7회 고창농악 꽃대림축제,3,1.0,False,True,True,560,True
+0:3,202608,2026 크리에이터 미디어 대전,2,0.0,False,False,False,32020,False
+7:3,202609,강경 국가유산야행,9,1.0,False,False,False,1739,True
+0:10,202608,동대문구 맥주축제,2,1.0,True,False,False,81845,False
+8:6,202608,부산진구 전포사잇길 맥주축제,2,1.0,True,False,False,58393,False
+6:11,202609,무안 황토 갯벌축제,9,0.0,False,True,False,210,True
+0:14,202608,서초뮤직앤아트페스티벌(SMAF),2,1.0,False,False,True,97116,False
+8:15,202608,2026 부산나이트워크42K with dsec,2,0.0,False,False,False,44527,False
+1:14,202608,2026 안산 e스포츠 페스티벌,1,0.0,False,False,False,6611,True
+12:1,202609,남구청년예술제,11,0.0,False,False,True,16932,False
+7:11,202609,2026 천안 K-컬처박람회,5,1.0,False,False,False,8801,False
+7:1,202609,공주 국가유산야행,3,1.0,False,False,False,1917,True
+11:9,202609,직지문화축제,3,1.0,False,False,False,11018,False
+11:9,202609,제22회 농촌우수마당극큰잔치,3,1.0,False,False,False,1187,True
+0:15,202609,새활용 페스티벌,3,1.0,False,False,False,86480,False
+1:28,202609,2026 창작 실경뮤지컬 〈화적연 천년의 약속〉,2,1.0,False,False,False,1909,True
+3:20,202609,왜관 홀리 페스티벌,3,1.0,False,False,False,927,True
+0:12,202609,"요즘 청년, 요즘 문화",2,1.0,False,False,False,89424,False
+3:21,202609,포항 10미(味) 야장축제,2,1.0,False,False,False,6219,True
+2:0,202609,제51회 강원축산경진대회,2,1.0,False,False,False,11268,False
+2:8,202609,원주 국가유산야행,3,1.0,False,False,False,4675,True
+9:4,202609,무주반딧불축제,9,1.0,False,True,False,343,True
+2:14,202609,평창효석문화제,10,0.0,False,False,True,4059,True
+8:2,202609,2026 헬로메이커,2,0.0,False,False,False,22732,False
+7:10,202609,예산황새축제,2,0.0,False,False,False,200,True
+3:5,202609,2026 제4회 문경트롯가요제,1,1.0,False,False,False,1207,True
+0:14,202609,케미스트릿 강남역 페스티벌,2,1.0,False,False,False,85006,False
+0:16,202609,성북 책모꼬지 북페스티벌,1,1.0,False,False,False,84503,False
+2:15,202609,2026 전국 장애학생 e페스티벌,2,1.0,False,False,False,4623,True
+1:12,202609,2026 서가콘서트 : 셜록홈즈,1,1.0,False,False,True,22239,False
+0:23,202609,2026 구미 로컬푸드 페스타,2,1.0,True,False,False,98674,False
+9:8,202609,제5회 호러 홀로그램 페스티벌,11,1.0,False,False,False,152,True
+2:12,202609,제38회 춘천인형극제,7,,False,False,False,6103,True
+9:10,202609,장수한우랑사과랑축제,4,0.0,True,False,False,270,True
+0:22,202609,서울국제작가축제,6,,False,False,False,94104,False
+7:5,202609,무창포 신비의바닷길축제,3,1.0,False,False,False,6623,True
+2:8,202609,삼토 페스티벌,3,1.0,False,False,False,4742,True
+4:0,202609,거제맥주축제,2,1.0,True,False,False,6224,True
+1:1,202609,고양 푸드앤비어페스티벌,3,1.0,True,False,False,6954,True
+2:12,202609,춘천 술 페스타,2,1.0,False,False,False,6383,True
+0:13,202609,신촌글로벌대학문화축제,3,1.0,False,False,False,90466,False
+1:3,202609,광명마당극축제X대한민국마당극축제,3,1.0,False,False,False,33039,False
+0:20,202609,용산 국가유산야행,2,1.0,False,False,False,101178,False
+1:11,202609,GXG 2026,2,1.0,False,False,False,8300,True
+13:4,202609,대전 중구 국가유산야행,3,1.0,False,False,False,17825,False
+6:23,202609,명량대첩축제,3,1.0,False,False,False,444,True
+5:1,202609,제주레저힐링축제,2,1.0,False,False,False,4307,True
+1:27,202609,평택호 물빛축제,1,1.0,False,False,True,3930,True
+0:23,202609,서울무형문화축제,2,1.0,False,False,False,99281,False
+8:1,202609,글로컬 문화 in(人) 남산 페스티벌,1,1.0,False,False,False,10555,False
+1:22,202609,처인성문화제,2,1.0,False,False,True,5967,True
+1:26,202609,파주 케이컬처페스티벌,1,0.0,False,False,False,3451,True
+10:4,202609,미추홀미디어문화축제,2,1.0,False,False,False,24602,False
+0:10,202609,동대문구 북 페스티벌,1,0.0,False,False,False,90276,False
+2:8,202609,2026 원주 독서대전 〈거리에서 만난 책〉,2,1.0,False,False,False,4755,True
+6:24,202609,함평모악산 꽃무릇축제,5,0.0,False,True,False,148,True
+0:22,202609,문학주간2026 〈곁눈질〉,5,,False,True,False,88951,False
+2:7,202609,국립현대무용단 〈자리와 주름: 영월〉,4,0.0,False,False,False,1250,True
+11:5,202609,음성명작페스티벌,4,1.0,False,False,False,1114,True
+9:11,202609,제9회 전주국제단편영화제,5,1.0,False,False,True,11904,False
+3:9,202609,2026 경북 K-스토리 페스티벌,2,1.0,False,False,False,3458,True
+13:2,202609,제8회 대전특수영상영화제,3,1.0,False,False,True,18070,False
+0:19,202609,영등포 북페스타 오늘만 북클럽,4,1.0,False,False,False,64812,False
+1:1,202609,고양호수예술축제,3,1.0,False,False,False,6801,True
+1:16,202609,안양춤축제,3,1.0,False,False,False,6472,True
+2:8,202609,2026 원주 댄싱카니발,3,1.0,False,False,False,4753,True
+2:14,202609,제67회 한국민속예술제,3,0.0,False,False,True,1024,True
+1:13,202609,시흥갯골축제,3,1.0,False,False,False,9740,False
+9:13,202609,진안홍삼축제,3,1.0,False,False,False,332,True
+1:2,202609,과천공연예술축제,3,1.0,False,False,False,18976,False
+0:22,202609,제14회 자문밖문화축제 Art Passages：예술적 여정,3,1.0,False,False,False,72342,False
+14:3,202609,제11회 울산울주세계산악영화제,5,1.0,False,False,True,2998,True
+8:1,202609,부산국제공연예술제(B.P.A.F),3,1.0,False,False,True,31008,False
+3:1,202609,경주 국가유산야행,3,1.0,False,False,False,11025,False
+1:12,202609,수원재즈페스티벌,2,1.0,False,False,True,21738,False
+9:11,202609,전북특별자치도 × 전주시청년축제,2,1.0,False,False,False,12240,False
+9:2,202609,김제 국가유산야행,3,1.0,False,False,False,886,True
+0:7,202609,제8회 금천과학축제,2,0.0,False,False,False,25859,False
+1:26,202609,2026 평화누리 피크닉 페스티벌,3,1.0,False,False,False,662,True
+4:0,202609,2026 오션빌리지,3,1.0,False,False,False,6224,True
+0:23,202609,GES2026 (게임 e스포츠 서울),3,0.0,False,False,False,93064,False
+0:19,202609,문래예술제,3,0.0,False,False,True,62239,False
+1:10,202609,부천국제만화축제,3,1.0,False,False,False,21759,False
+1:14,202609,안산 대부포도축제,2,0.0,True,False,False,4875,True
+0:14,202609,서리풀뮤직페스티벌,2,1.0,False,False,True,88330,False
+10:4,202609,시민창작예술축제 학산마당극놀래,1,1.0,False,False,False,25481,False
+12:5,202609,대구메이커페스타,2,0.0,False,False,False,16930,False
+1:29,202609,하남이성산성문화제,2,1.0,False,False,True,12703,False
+3:1,202609,2026 경주 황금카니발,1,1.0,False,False,False,10557,False
+0:5,202609,청춘대로,1,0.0,False,False,False,80419,False
+0:20,202609,용산청년축제,1,0.0,False,False,False,100476,False
+0:8,202609,석계역 달빛야시장,1,1.0,True,False,True,59411,False
+14:3,202609,울주 드론 페스티벌,1,1.0,False,False,False,2754,True
+1:30,202609,튼튼 펫 페스타,2,0.0,False,False,False,17947,False
+8:2,202609,기장군반려동물문화축제,1,0.0,False,False,False,2406,True
+1:3,202609,광명시 책축제,1,0.0,False,False,False,27670,False
+0:0,202609,강남청년축제,1,1.0,False,False,False,82416,False
+0:5,202609,비그림파워코리아와 함께하는 2026 서울시향 파크 콘서트,1,1.0,False,False,False,79837,False
+3:5,202609,2026 문경 친환경캠핑 페스티벌,2,1.0,False,False,False,1207,True
+1:8,202609,청년축제 유플페,1,0.0,False,False,False,8679,True
+3:7,202609,제16회 상주시민 녹색자전거 대행진,1,0.0,False,False,False,796,True
+5:0,202609,쇠소깍축제,2,1.0,False,False,False,10474,False
+0:5,202609,서울거리예술축제,2,1.0,False,False,False,83496,False
+8:15,202609,2026 세븐브릿지 투어,1,0.0,False,False,False,41119,False
+4:14,202609,하동 북천 코스모스 메밀꽃 축제,14,0.0,False,True,False,255,True
+0:22,202609,창경궁 야연,11,1.0,False,False,False,89525,False
+3:9,202609,안동국제탈춤페스티벌,11,1.0,False,False,True,3450,True
+3:14,202609,예천 삼강나루 주막축제,3,0.0,False,False,False,820,True
+11:9,202609,2026 대한민국 도시·지역혁신 산업박람회,4,0.0,False,False,False,4309,True
+0:9,202610,도봉한글잔치,13,0.0,False,False,False,22534,False
+1:1,202610,고양가을꽃축제,11,0.0,False,True,False,6802,True
+7:0,202610,지상군페스티벌,5,0.0,False,False,False,2345,True
+7:0,202610,계룡軍문화축제,5,0.0,False,False,False,2347,True
+8:15,202610,2026 부산국제공연예술마켓(BPAM),7,1.0,False,False,False,41832,False
+2:10,202610,정선아리랑제,4,1.0,False,False,False,553,True
+7:11,202610,천안흥타령춤축제,5,1.0,False,False,False,9593,False
+9:2,202610,김제지평선축제,5,1.0,False,False,False,728,True
+10:5,202610,부평풍물대축제,3,1.0,False,False,False,19719,False
+8:8,202610,부산국제록페스티벌,3,1.0,False,False,True,30884,False
+2:4,202610,설악문화제,3,1.0,False,False,True,25908,False
+9:1,202610,군산시간여행축제,4,1.0,False,False,False,5487,True
+3:13,202610,영천한방축제,3,1.0,True,False,False,1266,True
+9:5,202610,부안 곰소젓갈&왕새우축제,3,1.0,True,False,False,861,True
+0:22,202610,2026 서울한옥위크,10,,False,False,False,91074,False
+3:5,202610,문경 가은아자개 장터축제,3,0.0,False,False,False,757,True
+2:8,202610,2026 원주시 중소기업 우수제품 박람회,3,0.0,False,False,False,4753,True
+6:9,202610,2026 광주미식주간,10,,False,False,False,14042,False
+7:2,202610,금산세계인삼축제,10,1.0,True,False,False,464,True
+4:7,202610,산청한방약초축제,10,0.0,True,False,False,648,True
+1:15,202610,안성맞춤 남사당 바우덕이축제,4,1.0,False,False,False,1476,True
+10:3,202610,소래포구축제,3,1.0,False,False,False,18617,False
+11:9,202610,청원생명축제,10,1.0,False,False,False,2999,True
+13:4,202610,대전효문화뿌리축제,3,1.0,False,False,False,17411,False
+10:0,202610,삼랑성역사문화축제,9,1.0,False,False,True,3069,True
+12:3,202610,2026 달성 100대 피아노,1,1.0,False,False,False,5146,True
+1:22,202610,용인사이버과학축제,2,0.0,False,False,False,9214,False
+3:17,202610,의성슈퍼푸드마늘축제,3,1.0,True,False,False,315,True
+3:8,202610,성주가야산황금들녘메뚜기축제,2,0.0,False,False,False,637,True
+1:3,202610,페스티벌 광명,2,1.0,False,False,False,34203,False
+1:28,202610,포천시 청년축제,1,1.0,False,False,False,3075,True
+0:11,202610,청춘마이크 페스티벌,1,1.0,False,False,False,96826,False
+1:22,202610,용인청년페스티벌,2,0.0,False,False,False,9214,False
+0:10,202610,동대문페스티벌,1,1.0,False,False,False,82243,False
+0:5,202610,코리안드림 한강대축제,1,1.0,False,False,False,82059,False
+1:25,202610,호법 코스모스 꽃축제,2,0.0,False,True,False,4390,True
+1:2,202610,과천청년축제,1,1.0,False,False,False,20021,False
+2:13,202610,태백제,2,1.0,False,False,False,1849,True
+14:0,202610,2026 왕생로 빛거리 축제,2,1.0,False,False,True,11613,False
+3:12,202610,영주 풍기인삼축제,9,1.0,True,False,False,870,True
+0:0,202610,강남페스티벌,3,1.0,False,False,False,87907,False
+7:6,202610,백제문화제,9,1.0,False,False,True,1308,True
+0:22,202610,정조대왕 능행차 공동재현,1,1.0,False,False,False,89509,False
+1:12,202610,수원화성문화제,8,1.0,False,False,True,20788,False
+0:15,202610,2026 크리에이티브X성수,7,,False,False,False,85384,False
+0:22,202610,궁중문화축전,5,,False,False,False,87172,False
+6:9,202610,광주버스킹월드컵,5,1.0,False,False,False,14064,False
+6:6,202610,나주영산강축제,5,1.0,False,False,False,2026,True
+2:10,202610,탄광문화축제,4,1.0,False,False,False,7907,True
+6:9,202610,광주 추억의 충장축제,5,1.0,False,False,False,15756,False
+6:2,202610,곡성심청어린이대축제,4,1.0,False,False,False,257,True
+9:9,202610,임실N치즈축제,4,0.0,False,False,False,150,True
+0:17,202610,아이가 행복입니다 S9,2,0.0,False,False,False,42010,False
+11:10,202610,우륵문화제,4,1.0,False,False,True,3218,True
+14:0,202610,울산공업축제,4,1.0,False,False,False,10991,False
+9:11,202610,전주한지문화축제,3,1.0,False,False,False,11912,False
+9:3,202610,흥부제,3,1.0,False,False,False,1683,True
+7:7,202610,서산해미읍성축제,3,1.0,False,False,False,1301,True
+15:0,202610,세종한글축제,3,1.0,False,False,False,1559,True
+13:2,202610,대전 서구 아트페스티벌,3,1.0,False,False,False,18009,False
+5:1,202610,제주광어대축제,3,0.0,False,False,False,27323,False
+3:14,202610,제8회 예천국제스마트폰영화제,3,1.0,False,False,True,1111,True
+7:1,202610,웰컴투신관동,2,1.0,False,False,False,1922,True
+2:12,202610,제76주년 K-밀리터리 페스티벌：춘천대첩,3,1.0,False,False,False,6523,True
+4:15,202610,함안 국가유산야행,3,1.0,False,False,False,965,True
+1:26,202610,파주페어 북앤컬처,10,1.0,False,False,False,6438,True
+9:1,202610,군산짬뽕페스티벌,3,1.0,False,False,False,5494,True
+6:7,202610,2026 광주사운드파크페스티벌,2,1.0,False,False,False,14342,False
+6:26,202610,화순적벽문화축제,2,0.0,False,False,False,600,True
+1:19,202610,한글날 문화행사,2,0.0,False,False,False,1777,True
+0:14,202610,한강 서래섬 피크닉 콘서트,3,0.0,False,False,False,100119,False
+1:26,202610,2026 GHOST(경기 한류 OST) 페스티벌,3,1.0,False,False,False,662,True
+6:8,202610,담양 국가유산야행,2,1.0,False,False,False,1215,True
+7:11,202610,천안 북 페스티벌,1,0.0,False,False,False,9757,False
+2:0,202610,"강릉 빵굽는 마을, 오죽",3,0.0,True,False,False,11556,False
+1:18,202610,양평부추축제,2,0.0,False,False,False,2051,True
+3:21,202610,포항 낙화의 밤,9,1.0,False,False,False,7858,True
+1:22,202610,포은문화제,2,0.0,False,False,True,4609,True
+9:11,202610,제6회 전주거리인형극제,2,0.0,False,False,False,11962,False
+1:16,202610,안양청년축제,1,1.0,False,False,False,6472,True
+5:1,202610,제주 고산리 유적 선사축제,1,0.0,False,False,False,1716,True
+0:19,202610,2026 한강 종이비행기 축제,1,0.0,False,False,False,97385,False
+13:4,202610,대전 중구 북페스티벌,2,1.0,False,False,False,17825,False
+13:3,202610,유성독서대전,2,1.0,False,False,False,18996,False
+1:18,202610,2026 양강섬예술축제,1,1.0,False,False,False,2636,True
+9:13,202610,2026 진안고원 포레스티벌,2,0.0,False,False,False,270,True
+0:12,202610,2026 로컬 그라운드 연남,1,1.0,False,False,False,86713,False
+0:23,202610,2026 서울디자인위크,12,1.0,False,False,False,92729,False
+3:20,202610,칠곡낙동강평화축제,4,1.0,False,False,False,2263,True
+6:14,202610,광주서창억새축제,4,,False,True,False,17862,False
+2:0,202610,강릉 국수 축제,4,1.0,True,False,False,11486,False
+11:3,202610,영동난계국악축제,4,1.0,False,False,True,507,True
+0:17,202610,2026 서울발레페스티벌,1,1.0,False,False,False,38708,False
+1:12,202610,2026 대한민국 AI 콘텐츠 어워즈,2,1.0,False,False,False,21637,False
+7:3,202610,강경젓갈축제,4,,True,False,False,1681,True
+3:6,202610,봉화송이축제,4,1.0,True,False,False,290,True
+14:0,202610,울산고래축제,4,1.0,False,False,False,12465,False
+9:0,202610,고창모양성제,5,,False,False,False,1025,True
+9:6,202610,순창장류축제,4,1.0,False,False,False,648,True
+8:1,202610,금정산성축제,3,0.0,False,False,False,16582,False
+0:1,202610,강동선사문화축제,3,1.0,False,False,False,28061,False
+3:18,202610,청도반시축제,3,,False,False,False,858,True
+0:23,202610,정동문화축제,2,1.0,False,False,False,97159,False
+8:7,202610,낙동강 구포나루 축제,3,1.0,False,False,False,23550,False
+8:5,202610,동래읍성역사축제,3,1.0,False,False,True,39292,False
+0:15,202610,2026 서울도시농업박람회,2,0.0,False,False,False,86897,False
+0:4,202610,관악강감찬축제,3,,False,False,False,51851,False
+11:9,202610,2026 대한민국 산림박람회,3,1.0,False,False,False,11193,False
+3:0,202610,경산 대추축제 & 농산물 한마당,3,1.0,True,False,False,3260,True
+9:11,202610,2026 대한민국과학축제 with 전북과학축전,3,0.0,False,False,False,12226,False
+1:20,202610,연천 국화축제,10,0.0,False,True,False,1516,True
+0:2,202610,우이천변 페스타 2026 이상한 나라의 웰니스,3,,False,False,False,49575,False
+6:17,202610,2026 문화의 달 여수,4,1.0,False,False,False,12713,False
+11:4,202610,호캠프 리턴즈,3,1.0,False,False,False,154,True
+9:8,202610,NS푸드페스타,2,0.0,True,False,False,1036,True
+3:10,202610,영덕 웰니스페스타,3,,False,False,False,913,True
+10:1,202610,드림파크 국화축제,10,0.0,False,True,False,4045,True
+0:17,202610,가락 옥토버페스트,3,1.0,False,False,True,32132,False
+6:26,202610,세계문화유산 화순 고인돌 가을꽃 축제,10,0.0,False,True,False,1434,True
+8:10,202610,부산 서구 의료관광축제,2,0.0,False,False,False,26515,False
+1:3,202610,광명동굴 빛 축제,2,1.0,True,False,True,15221,False
+8:3,202610,부산돼지국밥대전,3,1.0,False,False,False,58581,False
+2:10,202610,정선 국가유산야행,3,1.0,False,False,False,569,True
+2:6,202610,양양송이연어축제,3,,True,False,False,7867,True
+6:10,202610,목포항구축제,3,1.0,False,False,False,10140,False
+1:28,202610,포천 산정호수 명성산 억새꽃축제,3,1.0,False,True,False,1748,True
+5:1,202610,탐라문화제,5,1.0,False,False,True,27093,False
+1:8,202610,다산정약용문화제,2,,False,False,True,1514,True
+0:6,202610,구로청소년축제,1,0.0,False,False,False,35815,False
+1:30,202610,세계유산 조선왕릉축전,9,,False,False,False,21662,False
+13:3,202610,대전 빵 축제,2,1.0,True,False,False,18955,False
+1:13,202610,MOIM International,1,1.0,False,False,False,8763,False
+0:8,202610,노원 북 페스티벌,2,1.0,False,False,False,37976,False
+7:11,202610,2026 빵빵데이 천안,2,1.0,True,False,False,9593,False
+3:0,202610,2026 유니카 코리아 국제영화제,2,0.0,False,False,True,4030,True
+3:3,202610,구미푸드페스티벌,2,1.0,True,False,False,8308,True
+8:6,202610,전포커피축제,2,,True,False,False,58265,False
+12:3,202610,달성가족문화축제 YES! 키즈존,2,0.0,False,False,False,5436,True
+0:16,202610,2026 두근두근 별길마켓,1,1.0,False,False,False,72323,False
+4:17,202610,황매산 억새축제,9,,False,True,False,255,True
+2:8,202610,원주농협 치악산 고구마축제,2,0.0,True,False,False,4633,True
+7:14,202610,2026 충청남도 드론 페스타,1,1.0,False,False,False,2679,True
+10:4,202610,수봉산 페스티벌,2,1.0,False,False,False,24184,False
+12:4,202610,대구 동구 어울림한마당,1,1.0,False,False,False,12991,False
+5:1,202610,2026 원도심 야간여행 ‘섬夜시즌’,2,1.0,False,False,False,26687,False
+7:14,202610,홍성 백반 페스타,2,1.0,False,False,False,412,True
+0:19,202610,동물행복페스타,2,0.0,False,False,False,91419,False
+0:19,202610,영등포구 미래인재 과학축제,1,,False,False,False,83042,False
+9:11,202610,모이랑께 가보장께,1,0.0,False,False,False,11986,False
+0:10,202610,동대문구 청소년 페스티벌,1,0.0,False,False,False,79957,False
+3:20,202610,205 칠곡 문화거리 페스타,2,1.0,False,False,False,1217,True
+1:9,202610,2026 HELLO DDC FESTIVAL,1,1.0,False,False,False,1707,True
+0:20,202610,2026 한복문화주간,7,0.0,False,False,False,100426,False
+2:0,202610,K-Drone Festival,5,1.0,False,False,False,11613,False
+2:0,202610,강릉커피축제,5,1.0,True,False,False,11372,False
+6:14,202610,제17회 광주국제아트페어 《아트광주》,4,0.0,False,False,False,18217,False
+7:10,202610,예산장터 삼국축제,4,1.0,False,False,False,1422,True
+1:19,202610,여주오곡나루축제,3,1.0,False,False,False,1666,True
+4:12,202610,문화다양성축제 MAMF(맘프),3,1.0,False,False,False,14260,False
+8:1,202610,라라라 페스티벌,3,1.0,False,False,False,31008,False
+1:20,202610,연천율무축제,3,0.0,False,False,False,1516,True
+10:7,202610,인천 영화 주간 2026,3,1.0,False,False,False,20465,False
+13:0,202610,대덕대청호물결축제,3,,False,False,False,1897,True
+8:3,202610,UN평화축제,3,1.0,False,False,False,50283,False
+14:4,202610,울산 중구 국가유산야행,3,,False,False,False,11257,False
+6:5,202610,2026 탄소중립 흙살리기 박람회,3,1.0,False,False,False,1007,True
+3:4,202610,김천김밥축제,3,0.0,True,False,False,1321,True
+9:11,202610,전주막걸리축제,2,1.0,True,False,False,12261,False
+2:8,202610,원주만두축제,3,,True,False,False,4678,True
+2:0,202610,강원한돈페스타,3,0.0,True,False,False,11494,False
+9:4,202610,무주 반딧불 농부장터,3,1.0,False,True,False,336,True
+1:11,202610,성남테크아트페스티벌,3,,False,False,False,8300,True
+5:0,202610,서귀포칠십리축제,3,1.0,False,False,False,12193,False
+0:17,202610,한성백제문화제,3,,False,False,True,39294,False
+6:14,202610,광주김치축제,3,1.0,True,False,False,18214,False
+9:8,202610,익산천만송이 국화축제,10,,True,True,False,4547,True
+0:11,202610,도심 속 바다축제,2,1.0,False,True,False,96826,False
+6:0,202610,강진만 춤추는 갈대축제,9,,False,True,False,580,True
+5:1,202610,제주마축제,2,,False,False,False,7539,True
+0:20,202610,2026 서울뮤직페스티벌,1,1.0,False,False,True,98295,False
+1:27,202610,평택 원평나루 억새축제,1,1.0,False,True,False,6205,True
+0:0,202610,도곡 메타세쿼이아 로드 페스타,1,0.0,False,False,False,45260,False
+1:25,202610,2026 이천펫축제,2,0.0,False,False,False,4310,True
+5:1,202610,제주독서대전,2,1.0,False,False,False,26207,False
+0:12,202610,2026 연남동 주민화합 대축제,1,0.0,False,False,False,87054,False
+4:7,202610,2026 지리산걷기축제 ‘지리산소풍’,1,0.0,False,False,False,803,True
+0:14,202610,서초책있는거리 10월 북캠핑,1,0.0,False,False,False,93824,False
+0:19,202610,영등포선유도원축제,2,,False,False,False,84970,False
+0:11,202610,2026 동작 미래과학페스티벌,1,0.0,False,False,False,89258,False
+1:27,202610,한미친선 문화 한마당,2,1.0,False,False,False,10410,False
+1:23,202610,2026 에듀의왕 어울림축제,1,1.0,False,False,False,19875,False
+12:0,202610,「인각사」와 함께하는 제5회 군위 삼국유사 전국 가족걷기대회,1,0.0,False,False,False,131,True
+0:12,202610,2026 서울 펫림픽,2,0.0,False,False,False,81731,False
+0:1,202610,2026 자원순환 시민행사 : 앨리스와 떠나는 에코 원더랜드,1,0.0,False,False,False,17692,False
+13:2,202610,대전 서구 책축제,1,0.0,False,False,False,17995,False
+1:12,202610,수원특례시 반려동물 한마음축제,1,0.0,False,False,False,20991,False
+0:23,202610,광희로드 페스타,1,1.0,False,False,False,94079,False
+6:15,202610,순천 낙안읍성 민속문화축제,2,0.0,False,False,True,562,True
+0:18,202610,양천가족 거리축제,1,1.0,False,False,False,44022,False
+0:22,202611,"쿼드, 연극의 질문들：〈혁명의 춤〉",12,0.0,False,False,False,88483,False
+5:1,202610,2026 세계섬축제,2,0.0,False,False,False,2087,True
+7:14,202610,홍성글로벌바비큐페스티벌,4,,True,False,False,1490,True
+3:9,202610,제13회 21세기 인문가치포럼,3,1.0,False,False,False,106,True
+8:13,202610,영도다리축제,3,,False,False,False,30621,False
+7:4,202611,당진국화전시회,10,0.0,False,True,False,1024,True
+8:10,202610,부산고등어축제,3,1.0,False,False,False,29662,False
+3:14,202610,예천활축제,3,,False,False,False,775,True
+6:10,202610,목포 국가유산야행,3,,False,False,False,10133,False
+7:6,202611,부여국화축제,10,1.0,False,True,False,1301,True
+1:17,202610,경기‧양주‧지작사 드론봇 페스티벌,3,1.0,False,False,False,2465,True
+9:2,202610,김제 자원순환 새로보미 축제,2,,False,False,False,977,True
+14:4,202610,성남동 커피페스티벌,3,1.0,True,False,False,11257,False
+0:2,202610,백년나이트 야시장 「26년 10월 : WICKED」,2,1.0,True,False,False,53557,False
+5:1,202610,2026 제6회 제주환경교육한마당,2,0.0,False,False,False,26809,False
+7:10,202610,예산사과축제,2,1.0,True,False,False,887,True
+1:27,202610,마토예술제,1,1.0,False,False,True,4790,True
+7:9,202610,지중해마을 문화축제,1,1.0,False,False,False,12290,False
+6:17,202610,여수밤바다 불꽃축제,1,1.0,False,True,True,12717,False
+8:13,202610,피아크와 함께하는 2026 키스포츠페스티벌 부산,2,0.0,False,False,False,32198,False
+11:9,202610,청춘마이크 충청권 특별공연,2,0.0,False,False,False,11052,False
+0:16,202610,성북거리문화축제 다다페스타,1,,False,False,False,61218,False
+1:1,202610,고양행주한우 숯불구이축제,2,,True,False,False,8483,True
+4:5,202610,밀양 매운맛 축제,2,,True,False,False,1493,True
+1:9,202610,동두천시 책문화축제,1,0.0,False,False,False,1742,True
+8:15,202611,제3회 2026 부산 무형유산 아트페어,9,,False,False,False,42818,False
+13:3,202610,메이커 플레이,1,0.0,False,False,False,18962,False
+1:18,202610,지평전통발효축제,2,,False,False,True,1586,True
+1:1,202610,고양도시농업축제,2,0.0,False,False,False,6812,True
+4:12,202611,마산가고파국화축제,9,1.0,False,True,False,8733,False
+4:10,202611,2026 진주국제농식품박람회 농업체험관,5,0.0,False,False,False,5365,True
+3:9,202611,6.10만세운동 100주년 기념 독립페어,3,0.0,False,False,False,106,True
+3:19,202611,청송사과축제,5,1.0,True,False,False,1234,True
+5:1,202611,2026 제주올레걷기축제,3,,False,False,False,4625,True
+11:0,202611,괴산김장축제,4,1.0,False,False,False,397,True
+14:3,202611,2026 울산 스타트업 페스타,2,0.0,False,False,False,2341,True
+1:12,202611,2026 뷰티썸 수원,3,0.0,False,False,False,21222,False
+2:5,202611,청춘양구 펀치볼 시래기사과축제,3,,True,False,False,112,True
+5:1,202611,제주 반려동물 문화산업 한마당,3,0.0,False,False,False,27008,False
+7:11,202611,2026 희망드림 판매전,3,0.0,False,False,False,9140,False
+3:3,202611,구미라면축제,3,1.0,True,False,False,8462,True
+4:13,202611,어부장터X포트빌리지 통영,3,1.0,False,False,False,5892,True
+8:15,202611,부산일러스트레이션페어V.7,3,0.0,False,False,False,41128,False
+7:1,202611,하숙동 1번지,3,1.0,False,False,False,1935,True
+5:0,202611,2026 대한민국 제주정원문화박람회,5,0.0,False,False,False,14793,False
+8:1,202611,부락페스타,3,1.0,False,False,True,28573,False
+4:3,202611,김해분청도자기축제,5,1.0,False,False,False,7800,True
+7:10,202611,의좋은 형제 축제,2,,False,False,False,843,True
+6:26,202611,화순운주문화축제,2,,False,False,False,336,True
+8:11,202611,부산불꽃축제,1,1.0,False,True,True,49552,False
+9:8,202611,보물찾기 축제 - 금괴를 찾아라!,2,,False,False,False,4171,True
+0:22,202611,온 가족 책 잔치,1,0.0,False,False,False,88307,False
+1:15,202611,2026 안성맞춤 상설공연 “톡톡달콤 페스티벌”,1,0.0,False,False,False,1680,True
+3:1,202611,평화온담,1,0.0,False,False,False,10982,False
+1:19,202611,산북AI김장문화축제,2,0.0,False,False,False,557,True
+4:12,202611,마산야외도서관 [오롯이 마도로],2,0.0,False,False,False,15848,False
+6:1,202611,고흥유자축제,4,,True,False,False,770,True
+6:14,202611,양동 백투더 장(BACK TO THE 장) 홍탁페스타,3,1.0,False,False,False,17706,False
+0:23,202611,영주 사과축제,3,0.0,True,False,False,95384,False
+13:4,202611,누들대전축제,3,1.0,False,False,False,17774,False
+3:21,202611,포항 해병대문화 축제,2,,False,False,False,7207,True
+9:13,202611,진안고원 김치보쌈축제,2,0.0,True,False,False,347,True
+4:12,202611,2026 렉키의 수상한 피크닉,2,0.0,False,False,False,10405,False
+8:4,202611,달려라부산 러닝페스티벌,1,0.0,False,False,False,40926,False
+15:0,202611,2026 국민건강 리부트 마음건강 걷기대회,1,0.0,False,False,False,1563,True
+6:15,202611,순천 올랑가 일일마켓,1,0.0,False,False,False,6429,True
+8:6,202611,부산종합민속예술제,1,0.0,False,False,True,55980,False
+13:2,202611,2026 대전 세계태양광총회 개최 기념 온시민에너지걷기한마당,1,0.0,False,False,False,18474,False
+8:15,202611,게임문화축제,4,0.0,False,False,False,41275,False
+5:0,202611,최남단방어축제,4,,False,False,False,2491,True
+3:21,202611,포항국제불빛축제,3,1.0,False,False,True,7506,True
+10:3,202611,2026 인천국제디자인페어(INDEF),3,0.0,False,False,False,25824,False
+0:14,202611,2026년 제7회 김치의 날 X 제4회 위킴 페스티벌,1,0.0,True,False,False,33598,False
+2:8,202611,2026 제1회 강원 도시재생 집수리의 날,2,0.0,False,False,False,4706,True
+0:0,202611,2026 보드게임페스타(시즌2),2,0.0,False,False,False,47247,False
+1:12,202611,경기미 디저트 페스타,2,0.0,True,False,False,21583,False
+4:4,202611,2026 런트립 남해! FALL & FUN,1,0.0,False,False,False,1822,True
+9:11,202611,역사랑께 배우랑께,1,1.0,False,False,True,11935,False
+0:22,202611,"2026 전남 콘텐츠 페어 수도권 특별 체험전 〈10개의 이야기, 하나의 만남〉",2,0.0,False,False,False,94103,False
+2:0,202611,2026 단단단페스티벌,3,0.0,False,False,False,11265,False
+1:1,202611,2026 우리쌀 우리술 K-라이스페스타,3,0.0,True,False,False,6623,True
+4:13,202611,제3회 추도 섬 영화제,3,1.0,False,False,True,291,True
+1:28,202611,포천펫스타,1,0.0,False,False,False,1547,True
